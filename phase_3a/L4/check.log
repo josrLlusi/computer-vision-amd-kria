@@ -1,0 +1,4 @@
+activation RAM : 37700/37700 words match
+box RAM        : 2100/2100 words match
+detection rows : 100/100 rows match (rtl has 100)
+PASS

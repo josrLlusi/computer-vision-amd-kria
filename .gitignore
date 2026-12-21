@@ -27,3 +27,6 @@ tcl_stacktrace.txt
 *.vvp
 *.vcd
 *.hex
+
+# Local Python environment
+.venv/

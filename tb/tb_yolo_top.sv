@@ -35,8 +35,15 @@ module tb_yolo_top;
     yolo_top #(
         .IMG(IMG),
         .P3_ACT_BASE(18'd0),
-        .P4_ACT_BASE(18'd512),  // 16 * (128/4)
-        .P5_ACT_BASE(18'd640)   // 512 + 4 * (128/4)
+        .P4_ACT_BASE(P3_EXP * 32),             // 512 word host 32-bit
+        .P5_ACT_BASE((P3_EXP + P4_EXP) * 32),  // 640 word host 32-bit
+        .WAW($clog2(18760)),
+        .D_PROG(224),
+        .D_PAR(1883),
+        .D_WGT(18760),
+        .D_LUT(4608),
+        .D_ACT(1024),
+        .D_BOX(512)
     ) dut (
         .clk(clk),
         .rst_n(rst_n),
@@ -95,10 +102,11 @@ module tb_yolo_top;
         wait (input_done === 1'b1);
         forever begin
             #20_000;
-            $display("[%0t] PROGRES -> P3:%0d/%0d | P4:%0d/%0d | L7:%0d | L8:%0d | P5:%0d/%0d | Neck(S/M/L):%0d/%0d/%0d | RAM:%0d",
+            $display("[%0t] PROGRES -> P3:%0d/%0d | P4:%0d/%0d | L7:%0d | L8:%0d | P5:%0d/%0d | Neck(S/M/L):%0d/%0d/%0d | RAM:%0d | Head(busy=%0b,done=%0b,cyc=%0d)",
                      $time, cnt_p3, P3_EXP, cnt_p4, P4_EXP,
                      cnt_l7, cnt_l8, cnt_p5, P5_EXP,
-                     cnt_hs, cnt_hm, cnt_hl, cnt_ram_wr);
+                     cnt_hs, cnt_hm, cnt_hl, cnt_ram_wr,
+                     head_busy, head_done, head_cycles);
         end
     end
 
@@ -118,7 +126,13 @@ module tb_yolo_top;
         host_waddr = '0;
         host_wdata = 32'd0;
 
-        repeat (10) @(posedge clk);
+        repeat (4) @(posedge clk);
+        $readmemh("sim/test32/prog.hex", dut.u_head_core.u_prog.mem);
+        $readmemh("sim/test32/wgt.hex",  dut.u_head_core.u_wgt.mem);
+        $readmemh("sim/test32/par.hex",  dut.u_head_core.u_par.mem);
+        $readmemh("sim/test32/lut.hex",  dut.u_head_core.u_lut.mem);
+        $readmemh("sim/test32/sig.hex",  dut.u_head_core.u_sig.mem);
+        repeat (6) @(posedge clk);
         rst_n = 1'b1;
         repeat (5) @(posedge clk);
 
@@ -141,23 +155,23 @@ module tb_yolo_top;
         input_done <= 1'b1;
         $display("[%0t] Semua %0d piksel selesai dikirim. Memantau L6..L10, Neck & Bridge...", $time, IMG * IMG);
 
+        wait (head_triggered === 1'b1);
+        @(posedge clk);
+        $display("[%0t] INFO: Head aktif (head_busy=%0b), menunggu head_done...", $time, head_busy);
+
         fork
             begin
                 wait (head_done === 1'b1);
-                $display("[%0t] HEAD DONE! cycles=%0d, n_rows=%0d", $time, head_cycles, n_rows);
             end
             begin
-                wait (head_triggered === 1'b1);
-                repeat (2000) @(posedge clk);
-                if (!head_done)
-                    $display("[%0t] INFO: Head sudah terpicu (head_busy=%0b), menunggu prog ROM.", $time, head_busy);
-            end
-            begin
-                wait (input_done === 1'b1);
-                #2_500_000; // Timeout 250.000 siklus clock setelah input selesai
-                $display("[%0t] TIMEOUT: Pipeline tertahan setelah 250.000 siklus.", $time);
+                #20_000_000; // Timeout 2.000.000 siklus clock (20 ms @ 100 MHz)
+                $display("[%0t] TIMEOUT: Head belum mencapai head_done (cycles=%0d).", $time, head_cycles);
             end
         join_any
+
+        if (head_done === 1'b1) begin
+            $display("[%0t] HEAD DONE! cycles=%0d, n_rows=%0d", $time, head_cycles, n_rows);
+        end
 
         $display("==========================================================");
         $display("RINGKASAN PIPELINE END-TO-END (IMG=%0d):", IMG);
@@ -170,8 +184,8 @@ module tb_yolo_top;
                  cnt_ram_wr, WORDS_EXP, head_triggered);
         $display("==========================================================");
 
-        if (head_triggered && (cnt_ram_wr == WORDS_EXP))
-            $display("STATUS: PASS (End-to-end streaming tanpa deadlock!)");
+        if (head_triggered && (cnt_ram_wr == WORDS_EXP) && (head_done === 1'b1))
+            $display("STATUS: PASS (End-to-end streaming + Detect Head selesai!)");
         else
             $display("STATUS: CEK STAGE DI ATAS (Ada beat yang belum tuntas)");
 

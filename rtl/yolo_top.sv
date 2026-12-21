@@ -359,10 +359,15 @@ module yolo_top #(
     localparam logic [2:0] B_WR_SMALL  = 3'd1;
     localparam logic [2:0] B_WR_MEDIUM = 3'd2;
     localparam logic [2:0] B_WR_LARGE  = 3'd3;
-    localparam logic [2:0] B_TRIGGER   = 3'd4;
 
     logic [2:0]                  b_state;
-    logic [15:0]                 pix_cnt;
+    // Count serialized pixels independently. The terminal count closes that input.
+    logic [$clog2(P3_PIXELS+1)-1:0] p3_count;
+    logic [$clog2(P4_PIXELS+1)-1:0] p4_count;
+    logic [$clog2(P5_PIXELS+1)-1:0] p5_count;
+    wire p3_full = (p3_count == P3_PIXELS);
+    wire p4_full = (p4_count == P4_PIXELS);
+    wire p5_full = (p5_count == P5_PIXELS);
     logic [7:0]                  word_idx;
     logic [(P5_CH*8)-1:0]        quant_buf;
     logic                        bridge_active;
@@ -371,17 +376,22 @@ module yolo_top #(
     logic [31:0]                 bridge_wdata;
     logic                        head_start_pulse;
 
-    assign bridge_active = (b_state != B_IDLE);
+    // The registered last word reaches RAM one cycle after leaving B_WR_*.
+    assign bridge_active = (b_state != B_IDLE) || bridge_we;
 
-    assign head_small_ready  = (b_state == B_IDLE) && !head_busy;
-    assign head_medium_ready = (b_state == B_IDLE) && !head_busy && !head_small_valid;
-    assign head_large_ready  = (b_state == B_IDLE) && !head_busy && !head_small_valid && !head_medium_valid;
+    wire accepting = rst_n && (b_state == B_IDLE) && !head_busy && !head_start_pulse;
+    assign head_small_ready  = accepting && !p3_full;
+    assign head_medium_ready = accepting && !p4_full && !(head_small_ready && head_small_valid);
+    assign head_large_ready  = accepting && !p5_full && !(head_small_ready && head_small_valid)
+                               && !(head_medium_ready && head_medium_valid);
 
     integer qi;
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             b_state          <= B_IDLE;
-            pix_cnt          <= '0;
+            p3_count         <= '0;
+            p4_count         <= '0;
+            p5_count         <= '0;
             word_idx         <= '0;
             quant_buf        <= '0;
             bridge_we        <= 1'b0;
@@ -395,36 +405,37 @@ module yolo_top #(
             case (b_state)
                 B_IDLE: begin
                     word_idx <= '0;
-                    if (!head_busy) begin
-                        if (head_small_valid) begin
-                            for (qi = 0; qi < P3_CH; qi = qi + 1)
-                                quant_buf[qi*8 +: 8] <= q8_8_to_int8(head_small_data[qi*NECK_DW +: NECK_DW]);
-                            b_state <= B_WR_SMALL;
-                        end else if (head_medium_valid) begin
-                            for (qi = 0; qi < P4_CH; qi = qi + 1)
-                                quant_buf[qi*8 +: 8] <= q8_8_to_int8(head_medium_data[qi*NECK_DW +: NECK_DW]);
-                            b_state <= B_WR_MEDIUM;
-                        end else if (head_large_valid) begin
-                            for (qi = 0; qi < P5_CH; qi = qi + 1)
-                                quant_buf[qi*8 +: 8] <= q8_8_to_int8(head_large_data[qi*NECK_DW +: NECK_DW]);
-                            b_state <= B_WR_LARGE;
-                        end
+                    // In IDLE, bridge_we commits the previous pixel's last word.
+                    // The Head samples the registered pulse on the following edge.
+                    if (head_done) begin
+                        p3_count <= '0;
+                        p4_count <= '0;
+                        p5_count <= '0;
+                    end else if (bridge_we && p3_full && p4_full && p5_full) begin
+                        head_start_pulse <= 1'b1;
+                    end else if (head_small_valid && head_small_ready) begin
+                        for (qi = 0; qi < P3_CH; qi = qi + 1)
+                            quant_buf[qi*8 +: 8] <= q8_8_to_int8(head_small_data[qi*NECK_DW +: NECK_DW]);
+                        b_state <= B_WR_SMALL;
+                    end else if (head_medium_valid && head_medium_ready) begin
+                        for (qi = 0; qi < P4_CH; qi = qi + 1)
+                            quant_buf[qi*8 +: 8] <= q8_8_to_int8(head_medium_data[qi*NECK_DW +: NECK_DW]);
+                        b_state <= B_WR_MEDIUM;
+                    end else if (head_large_valid && head_large_ready) begin
+                        for (qi = 0; qi < P5_CH; qi = qi + 1)
+                            quant_buf[qi*8 +: 8] <= q8_8_to_int8(head_large_data[qi*NECK_DW +: NECK_DW]);
+                        b_state <= B_WR_LARGE;
                     end
                 end
 
                 B_WR_SMALL: begin
                     bridge_we    <= 1'b1;
-                    bridge_waddr <= P3_ACT_BASE + (pix_cnt * P3_WORDS) + word_idx;
+                    bridge_waddr <= P3_ACT_BASE + (p3_count * P3_WORDS) + word_idx;
                     bridge_wdata <= quant_buf[word_idx*32 +: 32];
                     if (word_idx == P3_WORDS - 1) begin
                         word_idx <= '0;
-                        if (pix_cnt == P3_PIXELS - 1) begin
-                            pix_cnt <= '0;
-                            b_state <= B_IDLE;
-                        end else begin
-                            pix_cnt <= pix_cnt + 1'b1;
-                            b_state <= B_IDLE;
-                        end
+                        p3_count <= p3_count + 1'b1;
+                        b_state <= B_IDLE;
                     end else begin
                         word_idx <= word_idx + 1'b1;
                     end
@@ -432,17 +443,12 @@ module yolo_top #(
 
                 B_WR_MEDIUM: begin
                     bridge_we    <= 1'b1;
-                    bridge_waddr <= P4_ACT_BASE + (pix_cnt * P4_WORDS) + word_idx;
+                    bridge_waddr <= P4_ACT_BASE + (p4_count * P4_WORDS) + word_idx;
                     bridge_wdata <= quant_buf[word_idx*32 +: 32];
                     if (word_idx == P4_WORDS - 1) begin
                         word_idx <= '0;
-                        if (pix_cnt == P4_PIXELS - 1) begin
-                            pix_cnt <= '0;
-                            b_state <= B_IDLE;
-                        end else begin
-                            pix_cnt <= pix_cnt + 1'b1;
-                            b_state <= B_IDLE;
-                        end
+                        p4_count <= p4_count + 1'b1;
+                        b_state <= B_IDLE;
                     end else begin
                         word_idx <= word_idx + 1'b1;
                     end
@@ -450,25 +456,15 @@ module yolo_top #(
 
                 B_WR_LARGE: begin
                     bridge_we    <= 1'b1;
-                    bridge_waddr <= P5_ACT_BASE + (pix_cnt * P5_WORDS) + word_idx;
+                    bridge_waddr <= P5_ACT_BASE + (p5_count * P5_WORDS) + word_idx;
                     bridge_wdata <= quant_buf[word_idx*32 +: 32];
                     if (word_idx == P5_WORDS - 1) begin
                         word_idx <= '0;
-                        if (pix_cnt == P5_PIXELS - 1) begin
-                            pix_cnt <= '0;
-                            b_state <= B_TRIGGER;
-                        end else begin
-                            pix_cnt <= pix_cnt + 1'b1;
-                            b_state <= B_IDLE;
-                        end
+                        p5_count <= p5_count + 1'b1;
+                        b_state <= B_IDLE;
                     end else begin
                         word_idx <= word_idx + 1'b1;
                     end
-                end
-
-                B_TRIGGER: begin
-                    head_start_pulse <= 1'b1;
-                    b_state          <= B_IDLE;
                 end
 
                 default: b_state <= B_IDLE;

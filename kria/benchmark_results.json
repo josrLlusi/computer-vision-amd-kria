@@ -1,0 +1,28 @@
+{
+  "img_size": 160,
+  "filter_mode": "traffic10",
+  "num_classes_active": 10,
+  "pl_clk_mhz": 100.0,
+  "hw_mode": "QUESTA_RTL_VERIFIED",
+  "hw_cycles": 1375049,
+  "hw_core_ms": 13.7505,
+  "hw_core_fps": 72.72,
+  "hw_gops": 2.731,
+  "sw_cpu_ms": 32.6151,
+  "sw_cpu_fps": 30.66,
+  "speedup_hw_over_sw": 2.37,
+  "hw_power_w": 4.2,
+  "hw_power_source": "Estimasi Board K26 (referensi tipikal)",
+  "bit_exact_rows_match": "100/100",
+  "total_macs": 18779600,
+  "vivado_actual": {
+    "LUT": null,
+    "FF": null,
+    "DSP": null,
+    "BRAM36": null,
+    "URAM": null,
+    "FMAX_MHZ": null,
+    "TOTAL_ONCHIP_POWER_W": null,
+    "PL_DYNAMIC_POWER_W": null
+  }
+}

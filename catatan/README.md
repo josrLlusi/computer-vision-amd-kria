@@ -1,5 +1,7 @@
 # Catatan progres
 
+Bingung suatu file ada di mana? Lihat [PETA_FILE.md](PETA_FILE.md).
+
 Satu file per hari kerja, nama `YYYY-MM-DD.md`. Isi tiap file:
 
 1. **Dikerjakan**: apa yang dibuat atau diubah, dengan nama file.
@@ -14,6 +16,8 @@ Tulis hanya yang benar-benar dijalankan. Kalau sesuatu belum diuji, tulis "belum
 | Tanggal | Ringkasan |
 |---|---|
 | [2026-12-21](2026-12-21.md) | Jalur INT8 pertama (conv bit-exact), pembungkus AXI-Stream, persiapan Zybo, studi INT8, temuan integrasi |
+| [2026-12-22](2026-12-22.md) | Kalibrasi tetap, skala asimetris, PDF progress, uji backbone dan head di board, cek muat + UltraRAM |
+| [2026-12-23](2026-12-23.md) | Integrasi tahap 1 (backbone 320 + head di satu bitstream) lulus bit-exact di board |
 
 ## Dua jalur desain
 

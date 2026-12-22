@@ -16,7 +16,7 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, Preformatted, SimpleDocTemplate,
+from reportlab.platypus import (CondPageBreak, KeepTogether, PageBreak, Paragraph, Preformatted, SimpleDocTemplate,
                                 Spacer, Table, TableStyle)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -182,7 +182,7 @@ s.append(tabel([
     ["8", "Hasil integrasi saat ini (bitstream KV260) dan cakupan verifikasi"],
     ["9", "Prioritas tim, keterbatasan, dan langkah berikutnya"],
     ["10", "Riset novelty: penelitian terkait dan kandidat kebaruan"],
-    ["11", "Uji di board KV260 dan cek muat integrasi tahap 1 (backbone + head)"],
+    ["11", "Uji di board KV260 dan integrasi tahap 1 (backbone + head di satu bitstream)"],
     ["Lampiran", "Daftar file bukti dan cara mengulang"],
 ], [2.5, 14.5]))
 s.append(PageBreak())
@@ -210,7 +210,8 @@ s.append(P("<b>Status terkini.</b> Backbone YOLO26n layer 0-5 versi INT8 sudah m
            "timing 100 MHz (LUT 76%, BRAM 90%, DSP 6%). RTL lulus bit-exact di ModelSim, dan netlist hasil sintesis "
            "dicek per blok di xsim. Bitstream ini sudah diuji di board KV260: P3 dan layer 5 bit-exact (0 mismatch), "
            "38,8 ms per frame 640x640. Head dari tim juga lulus di board (100/100 baris deteksi bit-exact). "
-           "Cek muat menunjukkan backbone 320x320 dan head muat bersama di satu KV260 (bagian 11)."))
+           "Integrasi tahap 1 (backbone 320x320 + head di satu bitstream) juga sudah lulus di board: keduanya "
+           "bit-exact, backbone 9,1 ms dan head 54,4 ms per frame, stabil 5 putaran bergantian (bagian 11)."))
 
 # ---- 2 lingkungan ----------------------------------------------------------------
 s.append(P("2. Lingkungan uji dan cara mengukur", "h1"))
@@ -424,6 +425,8 @@ s.append(tabel([
     ["Netlist backbone penuh", "205.318 instance", "Tidak bisa: lisensi xsim gratis maks. 50.000 instance"],
     ["Board KV260", "Bitstream backbone 640 lewat 2 AXI DMA (bagian 11)", "Bit-exact: P3 204.800/204.800 word, "
                                                                           "layer 5 51.200/51.200 word"],
+    ["Board KV260 (tahap 1)", "Satu bitstream: backbone 320 (2 AXI DMA) + head tim (AXI-Lite), bagian 11.3",
+     "Bit-exact: P3 51.200/51.200, layer 5 12.800/12.800, head 100/100 baris"],
 ], [3.8, 8.2, 5.0]))
 s.append(Spacer(1, 4))
 s.append(kotak("backbone_int8/modelsim_axis_backbone_int8_64.log",
@@ -465,7 +468,7 @@ s.append(P("Angka di atas belum termasuk line buffer dan pemborosan BRAM. Backbo
 s.append(P("9.3 Langkah berikutnya", "h2"))
 s += L([
     "Uji bitstream backbone INT8 di board KV260: <b>selesai</b>, bit-exact, 38,8 ms per frame (bagian 11).",
-    "Integrasi tahap 1 (backbone + head di satu bitstream, input 320): cek muat lolos, bitstream sedang dibangun "
+    "Integrasi tahap 1 (backbone + head di satu bitstream, input 320): <b>selesai</b>, lulus bit-exact di board "
     "(bagian 11.3).",
     "Rancangan memori untuk layer 6 ke atas (URAM + DDR), lalu C3k2 versi c3k, SPPF, C2PSA, neck, dan head dalam INT8.",
     "Mengurangi BRAM line buffer (lebar 1024 bit dengan kedalaman hanya 80-160 memboroskan BRAM).",
@@ -582,7 +585,7 @@ s += L([
 
 # ---- 11 board + integrasi tahap 1 ------------------------------------------------------
 s.append(PageBreak())
-s.append(P("11. Uji di board KV260 dan cek muat integrasi tahap 1", "h1"))
+s.append(P("11. Uji di board KV260 dan integrasi tahap 1", "h1"))
 s.append(P("11.1 Hasil uji di board", "h2"))
 s.append(P("Kedua blok diuji di board KV260 lab (PYNQ, clock PL 100 MHz) dengan bitstream masing-masing. "
            "Keluaran board dibandingkan word per word dengan golden dari model integer Python."))
@@ -655,17 +658,40 @@ if os.path.exists(os.path.join(BUKTI, "integrasi", "modelsim_head_uram_regresi.l
                          [r"^== ", r"words match|rows match", r"PASS|FAIL", r"CYCLES"]),
                    "regresi head dengan ram_tdp_uram"))
 
-s.append(P("11.3 Integrasi tahap 1 dan langkah berikutnya", "h2"))
+s.append(CondPageBreak(7 * cm))
+s.append(P("11.3 Integrasi tahap 1: backbone + head di satu bitstream", "h2"))
+s.append(P("Block design: Zynq PS + backbone 320 (axi_dma_0: gambar masuk dan P3 keluar, axi_dma_1: layer 5 keluar) "
+           "+ head tim (AXI-Lite di 0xA000_0000, interrupt ke PS), clock 100 MHz. Head memakai RAM "
+           "<font face='Courier'>ram_tdp_uram</font> dari bagian 11.2. Hasil implementasi (setelah routing):"))
+s.append(tabel([
+    ["LUT", "FF", "BRAM36", "URAM", "DSP", "WNS / WHS", "Daya (perkiraan)"],
+    ["95.193 (81,3%)", "76.909 (32,8%)", "125,5 (87,2%)", "32 (50%)", "94 (7,5%)", "+0,452 / +0,010 ns",
+     "4,22 W (dinamis 3,91 W)"],
+], [2.6, 2.6, 2.4, 1.8, 1.8, 2.8, 3.0]))
+s.append(Spacer(1, 4))
+s.append(kotak("integrasi/tahap1_impl_timing.rpt",
+               kutip("integrasi/tahap1_impl_timing.rpt", TIM, konteks_wns=True)[:4],
+               "tahap 1, timing setelah routing 100 MHz"))
+s.append(P("Notebook <font face='Courier'>uji_gabungan_tahap1.ipynb</font> di board menguji kedua blok di satu "
+           "bitstream terhadap golden 320, lalu menjalankan keduanya bergantian 5 kali. Golden backbone 320 memakai "
+           "kalibrasi yang sama dengan bobot di bitstream (72/72 file hex identik)."))
+s.append(KeepTogether([tabel([
+    ["Blok", "Kecocokan dengan golden", "Waktu per frame", "Catatan"],
+    ["Backbone L0-L5 INT8 @320", "P3 51.200/51.200 word, layer 5 12.800/12.800 word",
+     "9,1-9,2 ms (~109 fps), termasuk DMA", "Galat thd PyTorch float: P3 10,7%, layer 5 5,8%"],
+    ["Head tim @320 (RAM URAM)", "100/100 baris deteksi", "54,43 ms inti (5.442.749 siklus)",
+     "Sama persis dengan simulasi ModelSim (bagian 11.2)"],
+    ["Bergantian 5 putaran", "5/5 OK untuk kedua blok", "-", "STATUS TAHAP 1: LULUS"],
+], [3.6, 4.6, 3.8, 5.0], sorot=[1, 2, 3])]))
+s.append(Spacer(1, 4))
+s.append(kotak("kria_board/uji_gabungan_tahap1.ipynb", keluaran_nb("kria_board/uji_gabungan_tahap1.ipynb"),
+               "keluaran notebook tahap 1 di board"))
+s.append(P("11.4 Langkah berikutnya", "h2"))
 s += L([
-    "<b>Block design tahap 1</b>: Zynq PS + backbone 320 (axi_dma_0: gambar masuk dan P3 keluar, axi_dma_1: layer 5 "
-    "keluar) + head (AXI-Lite di 0xA000_0000, interrupt ke PS), clock 100 MHz. Block design lolos validasi. "
-    "Bitstream sedang dibangun.",
-    "<b>Uji tahap 1 di board</b>: notebook <font face='Courier'>uji_gabungan_tahap1.ipynb</font> menguji kedua blok "
-    "di satu bitstream, masing-masing terhadap golden 320, lalu menjalankan keduanya bergantian beberapa kali. "
-    "Data golden backbone 320 memakai kalibrasi yang sama dengan bobot di bitstream (72/72 file hex identik).",
     "<b>Tahap berikutnya</b>: menyambung P3 dan layer 5 ke layer 6-10 + neck (sementara INT8 di PS), lalu ke head, "
     "dengan satu kalibrasi untuk seluruh jaringan. Hasilnya deteksi end-to-end dari gambar.",
     "<b>Tahap 2</b>: layer 6-10 dan neck dipindah ke PL dengan buffer di DDR, supaya seluruh perhitungan di FPGA.",
+    "Head 54 ms per frame di 320 menjadi bagian terlambat; percepatan head dibahas dengan tim.",
 ])
 
 # ---- lampiran ----------------------------------------------------------------------

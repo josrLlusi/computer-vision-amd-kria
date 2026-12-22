@@ -11,13 +11,26 @@
 // conv3x3_s2.sv). MAC time-multiplexed: PAR_OC x PAR_IC x KERNEL^2 pengali,
 // (OUT/PAR_OC)*(IN/PAR_IC) siklus per piksel keluaran.
 //
+// MAC dan SiLU dipipeline (13 tahap dari langkah terakhir ke pixel_out)
+// supaya jalur terpanjang muat di 100 MHz. Piksel berikutnya boleh mulai
+// dihitung selama piksel sebelumnya masih di pipeline; pipeline berhenti
+// (stall) hanya bila hasil baru selesai sementara pixel_out belum diambil.
+// Aritmetika 48 bit cukup karena keluaran = acc[47:16] (bit di atas 47 tidak
+// memengaruhi bit 47:0), jadi hasil identik dengan versi tanpa pipeline.
+//
 // Padding kanan/bawah untuk 3x3 stride 1 (streaming, tanpa frame buffer):
 //   modul berjalan pada grid (W+1) x (H+1). Kolom x=W dan baris y=H adalah
 //   piksel "fantom" bernilai 0 yang disisipkan sendiri oleh modul (tidak
 //   mengambil data dari hulu, ready_in = 0 pada posisi tersebut).
 //
 // Packing: pixel_in[c*32 +: 32] = saluran c, pixel_out[oc*32 +: 32] = saluran oc
-// Bobot  : alamat ((oc*IN_CHANNELS + ic)*K*K) + (ky*K + kx)   (= weight.flatten())
+// Bobot  : file WEIGHT_FILE berurutan ((oc*IN_CHANNELS + ic)*K*K) + (ky*K + kx)
+//          (= weight.flatten()). Saat elaborasi disusun ulang menjadi ROM
+//          ber-word lebar: satu word = semua bobot satu langkah (g_oc, g_ic),
+//          jadi cukup SATU pembacaan per siklus (bisa dipetakan ke BRAM/URAM).
+// Sigmoid: file 2049 nilai; karena sigmoid(-x) = 1 - sigmoid(x) (dicek bit-exact
+//          untuk tabel Q16.16), hanya paruh bawah yang disimpan: 1024 word
+//          {L[j+1], L[j]} 16 bit, satu pembacaan memberi pasangan interpolasi.
 // ============================================================================
 module conv_kxk #(
     parameter int IMAGE_WIDTH  = 160,
@@ -59,6 +72,9 @@ module conv_kxk #(
     localparam int ICGW  = (N_ICG > 1) ? $clog2(N_ICG) : 1;
     localparam int OCGW  = (N_OCG > 1) ? $clog2(N_OCG) : 1;
     localparam int NW    = OUT_CHANNELS * IN_CHANNELS * KK;
+    localparam int NE    = PAR_OC * PAR_IC * KK;     // bobot per langkah
+    localparam int WD    = N_OCG * N_ICG;            // kedalaman ROM bobot
+    localparam int WAW   = (WD > 1) ? $clog2(WD) : 1;
 
     initial begin
         if (!((KERNEL == 1 && STRIDE == 1) || (KERNEL == 3 && (STRIDE == 1 || STRIDE == 2))))
@@ -72,14 +88,28 @@ module conv_kxk #(
     // ------------------------------------------------------------------
     // ROM
     // ------------------------------------------------------------------
-    logic signed [31:0] weights [0:NW-1];
-    logic signed [31:0] biases  [0:OUT_CHANNELS-1];
-    logic        [31:0] sig_lut [0:2048];
+    logic        [31:0]   w_flat   [0:NW-1];
+    logic        [31:0]   sig_flat [0:2048];
+    logic [(NE*32)-1:0]   w_rom    [0:WD-1];
+    logic        [31:0]   sig_rom  [0:1023];
+    logic signed [31:0]   biases   [0:OUT_CHANNELS-1];
 
     initial begin
-        $readmemh(WEIGHT_FILE,  weights);
+        $readmemh(WEIGHT_FILE,  w_flat);
         $readmemh(BIAS_FILE,    biases);
-        $readmemh(SIGMOID_FILE, sig_lut);
+        $readmemh(SIGMOID_FILE, sig_flat);
+        for (int a = 0; a < WD; a++) begin
+            logic [(NE*32)-1:0] wd;
+            wd = '0;
+            for (int p = 0; p < PAR_OC; p++)
+                for (int q = 0; q < PAR_IC; q++)
+                    for (int k = 0; k < KK; k++)
+                        wd[((p * PAR_IC + q) * KK + k) * 32 +: 32] =
+                            w_flat[((((a / N_ICG) * PAR_OC + p) * IN_CHANNELS + (a % N_ICG) * PAR_IC + q) * KK) + k];
+            w_rom[a] = wd;
+        end
+        for (int j = 0; j < 1024; j++)
+            sig_rom[j] = {sig_flat[j + 1][15:0], sig_flat[j][15:0]};
     end
 
     // ------------------------------------------------------------------
@@ -90,12 +120,11 @@ module conv_kxk #(
 
     logic [XW-1:0] gx;
     logic [YW-1:0] gy;
-    logic out_pending, phantom, step, trigger;
+    logic phantom, step, trigger;
 
-    assign out_pending = valid_out && !ready_out;
     assign phantom     = (EXT == 1) && ((gx == XW'(IMAGE_WIDTH)) || (gy == YW'(IMAGE_HEIGHT)));
-    assign ready_in    = (state == S_STREAM) && !out_pending && !phantom;
-    assign step        = (state == S_STREAM) && !out_pending && (phantom || valid_in);
+    assign ready_in    = (state == S_STREAM) && !phantom;
+    assign step        = (state == S_STREAM) && (phantom || valid_in);
 
     always_comb begin
         if (KERNEL == 1)      trigger = step;                              // tiap piksel
@@ -184,68 +213,212 @@ module conv_kxk #(
         return a64 * b64;
     endfunction
 
-    function automatic logic signed [31:0] silu_q16(input logic signed [31:0] x);
-        logic [21:0]        xo;
-        logic [10:0]        idx;
-        logic [9:0]         frac;
-        logic [31:0]        s0, s1, sig;
-        logic signed [63:0] prod;
-        if (x >= 32'sh0010_0000)          return x;
-        else if (x < -32'sh0010_0000)     return '0;
-        else begin
-            xo   = 22'(x + 32'sh0010_0000);
-            idx  = xo[20:10];
-            frac = xo[9:0];
-            s0   = sig_lut[idx];
-            s1   = sig_lut[idx + 1];
-            sig  = s0 + (((s1 - s0) * frac) >> 10);
-            prod = mul_q16(x, sig);
-            return prod[47:16];
+
+    // ------------------------------------------------------------------
+    // Pipeline MAC + SiLU (tag[k] menyertai data tahap k)
+    //   issue  S_COMPUTE, satu langkah (g_oc, g_ic) per siklus
+    //   1      baca ROM bobot (alamat waddr) + operand jendela
+    //   2      register keluaran ROM
+    //   3,4    hasil kali 32x32 (48 bit bawah), dua register untuk DSP
+    //   5      jumlah KK suku per saluran masuk
+    //   6      jumlah PAR_IC suku
+    //   7      akumulasi + bias, r = acc[47:16] pada g_ic terakhir
+    //   8      baca ROM sigmoid (alamat dari r)
+    //   9      register keluaran ROM sigmoid
+    //   10     pasangan (lo, hi), cermin untuk paruh atas
+    //   11     sig = lo + ((hi-lo)*frac >> 10)
+    //   12,13  x * sig (48 bit bawah), dua register untuk DSP
+    //   akhir  pilih x / 0 / (x*sig)[47:16], tulis ke obuf / pixel_out
+    // Semua tahap maju bersama (adv); berhenti bila hasil akhir piksel siap
+    // tetapi pixel_out masih menunggu diambil.
+    // ------------------------------------------------------------------
+    localparam int NP = PAR_IC * KK;
+    localparam int NT = 13;
+
+    typedef struct packed {
+        logic            v;      // langkah sah
+        logic [OCGW-1:0] ocg;    // grup saluran keluaran
+        logic            first;  // g_ic == 0
+        logic            last;   // g_ic terakhir
+        logic            fin;    // langkah terakhir piksel ini
+    } tag_t;
+
+    tag_t tg [1:NT];
+
+    logic [ICGW-1:0] g_ic;
+    logic [OCGW-1:0] g_oc;
+    logic [WAW-1:0]  waddr;
+    logic            mask_top, mask_left;
+    logic            issue, adv;
+
+    logic        [(NE*32)-1:0] wv1, wv2;
+    logic signed [31:0] x1 [0:NP-1];
+    logic signed [31:0] x2 [0:NP-1];
+    logic signed [47:0] m3 [0:PAR_OC-1][0:NP-1];
+    logic signed [47:0] m4 [0:PAR_OC-1][0:NP-1];
+    logic signed [47:0] s5 [0:PAR_OC-1][0:PAR_IC-1];
+    logic signed [47:0] s6 [0:PAR_OC-1];
+    logic signed [47:0] acc [0:PAR_OC-1];
+    logic signed [31:0] r7 [0:PAR_OC-1];
+
+    logic signed [31:0] x8 [0:PAR_OC-1], x9 [0:PAR_OC-1], x10 [0:PAR_OC-1];
+    logic signed [31:0] x11 [0:PAR_OC-1], x12 [0:PAR_OC-1], x13 [0:PAR_OC-1];
+    logic        [1:0]  c8 [0:PAR_OC-1], c9 [0:PAR_OC-1], c10 [0:PAR_OC-1];
+    logic        [1:0]  c11 [0:PAR_OC-1], c12 [0:PAR_OC-1], c13 [0:PAR_OC-1];
+    logic        [9:0]  f8 [0:PAR_OC-1], f9 [0:PAR_OC-1], f10 [0:PAR_OC-1];
+    logic               u8 [0:PAR_OC-1], u9 [0:PAR_OC-1];
+    logic        [31:0] sw8 [0:PAR_OC-1], sw9 [0:PAR_OC-1];
+    logic        [31:0] lo10 [0:PAR_OC-1], hi10 [0:PAR_OC-1];
+    logic signed [31:0] sig11 [0:PAR_OC-1];
+    logic signed [47:0] pm12 [0:PAR_OC-1], pm13 [0:PAR_OC-1];
+
+    logic [(OUT_CHANNELS*32)-1:0] obuf;
+
+    assign issue = (state == S_COMPUTE);
+    assign adv   = !(tg[NT].v && tg[NT].fin && valid_out && !ready_out);
+
+    // ---------------- tag ----------------
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin
+            for (int k = 1; k <= NT; k++) tg[k] <= '0;
+        end else if (adv) begin
+            tg[1].v     <= issue;
+            tg[1].ocg   <= g_oc;
+            tg[1].first <= (g_ic == '0);
+            tg[1].last  <= (g_ic == ICGW'(N_ICG - 1));
+            tg[1].fin   <= (g_ic == ICGW'(N_ICG - 1)) && (g_oc == OCGW'(N_OCG - 1));
+            for (int k = 2; k <= NT; k++) tg[k] <= tg[k-1];
+            tg[7].v <= tg[6].v && tg[6].last;
         end
-    endfunction
+    end
 
-    // ------------------------------------------------------------------
-    // MAC time-multiplexed
-    // ------------------------------------------------------------------
-    logic [ICGW-1:0]    g_ic;
-    logic [OCGW-1:0]    g_oc;
-    logic               mask_top, mask_left;
-    logic signed [63:0] acc [0:PAR_OC-1];
-
-    function automatic logic signed [63:0] mac_step(input int p);
-        int oc;
-        logic signed [31:0] b;
-        logic signed [63:0] sum;
-        oc  = int'(g_oc) * PAR_OC + p;
-        b   = biases[oc];
-        sum = (g_ic == '0) ? {{16{b[31]}}, b, 16'h0000} : acc[p];
-        for (int q = 0; q < PAR_IC; q++) begin
-            int ic;
-            ic = int'(g_ic) * PAR_IC + q;
-            for (int ky = 0; ky < KERNEL; ky++) begin
-                for (int kx = 0; kx < KERNEL; kx++) begin
-                    logic signed [31:0] xv;
-                    xv = win[ic][ky][KERNEL-1-kx];
-                    if (KERNEL == 3 && ((mask_top && ky == 0) || (mask_left && kx == 0))) xv = '0;
-                    sum = sum + mul_q16(xv, weights[((oc*IN_CHANNELS + ic)*KK) + (ky*KERNEL + kx)]);
+    // ---------------- data (tanpa reset) ----------------
+    always_ff @(posedge clk) begin
+        if (adv) begin
+            // 1: ROM bobot + operand
+            wv1 <= w_rom[waddr];
+            for (int q = 0; q < PAR_IC; q++) begin
+                for (int ky = 0; ky < KERNEL; ky++) begin
+                    for (int kx = 0; kx < KERNEL; kx++) begin
+                        logic signed [31:0] xv;
+                        xv = win[int'(g_ic) * PAR_IC + q][ky][KERNEL-1-kx];
+                        if (KERNEL == 3 && ((mask_top && ky == 0) || (mask_left && kx == 0))) xv = '0;
+                        x1[q * KK + ky * KERNEL + kx] <= xv;
+                    end
                 end
             end
-        end
-        return sum;
-    endfunction
+            // 2
+            wv2 <= wv1;
+            for (int n = 0; n < NP; n++) x2[n] <= x1[n];
 
+            for (int p = 0; p < PAR_OC; p++) begin
+                // 3, 4
+                for (int n = 0; n < NP; n++) begin
+                    m3[p][n] <= 48'(mul_q16(x2[n], wv2[(p * NP + n) * 32 +: 32]));
+                    m4[p][n] <= m3[p][n];
+                end
+                // 5
+                for (int q = 0; q < PAR_IC; q++) begin
+                    logic signed [47:0] a;
+                    a = '0;
+                    for (int k = 0; k < KK; k++) a = a + m4[p][q * KK + k];
+                    s5[p][q] <= a;
+                end
+                // 6
+                begin
+                    logic signed [47:0] a;
+                    a = '0;
+                    for (int q = 0; q < PAR_IC; q++) a = a + s5[p][q];
+                    s6[p] <= a;
+                end
+                // 7
+                if (tg[6].v) begin
+                    logic signed [47:0] a;
+                    a = (tg[6].first ? {biases[int'(tg[6].ocg) * PAR_OC + p], 16'h0000} : acc[p]) + s6[p];
+                    acc[p] <= a;
+                    r7[p]  <= a[47:16];
+                end
+                // 8: alamat sigmoid; paruh atas dicerminkan ke j = 2047 - idx
+                begin
+                    logic [21:0] xo;
+                    logic [10:0] idx;
+                    xo     = 22'(r7[p] + 32'sh0010_0000);
+                    idx    = xo[20:10];
+                    sw8[p] <= sig_rom[idx[10] ? 10'(2047 - int'(idx)) : idx[9:0]];
+                    u8[p]  <= idx[10];
+                    f8[p]  <= xo[9:0];
+                    x8[p]  <= r7[p];
+                    c8[p]  <= (r7[p] >= 32'sh0010_0000) ? 2'd2 : (r7[p] < -32'sh0010_0000) ? 2'd0 : 2'd1;
+                end
+                // 9
+                sw9[p] <= sw8[p];
+                u9[p]  <= u8[p];
+                f9[p]  <= f8[p];
+                x9[p]  <= x8[p];
+                c9[p]  <= c8[p];
+                // 10: L[idx] dan L[idx+1]
+                if (u9[p]) begin
+                    lo10[p] <= 32'd65536 - 32'(sw9[p][31:16]);
+                    hi10[p] <= 32'd65536 - 32'(sw9[p][15:0]);
+                end else begin
+                    lo10[p] <= 32'(sw9[p][15:0]);
+                    hi10[p] <= 32'(sw9[p][31:16]);
+                end
+                f10[p] <= f9[p];
+                x10[p] <= x9[p];
+                c10[p] <= c9[p];
+                // 11
+                begin
+                    logic [31:0] d;
+                    d = (hi10[p] - lo10[p]) * f10[p];
+                    sig11[p] <= lo10[p] + (d >> 10);
+                    x11[p]   <= x10[p];
+                    c11[p]   <= c10[p];
+                end
+                // 12, 13
+                pm12[p] <= 48'(mul_q16(x11[p], sig11[p]));
+                x12[p]  <= x11[p];
+                c12[p]  <= c11[p];
+                pm13[p] <= pm12[p];
+                x13[p]  <= x12[p];
+                c13[p]  <= c12[p];
+            end
+        end
+    end
+
+    // ---------------- kendali & keluaran ----------------
     always_ff @(posedge clk) begin
         if (!rst_n) begin
             state     <= S_STREAM;
             g_ic      <= '0;
             g_oc      <= '0;
+            waddr     <= '0;
             mask_top  <= 1'b0;
             mask_left <= 1'b0;
             valid_out <= 1'b0;
             pixel_out <= '0;
-            for (int p = 0; p < PAR_OC; p++) acc[p] <= '0;
+            obuf      <= '0;
         end else begin
             if (valid_out && ready_out) valid_out <= 1'b0;
+
+            // Hasil akhir satu grup saluran keluaran
+            if (adv && tg[NT].v) begin
+                logic [(OUT_CHANNELS*32)-1:0] ob;
+                ob = obuf;
+                for (int p = 0; p < PAR_OC; p++) begin
+                    logic signed [31:0] y;
+                    if (!USE_SILU)           y = x13[p];
+                    else if (c13[p] == 2'd2) y = x13[p];
+                    else if (c13[p] == 2'd0) y = '0;
+                    else                     y = pm13[p][47:16];
+                    ob[(int'(tg[NT].ocg) * PAR_OC + p) * 32 +: 32] = y;
+                end
+                obuf <= ob;
+                if (tg[NT].fin) begin
+                    pixel_out <= ob;
+                    valid_out <= 1'b1;
+                end
+            end
 
             case (state)
                 S_STREAM: begin
@@ -253,34 +426,26 @@ module conv_kxk #(
                         state     <= S_COMPUTE;
                         g_ic      <= '0;
                         g_oc      <= '0;
+                        waddr     <= '0;
                         mask_top  <= (gy == YW'(1));
                         mask_left <= (gx == XW'(1));
                     end
                 end
 
                 S_COMPUTE: begin
-                    for (int p = 0; p < PAR_OC; p++) begin
-                        logic signed [63:0] s;
-                        logic signed [31:0] r;
-                        s = mac_step(p);
-                        acc[p] <= s;
+                    if (adv) begin
+                        waddr <= waddr + 1'b1;
                         if (g_ic == ICGW'(N_ICG - 1)) begin
-                            r = s[47:16];
-                            pixel_out[(int'(g_oc)*PAR_OC + p)*32 +: 32] <= USE_SILU ? silu_q16(r) : r;
-                        end
-                    end
-
-                    if (g_ic == ICGW'(N_ICG - 1)) begin
-                        g_ic <= '0;
-                        if (g_oc == OCGW'(N_OCG - 1)) begin
-                            g_oc      <= '0;
-                            valid_out <= 1'b1;
-                            state     <= S_STREAM;
+                            g_ic <= '0;
+                            if (g_oc == OCGW'(N_OCG - 1)) begin
+                                g_oc  <= '0;
+                                state <= S_STREAM;
+                            end else begin
+                                g_oc <= g_oc + 1'b1;
+                            end
                         end else begin
-                            g_oc <= g_oc + 1'b1;
+                            g_ic <= g_ic + 1'b1;
                         end
-                    end else begin
-                        g_ic <= g_ic + 1'b1;
                     end
                 end
             endcase

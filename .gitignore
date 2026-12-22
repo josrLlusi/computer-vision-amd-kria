@@ -14,6 +14,7 @@ runs/
 *.dat
 tb_cfg.svh
 tb_params.svh
+tb_cfg_int8.svh
 
 # Output simulator (ModelSim/Questa)
 work/
@@ -24,3 +25,14 @@ tcl_stacktrace.txt
 
 # OS
 .DS_Store
+
+# Hasil build Vivado untuk Zybo
+zybo/vivado_proj/
+zybo/reports/
+.Xil/
+
+# Uji Kria: data dan pembungkus hasil generate
+kria/data/
+kria/gen/
+kria/vivado_proj/
+kria/data_bb_i8/

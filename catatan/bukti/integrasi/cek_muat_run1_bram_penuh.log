@@ -1,0 +1,22 @@
+# Cek muat run 1: backbone@320 + head tim (RTL asli, ram_style "ultra" pada ram_tdp_act)
+# Sintesis out-of-context Vivado 2026.1, xck26-sfvc784-2LV-c
+
+WARNING: [Synth 8-12186] The ram_style = "ultra" set on RAM "ram_tdp_act:/mem_reg" is ignored because invalid write mode.
+WARNING: [Synth 8-12186] The ram_style = "ultra" set on RAM "ram_tdp_act:/mem_reg" is ignored because invalid write mode.
+... (berulang)
+CRITICAL WARNING: [Synth 8-7048] Resources of type BRAM have been overutilized even after performing resource management. Used = 455, Available = 288. 
+
+Block RAM: Final Mapping Report
++----------------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+--------------------------
+|Module Name           | RTL Object     | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights          
++----------------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+--------------------------
+|yolo26_head_core__GC0 | u_prog/mem_reg | 224 x 32(READ_FIRST)   | W | R | 224 x 32(READ_FIRST)   | W | R | Port A and B     | 0      | 1      | 1                        
+|yolo26_head_core__GC0 | u_par/mem_reg  | 1 K x 64(READ_FIRST)   | W | R | 1 K x 64(READ_FIRST)   | W | R | Port A and B     | 0      | 4      |                          
+|u_wgt                 | mem_reg        | 9 K x 128(READ_FIRST)  | W | R | 9 K x 128(READ_FIRST)  | W | R | Port A and B     | 0      | 48     | 3,3,3,3,3,3,3,3,3,3,3,3,3
+|yolo26_head_core__GC0 | u_lut/mem_reg  | 4 K x 32(READ_FIRST)   | W | R | 4 K x 32(READ_FIRST)   | W | R | Port A and B     | 1      | 6      | 3,2,1,1                  
+|yolo26_head_core__GC0 | u_sig/mem_reg  | 256 x 32(READ_FIRST)   | W | R | 256 x 32(READ_FIRST)   | W | R | Port A and B     | 0      | 1      | 1                        
+|u_act                 | mem_reg        | 36 K x 128(READ_FIRST) | W | R | 36 K x 128(READ_FIRST) | W | R | Port A and B     | 0      | 160    | 4,4,2,4,4,2,4,4,2,4,4,2,4
+|u_box                 | mem_reg        | 8 K x 16(READ_FIRST)   | W | R | 8 K x 16(READ_FIRST)   | W |   | Port A and B     | 0      | 6      | 3,3                      
+|yolo26_head_core__GC0 | u_out/mem_reg  | 1 K x 32(READ_FIRST)   | W | R | 1 K x 32(READ_FIRST)   | W |   | Port A and B     | 0      | 1      | 1                        
++----------------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+--------------------------
+

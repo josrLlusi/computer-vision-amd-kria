@@ -120,6 +120,22 @@ TIM = [r"WNS\(ns\)", r"Timing constraints are not met|All user specified timing 
 SIM = [r"beat diterima|word diterima", r"Siklus clock", r"STATUS", r"BUBBLE|BACKPRESSURE"]
 
 
+def keluaran_nb(rel, pola=None):
+    """Teks keluaran (stdout) semua sel notebook Jupyter, opsional disaring dengan regex."""
+    import json
+    with open(os.path.join(BUKTI, rel), encoding="utf-8") as f:
+        nb = json.load(f)
+    out = []
+    for c in nb["cells"]:
+        for o in c.get("outputs", []):
+            if o.get("output_type") == "stream" and o.get("name") == "stdout":
+                out += "".join(o["text"]).splitlines()
+    if pola:
+        rx = [re.compile(p) for p in pola]
+        out = [ln for ln in out if any(r.search(ln) for r in rx)]
+    return out
+
+
 def util_dedup(rel):
     seen, out = set(), []
     for ln in kutip(rel, UTIL):
@@ -165,6 +181,8 @@ s.append(tabel([
     ["7", "Perbandingan 5 - Kalibrasi skala: per gambar vs tetap"],
     ["8", "Hasil integrasi saat ini (bitstream KV260) dan cakupan verifikasi"],
     ["9", "Prioritas tim, keterbatasan, dan langkah berikutnya"],
+    ["10", "Riset novelty: penelitian terkait dan kandidat kebaruan"],
+    ["11", "Uji di board KV260 dan cek muat integrasi tahap 1 (backbone + head)"],
     ["Lampiran", "Daftar file bukti dan cara mengulang"],
 ], [2.5, 14.5]))
 s.append(PageBreak())
@@ -190,7 +208,9 @@ s.append(tabel([
 s.append(Spacer(1, 6))
 s.append(P("<b>Status terkini.</b> Backbone YOLO26n layer 0-5 versi INT8 sudah menjadi bitstream KV260 yang lolos "
            "timing 100 MHz (LUT 76%, BRAM 90%, DSP 6%). RTL lulus bit-exact di ModelSim, dan netlist hasil sintesis "
-           "dicek per blok di xsim. Uji di board belum dilakukan karena akses ke board hanya dari kampus."))
+           "dicek per blok di xsim. Bitstream ini sudah diuji di board KV260: P3 dan layer 5 bit-exact (0 mismatch), "
+           "38,8 ms per frame 640x640. Head dari tim juga lulus di board (100/100 baris deteksi bit-exact). "
+           "Cek muat menunjukkan backbone 320x320 dan head muat bersama di satu KV260 (bagian 11)."))
 
 # ---- 2 lingkungan ----------------------------------------------------------------
 s.append(P("2. Lingkungan uji dan cara mengukur", "h1"))
@@ -402,7 +422,8 @@ s.append(tabel([
                        "backbone L0-L5 64x64, pembungkus AXI-Stream (TLAST)", "Semua bit-exact, jeda 20%, tahanan 30-50%"],
     ["Netlist pasca-sintesis (xsim)", "Conv layer 0, C3k2 layer 2 (simetris dan asimetris)", "Bit-exact"],
     ["Netlist backbone penuh", "205.318 instance", "Tidak bisa: lisensi xsim gratis maks. 50.000 instance"],
-    ["Board KV260", "Paket uji siap (bitstream, data, notebook)", "Belum, menunggu akses lab"],
+    ["Board KV260", "Bitstream backbone 640 lewat 2 AXI DMA (bagian 11)", "Bit-exact: P3 204.800/204.800 word, "
+                                                                          "layer 5 51.200/51.200 word"],
 ], [3.8, 8.2, 5.0]))
 s.append(Spacer(1, 4))
 s.append(kotak("backbone_int8/modelsim_axis_backbone_int8_64.log",
@@ -443,10 +464,208 @@ s.append(P("Angka di atas belum termasuk line buffer dan pemborosan BRAM. Backbo
            "akan dibahas dengan tim."))
 s.append(P("9.3 Langkah berikutnya", "h2"))
 s += L([
-    "Uji bitstream backbone INT8 di board KV260 (bit-exact dan kecepatan nyata).",
+    "Uji bitstream backbone INT8 di board KV260: <b>selesai</b>, bit-exact, 38,8 ms per frame (bagian 11).",
+    "Integrasi tahap 1 (backbone + head di satu bitstream, input 320): cek muat lolos, bitstream sedang dibangun "
+    "(bagian 11.3).",
     "Rancangan memori untuk layer 6 ke atas (URAM + DDR), lalu C3k2 versi c3k, SPPF, C2PSA, neck, dan head dalam INT8.",
     "Mengurangi BRAM line buffer (lebar 1024 bit dengan kedalaman hanya 80-160 memboroskan BRAM).",
-    "Bagian novelty (studi literatur dan posisi kontribusi) akan ditambahkan pada laporan berikutnya.",
+    "Menjalankan pengukuran mAP COCO val2017 memakai model integer (bit-exact dengan RTL) supaya bisa "
+    "dibandingkan langsung dengan penelitian terkait di bagian 10.",
+])
+s.append(PageBreak())
+
+# ---- 10 novelty ----------------------------------------------------------------------
+s.append(P("10. Riset novelty: posisi terhadap penelitian terkait", "h1"))
+s.append(P("10.1 Cara pencarian dan batasannya", "h2"))
+s.append(P("Pencarian dilakukan pada Desember 2026 lewat mesin pencari umum dan arXiv, dengan kata kunci YOLO/YOLO26/"
+           "YOLO11 + FPGA/KV260/RTL/streaming, kuantisasi INT8 asimetris, dan SiLU berbasis LUT. Ini <b>belum</b> "
+           "tinjauan pustaka sistematis. Sebelum dipakai di proposal atau paper, perlu dicek ulang di IEEE Xplore, "
+           "Scopus, dan ACM DL. Angka dari penelitian lain dikutip apa adanya dari sumbernya dan tidak kami ukur ulang."))
+
+s.append(P("10.2 Penelitian terkait yang paling dekat", "h2"))
+s.append(tabel([
+    ["Penelitian", "Model / board", "Pendekatan", "Catatan penting"],
+    ["[1] Karki, Ahmed, Jungeblut (arXiv 2607.13106, Juli 2026)",
+     "YOLO26n, YOLO11 / ZCU104",
+     "Vitis AI DPU (B512-B4096), INT8 PTQ",
+     "DPU tidak mendukung reshape, transpose, matmul, dan softmax, jadi attention C2PSA <b>diaproksimasi</b> "
+     "(softmax diganti hard-sigmoid, q&middot;k element-wise). SiLU diganti ReLU. YOLO26n COCO mAP50-95: "
+     "float asli 0,36, setelah modifikasi 0,31, di FPGA 0,29. 34,05 FPS end-to-end (B4096, video PETS2009)."],
+    ["[2] SATAY, Montgomerie-Corcoran dkk. (arXiv 2309.01587)",
+     "YOLOv3 sampai YOLOv8 / beberapa board",
+     "Toolflow arsitektur streaming, seluruh model di chip, pipeline dalam",
+     "Paling mirip dengan arsitektur kita (streaming per layer). Belum mencakup YOLO11/YOLO26 dan attention global."],
+    ["[3] SMOF (arXiv 2403.18921)",
+     "CNN modern termasuk YOLOv8n",
+     "Streaming per layer + memindahkan sebagian data ke memori luar",
+     "Relevan untuk masalah memori kita (bagian 9.2): buffer yang tidak muat dipindah ke DDR."],
+    ["[4] YOLOv3-Tiny di KV260 (arXiv 2507.18174)",
+     "YOLOv3-Tiny / KV260",
+     "Layer jaringan di FPGA, praproses dan NMS di ARM",
+     "Tidak 100% di FPGA. Membandingkan Posit8 dan INT8."],
+    ["[5] QYOLOv10 di KV260 (Integration, VLSI J., 2025)",
+     "YOLOv10 / KV260",
+     "Overlay DPU yang dikustomisasi, INT8",
+     "Latensi di bawah 25 ms. Memakai DPU, bukan RTL khusus."],
+    ["[6] Jacob dkk. (CVPR 2018)",
+     "Umum",
+     "Kuantisasi integer-only, aktivasi asimetris dengan zero point",
+     "Dasar skema INT8 kita (zero point dilipat ke bias). <b>Bukan</b> kebaruan kita."],
+], [3.6, 2.8, 3.6, 7.0]))
+s.append(Spacer(1, 4))
+s.append(P("Paper [1] menyatakan bahwa penelitian deteksi objek di FPGA sebelumnya didominasi YOLO versi lama, "
+           "sedangkan arsitektur modern berbasis attention seperti YOLOv11 dan YOLOv26 masih jarang diteliti. "
+           "Paper itu juga tidak mengutip implementasi RTL/HLS khusus untuk YOLO26 atau attention C2PSA. Pencarian "
+           "kami juga tidak menemukan implementasi seperti itu.", "p"))
+
+s.append(P("10.3 Apa yang BUKAN kebaruan (supaya klaim jujur)", "h2"))
+s += L([
+    "Arsitektur streaming per layer dengan pipeline: sudah ada di SATAY [2], FINN, dan SMOF [3].",
+    "INT8 asimetris dengan zero point yang dilipat ke bias: sudah standar sejak [6] (TFLite, gemmlowp).",
+    "Aktivasi non-linear lewat tabel (LUT): teknik umum di akselerator FPGA.",
+    "Kalibrasi skala tetap (PTQ): praktik standar.",
+])
+
+s.append(KeepTogether([P("10.4 Kandidat kebaruan proyek ini", "h2"), tabel([
+    ["#", "Kandidat", "Beda dengan penelitian terkait", "Status bukti saat ini"],
+    ["N1", "YOLO26n dalam RTL streaming buatan sendiri <b>tanpa mengganti operator</b>",
+     "[1] harus mengganti SiLU menjadi ReLU dan mengaproksimasi attention karena batasan DPU, sehingga mAP turun "
+     "0,36 ke 0,29. Kita mempertahankan SiLU persis lewat satu LUT 256 entri per layer yang sekaligus memuat "
+     "requant dan zero point, tanpa melatih ulang model.",
+     "Backbone L0-L5: presisi deteksi 94,5% terhadap float (kalibrasi tetap, bagian 7), bit-exact RTL dan netlist. "
+     "mAP model penuh belum diukur."],
+    ["N2", "Attention C2PSA <b>persis</b> (softmax asli) di hardware",
+     "DPU tidak bisa menjalankannya [1]. Kami belum menemukan RTL/HLS yang mengimplementasikan C2PSA secara persis.",
+     "Belum dimulai. Analisis memori (bagian 9.2) menunjukkan perlu buffer DDR, dengan pendekatan seperti SMOF [3]."],
+    ["N3", "Head NMS-free YOLO26 sepenuhnya di FPGA",
+     "Banyak sistem menjalankan NMS di CPU [4]. YOLO26 tidak memakai NMS, jadi pasca-proses bisa seluruhnya "
+     "di PL (top-k).",
+     "Head tim (24 layer conv INT8 + top-k) sudah lulus di board KV260: 100/100 baris bit-exact, 13,75 ms. "
+     "Sudah dicek muat bersama backbone (bagian 11). Belum disambung end-to-end."],
+    ["N4", "Metodologi verifikasi bit-exact berlapis (Python integer = RTL = netlist)",
+     "Hasil di board bisa diprediksi persis dari Python. Ini kontribusi rekayasa, lemah jika berdiri sendiri.",
+     "Sudah berjalan: log ModelSim dan xsim di catatan/bukti."],
+], [1.0, 3.9, 6.7, 5.4], sorot=[1, 2])]))
+s.append(Spacer(1, 4))
+
+s.append(P("10.5 Usulan klaim utama dan syarat pembuktiannya", "h2"))
+s.append(P("<b>Usulan:</b> \"Implementasi YOLO26n end-to-end di KV260 dalam RTL streaming khusus yang mempertahankan "
+           "operator asli (SiLU dan attention C2PSA tanpa aproksimasi), sebagai alternatif jalur DPU yang memerlukan "
+           "penggantian operator.\" Ini menggabungkan N1 dan N2 (baris hijau). N3 dan N4 menjadi kontribusi pendukung."))
+s.append(P("Supaya klaim ini sah, yang harus dipenuhi:"))
+s += L([
+    "Model penuh (backbone, neck, head) berjalan di board. Klaim tidak bisa dibuat hanya dari backbone.",
+    "mAP50-95 COCO val2017 diukur dengan protokol yang sama dengan [1]. Pembanding langsung: 0,29 (YOLO26n, DPU, "
+    "ZCU104). Target: lebih dekat ke float 0,36.",
+    "FPS, latensi, daya, dan pemakaian resource dilaporkan berdampingan dengan [1]. Jalur DPU kemungkinan lebih "
+    "cepat, jadi keunggulan kita yang perlu ditunjukkan adalah akurasi tanpa melatih ulang dan model yang tidak "
+    "diubah.",
+    "Pencarian literatur diulang secara sistematis sebelum menulis, karena bidang ini bergerak cepat ([1] baru "
+    "terbit Juli 2026).",
+])
+s.append(P("<b>Risiko.</b> Jika C2PSA persis ternyata tidak muat atau terlalu lambat, klaim mundur ke N1 saja "
+           "(SiLU persis + RTL streaming), yang lebih lemah tetapi masih berbeda dari jalur DPU.", "p"))
+
+s.append(P("10.6 Sumber", "h2"))
+s += L([
+    "[1] S. Karki, Q. A. Ahmed, T. Jungeblut, \"No Attention, No Problem: DPU-Aware Attention Approximation in "
+    "Modern YOLO on FPGA,\" arXiv:2607.13106, 2026.",
+    "[2] A. Montgomerie-Corcoran dkk., \"SATAY: A Streaming Architecture Toolflow for Accelerating YOLO Models "
+    "on FPGA Devices,\" arXiv:2309.01587, 2023.",
+    "[3] \"SMOF: Streaming Modern CNNs on FPGAs with Smart Off-Chip Eviction,\" arXiv:2403.18921, 2024.",
+    "[4] \"Real-Time Object Detection and Classification using YOLO for Edge FPGAs,\" arXiv:2507.18174, 2025.",
+    "[5] \"Low-latency QYOLOv10-based FPGA implementation for real-time object detection,\" Integration, the VLSI "
+    "Journal, 2025 (ScienceDirect S0167926025002482).",
+    "[6] B. Jacob dkk., \"Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only "
+    "Inference,\" CVPR 2018.",
+])
+
+# ---- 11 board + integrasi tahap 1 ------------------------------------------------------
+s.append(PageBreak())
+s.append(P("11. Uji di board KV260 dan cek muat integrasi tahap 1", "h1"))
+s.append(P("11.1 Hasil uji di board", "h2"))
+s.append(P("Kedua blok diuji di board KV260 lab (PYNQ, clock PL 100 MHz) dengan bitstream masing-masing. "
+           "Keluaran board dibandingkan word per word dengan golden dari model integer Python."))
+s.append(tabel([
+    ["Blok", "Bitstream / data", "Kecocokan dengan golden", "Waktu", "Catatan"],
+    ["Backbone L0-L5 INT8 (kami)", "yolo_bb_i8, 640x640, 2 AXI DMA",
+     "P3 204.800/204.800 word, layer 5 51.200/51.200 word (0 mismatch)",
+     "38,8 ms per frame (~25,8 fps), termasuk transfer DMA",
+     "Galat thd PyTorch float: P3 12,4%, layer 5 6,7%, sama dengan hasil simulasi (bagian 3)"],
+    ["Head YOLO26n (tim)", "yolo26_kria_bd, AXI-Lite, LANES 16, K 100, data uji 160",
+     "100/100 baris deteksi", "13,75 ms inti (72,7 fps); 26,8 ms dengan polling AXI-Lite",
+     "Daya terukur 3,33 W (INA260). CPU numpy INT8: 389,8 ms, jadi 28,35x lebih cepat"],
+], [3.0, 3.4, 3.6, 3.2, 3.8], sorot=[1, 2]))
+s.append(Spacer(1, 4))
+s.append(kotak("kria_board/uji_backbone_int8.ipynb", keluaran_nb("kria_board/uji_backbone_int8.ipynb"),
+               "keluaran notebook backbone di board"))
+s.append(kotak("kria_board/uji_head_tim_benchmark.csv", baca("kria_board/uji_head_tim_benchmark.csv"),
+               "benchmark head tim di board"))
+s.append(kotak("kria_board/uji_head_tim_kria.ipynb",
+               keluaran_nb("kria_board/uji_head_tim_kria.ipynb",
+                           [r'"(img_size|hw_mode|hw_core_ms|hw_core_fps|hw_power_w|bit_exact_rows_match|'
+                            r'speedup_hw_over_sw|total_macs)"']),
+               "ringkasan notebook head tim"))
+
+s.append(P("11.2 Cek muat: backbone 320x320 + head di satu KV260", "h2"))
+s.append(P("Model penuh 640 tidak muat di memori on-chip (bagian 9.2), jadi integrasi memakai masukan 320x320. "
+           "Head tim memang dibangkitkan untuk grid P3 40x40 (= masukan 320). Kedua blok disintesis bersama "
+           "(out-of-context, xck26) untuk melihat apakah muat sebelum membuat block design."))
+s.append(P("<b>Temuan.</b> Pada run pertama BRAM kurang: 455 RAMB18 dibutuhkan, hanya 288 tersedia. Hampir semuanya "
+           "dari head, terutama RAM aktivasi (160 BRAM36). Kode head sebenarnya sudah meminta UltraRAM "
+           "(<font face='Courier'>ram_style = \"ultra\"</font>), tetapi Vivado mengabaikannya (warning Synth 8-12186, "
+           "\"invalid write mode\"): URAM hanya mendukung mode tulis NO_CHANGE, sedangkan RAM head ditulis dengan "
+           "pola READ_FIRST. Atribut ini tidak pernah berlaku, juga di bitstream head yang lama."))
+s.append(P("<b>Perbaikan.</b> Modul baru <font face='Courier'>ram_tdp_uram</font>: saat sintesis memakai makro "
+           "Xilinx <font face='Courier'>xpm_memory_tdpram</font> (MEMORY_PRIMITIVE ultra, WRITE_MODE no_change), saat "
+           "simulasi model perilaku yang setara. Lima RAM besar head (aktivasi, bobot, LUT, box, parameter) "
+           "dipindah ke modul ini. Mencoba NO_CHANGE dengan RTL biasa tidak cukup: Vivado memecah RAM per byte "
+           "dan tetap menolak RAM bobot."))
+s.append(KeepTogether([tabel([
+    ["Run sintesis", "LUT", "BRAM36", "URAM", "DSP", "Hasil"],
+    ["1. RTL head asli", "-", "227,5 dibutuhkan (158%)", "0", "-", "Tidak muat (CRITICAL WARNING 8-7048)"],
+    ["2. Aktivasi + bobot head di URAM (XPM)", "90.564 (77,3%)", "138 (95,8%)", "26", "94", "Muat, sisa BRAM 6"],
+    ["3. Lima RAM head di URAM (XPM)", "90.299 (77,1%)", "122,5 (85,1%)", "32 (50%)", "94 (7,5%)",
+     "Muat, sisa BRAM 21,5; WNS sintesis +2,203 ns"],
+], [4.6, 2.4, 3.2, 1.6, 1.6, 3.6], sorot=[3])]))
+s.append(Spacer(1, 4))
+s.append(tabel([
+    ["Blok (run 3)", "LUT", "FF", "BRAM36 + RAMB18", "URAM", "DSP"],
+    ["Backbone L0-L5 INT8 @320", "78.092", "59.671", "108 + 23", "0", "72"],
+    ["Head tim", "11.021", "7.759", "3 + 0", "32", "22"],
+], [5.0, 2.4, 2.4, 3.2, 2.0, 2.0]))
+s.append(Spacer(1, 4))
+s.append(kotak("integrasi/cek_muat_run1_bram_penuh.log",
+               kutip("integrasi/cek_muat_run1_bram_penuh.log",
+                     [r"^# Cek", r"8-12186", r"berulang", r"CRITICAL", r"Module Name", r"u_act|u_wgt"]),
+               "run 1, BRAM penuh"))
+s.append(kotak("integrasi/util_cek_muat_backbone320_head_uram.rpt",
+               kutip("integrasi/util_cek_muat_backbone320_head_uram.rpt",
+                     [r"jumlah", r"\|\s+Instance\s+\|", r"^\| (gabung_top|  u_bb|  u_head) "]),
+               "run 3, pemakaian per blok"))
+s.append(kotak("integrasi/timing_cek_muat_backbone320_head_uram.rpt",
+               kutip("integrasi/timing_cek_muat_backbone320_head_uram.rpt", TIM, konteks_wns=True)[:4],
+               "run 3, timing pasca-sintesis 100 MHz"))
+if os.path.exists(os.path.join(BUKTI, "integrasi", "modelsim_head_uram_regresi.log")):
+    s.append(P("<b>Head tetap bit-exact dengan RAM baru.</b> Regresi milik tim (run_tests.sh: tes A dan C, uji gaya PS "
+               "lewat AXI-Lite) dan data head 320 penuh dengan parameter bitstream (5,44 juta siklus) dijalankan "
+               "ulang di ModelSim dengan RAM URAM. Semua PASS:"))
+    s.append(kotak("integrasi/modelsim_head_uram_regresi.log",
+                   kutip("integrasi/modelsim_head_uram_regresi.log",
+                         [r"^== ", r"words match|rows match", r"PASS|FAIL", r"CYCLES"]),
+                   "regresi head dengan ram_tdp_uram"))
+
+s.append(P("11.3 Integrasi tahap 1 dan langkah berikutnya", "h2"))
+s += L([
+    "<b>Block design tahap 1</b>: Zynq PS + backbone 320 (axi_dma_0: gambar masuk dan P3 keluar, axi_dma_1: layer 5 "
+    "keluar) + head (AXI-Lite di 0xA000_0000, interrupt ke PS), clock 100 MHz. Block design lolos validasi. "
+    "Bitstream sedang dibangun.",
+    "<b>Uji tahap 1 di board</b>: notebook <font face='Courier'>uji_gabungan_tahap1.ipynb</font> menguji kedua blok "
+    "di satu bitstream, masing-masing terhadap golden 320, lalu menjalankan keduanya bergantian beberapa kali. "
+    "Data golden backbone 320 memakai kalibrasi yang sama dengan bobot di bitstream (72/72 file hex identik).",
+    "<b>Tahap berikutnya</b>: menyambung P3 dan layer 5 ke layer 6-10 + neck (sementara INT8 di PS), lalu ke head, "
+    "dengan satu kalibrasi untuk seluruh jaringan. Hasilnya deteksi end-to-end dari gambar.",
+    "<b>Tahap 2</b>: layer 6-10 dan neck dipindah ke PL dengan buffer di DDR, supaya seluruh perhitungan di FPGA.",
 ])
 
 # ---- lampiran ----------------------------------------------------------------------
@@ -458,6 +677,9 @@ rows = [["File", "Isi"]]
 ket = {
     ".rpt": "Laporan Vivado (report_utilization / report_timing_summary)",
     ".log": "Log simulasi (ModelSim / xsim) atau log skrip evaluasi",
+    ".ipynb": "Notebook Jupyter dari board KV260 (dengan keluaran)",
+    ".html": "Ekspor HTML notebook dari board KV260",
+    ".csv": "Tabel benchmark dari board KV260",
 }
 for d in sorted(os.listdir(BUKTI)):
     p = os.path.join(BUKTI, d)

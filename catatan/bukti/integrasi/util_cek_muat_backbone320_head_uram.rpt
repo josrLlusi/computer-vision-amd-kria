@@ -1,0 +1,36 @@
+# Cek muat run akhir: 5 RAM head (u_act, u_wgt, u_lut, u_box, u_par) di UltraRAM lewat xpm_memory_tdpram (no_change)
+
+jumlah warning 8-12186 (ultra diabaikan): 0
+jumlah CRITICAL WARNING: 0
+
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Tue Dec 22 13:47:12 2026
+| Host         : DESKTOP-US49KTE running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 1 -file util_hier.txt
+| Design       : gabung_top
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|    Instance    |        Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| gabung_top     |                (top) |      90299 |      83936 |    6148 |  215 | 67430 |    111 |     23 |   32 |         94 |
+|   (gabung_top) |                (top) |       1186 |       1186 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|   u_bb         |   axis_backbone_int8 |      78092 |      71785 |    6148 |  159 | 59671 |    108 |     23 |    0 |         72 |
+|   u_head       | yolo26_head_kria_top |      11021 |      10965 |       0 |   56 |  7759 |      3 |      0 |   32 |         22 |
++----------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+
+

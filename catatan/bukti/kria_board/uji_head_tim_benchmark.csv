@@ -1,0 +1,4 @@
+Platform,Status Data,Latency (ms),Throughput (FPS),Speedup,Power (W),Power Source,Energi/Frame (mJ),Efisiensi (FPS/W)
+"Software (Python NumPy INT8, CPU)",Measured (lokal),389.783,2.57,1.00x,15.0,Asumsi TDP CPU aktif,5846.75,0.17
+"Hardware (Kria K26C PL, LANES=16 @ 100 MHz)",KRIA_K26C_HARDWARE,13.75,72.72,28.35x,3.33,Measured INA260/hwmon,45.79,21.84
+"Hardware E2E (+ polling AXI4-Lite, tanpa load)",KRIA_K26C_HARDWARE,26.814,37.29,14.54x,3.33,Measured INA260/hwmon,89.29,11.2

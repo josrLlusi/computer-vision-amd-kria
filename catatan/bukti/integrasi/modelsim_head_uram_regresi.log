@@ -1,0 +1,38 @@
+# Regresi head tim (run_tests.sh: tes A, C, AXI-Lite C) di ModelSim Intel FPGA Starter 2020.1
+# RTL head commit 2bbebf5 + ram_tdp_uram untuk u_act, u_wgt, u_lut, u_box, u_par (model perilaku NO_CHANGE)
+
+== tes A
+# CYCLES=33045
+# ROWS=16
+# Errors: 0, Warnings: 0
+activation RAM : 296/296 words match
+box RAM        : 336/336 words match
+detection rows : 16/16 rows match (rtl has 16)
+PASS
+== tes C
+# CYCLES=136909
+# ROWS=40
+# Errors: 0, Warnings: 0
+activation RAM : 1200/1200 words match
+box RAM        : 1344/1344 words match
+detection rows : 40/40 rows match (rtl has 40)
+PASS
+== AXI-Lite C
+# ID     = 59323648 (expect 59323648)
+# CFG    = LANES 16  K 40
+# loaded over AXI-Lite; starting
+# irq = 1 (expect 1)
+# ROWS=40
+# CYCLES=136909
+# Errors: 0, Warnings: 0
+activation RAM : 1200/1200 words match
+detection rows : 40/40 rows match (rtl has 40)
+PASS
+== head 320 penuh (data tim phase_2a/golden/320, parameter bitstream: LANES 16, K 100, AAW 16, WAW 14, PAW 11, LAW 13, PRW 8, BAW 14, IW 7, OUTAW 10, YXW 8, CW 7)
+# CYCLES=5442749
+# ROWS=100
+# Errors: 0, Warnings: 0
+activation RAM : 37700/37700 words match
+box RAM        : 8400/8400 words match
+detection rows : 100/100 rows match (rtl has 100)
+PASS

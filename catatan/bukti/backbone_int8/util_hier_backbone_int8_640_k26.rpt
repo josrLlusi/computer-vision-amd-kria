@@ -1,0 +1,46 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Mon Dec 21 23:46:41 2026
+| Host         : DESKTOP-US49KTE running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file util_hier.rpt
+| Design       : backbone_l0_l5_int8
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+--------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|         Instance        |             Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------+--------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| backbone_l0_l5_int8     |                          (top) |      83818 |      74061 |    9598 |  159 | 57252 |    116 |     20 |    0 |         72 |
+|   (backbone_l0_l5_int8) |                          (top) |       1138 |       1138 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|   u_l0                  |                  conv_kxk_int8 |       4240 |       3990 |     240 |   10 |  2220 |      1 |      0 |    0 |         16 |
+|   u_l1                  |  conv_kxk_int8__parameterized0 |       7529 |       6876 |     640 |   13 |  3681 |     10 |      0 |    0 |          4 |
+|   u_l2                  |                      c3k2_int8 |      17447 |      15045 |    2352 |   50 | 10535 |     19 |      7 |    0 |         16 |
+|     u_m_cv2             |  conv_kxk_int8__parameterized3 |       3459 |       3254 |     192 |   13 |  2176 |      5 |      1 |    0 |          2 |
+|     u_cv1               |  conv_kxk_int8__parameterized1 |       1858 |       1845 |       0 |   13 |  1581 |      2 |      1 |    0 |          4 |
+|     u_cv2               |  conv_kxk_int8__parameterized4 |       5988 |       5975 |       0 |   13 |  4086 |      7 |      3 |    0 |          8 |
+|     u_fifo              |                    stream_fifo |       2423 |        647 |    1776 |    0 |   116 |      0 |      0 |    0 |          0 |
+|     u_m_cv1             |  conv_kxk_int8__parameterized2 |       3688 |       3293 |     384 |   11 |  2576 |      5 |      2 |    0 |          2 |
+|   u_l3                  |  conv_kxk_int8__parameterized5 |      15660 |      14109 |    1536 |   15 | 10445 |     23 |      2 |    0 |          4 |
+|   u_l4                  |      c3k2_int8__parameterized0 |      19062 |      16226 |    2782 |   54 | 14717 |     17 |      9 |    0 |         28 |
+|     (u_l4)              |      c3k2_int8__parameterized0 |         71 |         71 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|     u_cv1               |  conv_kxk_int8__parameterized6 |       2512 |       2499 |       0 |   13 |  2576 |      2 |      2 |    0 |          8 |
+|     u_cv2               |  conv_kxk_int8__parameterized9 |       7604 |       7591 |       0 |   13 |  6211 |      7 |      5 |    0 |         16 |
+|     u_fifo              |    stream_fifo__parameterized0 |       2452 |        694 |    1758 |    0 |    80 |      0 |      0 |    0 |          0 |
+|     u_m_cv1             |  conv_kxk_int8__parameterized7 |       3399 |       2874 |     512 |   13 |  3244 |      6 |      1 |    0 |          2 |
+|     u_m_cv2             |  conv_kxk_int8__parameterized8 |       3024 |       2497 |     512 |   15 |  2606 |      2 |      1 |    0 |          2 |
+|   u_l5                  | conv_kxk_int8__parameterized10 |      18742 |      16677 |    2048 |   17 | 15654 |     46 |      2 |    0 |          4 |
++-------------------------+--------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+
+

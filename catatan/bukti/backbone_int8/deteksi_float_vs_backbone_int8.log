@@ -1,0 +1,13 @@
+Mon Dec 21 23:53:53 SEAST 2026
+== gambar_tes.jpeg
+Float: 2 deteksi: car 0.94, car 0.77
+persentil   100.0: cocok 2/2, deteksi INT8 2, IoU rata2 0.989, selisih conf rata2 +0.008 | galat L0:5.0% L1:10.4% L2:22.4% L3:13.5% L4:27.2% L5:14.5%
+persentil   99.99: cocok 2/2, deteksi INT8 2, IoU rata2 0.986, selisih conf rata2 +0.008 | galat L0:2.9% L1:7.2% L2:13.9% L3:8.2% L4:16.2% L5:8.2%
+== bus.jpg
+Float: 5 deteksi: person 0.90, bus 0.90, person 0.87, person 0.87, person 0.68
+persentil   100.0: cocok 5/5, deteksi INT8 5, IoU rata2 0.994, selisih conf rata2 -0.004 | galat L0:4.1% L1:7.9% L2:20.0% L3:12.5% L4:22.9% L5:12.1%
+persentil   99.99: cocok 5/5, deteksi INT8 5, IoU rata2 0.990, selisih conf rata2 -0.003 | galat L0:3.2% L1:6.5% L2:14.2% L3:8.7% L4:16.4% L5:8.6%
+== zidane.jpg
+Float: 2 deteksi: person 0.85, person 0.76
+persentil   100.0: cocok 2/2, deteksi INT8 2, IoU rata2 0.948, selisih conf rata2 -0.031 | galat L0:3.7% L1:10.9% L2:26.7% L3:17.6% L4:31.3% L5:16.9%
+persentil   99.99: cocok 2/2, deteksi INT8 2, IoU rata2 0.977, selisih conf rata2 -0.012 | galat L0:3.1% L1:9.3% L2:17.3% L3:11.1% L4:20.7% L5:10.7%

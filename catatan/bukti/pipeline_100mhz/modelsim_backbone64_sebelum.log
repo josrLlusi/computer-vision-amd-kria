@@ -1,0 +1,62 @@
+Reading pref.tcl
+
+# 2020.1
+
+# do sim/run_sim_backbone.do
+# 20
+# 50
+# 2
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 16:43:07 on Dec 21,2026
+# vlog -sv "+incdir+." rtl/conv_kxk.sv rtl/stream_fifo.sv rtl/c3k2.sv rtl/backbone_l0_l5.sv 
+# -- Compiling module conv_kxk
+# -- Compiling module stream_fifo
+# -- Compiling module c3k2
+# -- Compiling module backbone_l0_l5
+# 
+# Top level modules:
+# 	backbone_l0_l5
+# End time: 16:43:07 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 16:43:07 on Dec 21,2026
+# vlog -sv "+incdir+." tb/tb_backbone.sv 
+# -- Compiling module stream_source
+# -- Compiling module stream_sink
+# -- Compiling module tb_backbone
+# 
+# Top level modules:
+# 	tb_backbone
+# End time: 16:43:07 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs=""+acc"" work.tb_backbone "+BUBBLE=20" "+BACKPRESSURE=50" "+FRAMES=2" 
+# Start time: 16:43:07 on Dec 21,2026
+# Loading sv_std.std
+# Loading work.tb_backbone
+# Loading work.stream_source
+# Loading work.stream_sink
+# Loading work.backbone_l0_l5
+# Loading work.conv_kxk
+# Loading work.c3k2
+# Loading work.stream_fifo
+# ==================================================
+#  tb_backbone: mode backbone_l0_l5
+#   Input  : 64 x 64 x 3 ch
+#   Out1   : 8 x 8 x 128 ch
+#   Out2   : 4 x 4 x 128 ch
+# ==================================================
+# --------------------------------------------------
+#   [out1] beat diterima 128 / 128, mismatch 0, selisih maks 0 LSB
+#   [out2] beat diterima 32 / 32, mismatch 0, selisih maks 0 LSB
+#   Siklus clock : 84366
+# --------------------------------------------------
+#   STATUS: LULUS VERIFIKASI (bit-exact)
+# ==================================================
+# ** Note: $stop    : tb/tb_backbone.sv(256)
+#    Time: 843656 ns  Iteration: 0  Instance: /tb_backbone
+# Break in Task finish_test at tb/tb_backbone.sv line 256
+# Stopped at tb/tb_backbone.sv line 256
+#   [stream_fifo tb_backbone.g_chain.dut.u_l2.u_fifo] isi maksimum 36 dari 52 entri
+#   [stream_fifo tb_backbone.g_chain.dut.u_l4.u_fifo] isi maksimum 20 dari 36 entri
+# End time: 16:43:14 on Dec 21,2026, Elapsed time: 0:00:07
+# Errors: 0, Warnings: 0

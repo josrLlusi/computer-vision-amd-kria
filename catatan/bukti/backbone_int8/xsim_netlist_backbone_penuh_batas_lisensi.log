@@ -1,0 +1,1 @@
+ERROR: The current Vivado Simulator license tier you have, BASIC, does not meet the requirement to run the number of instances in this design. Number of instances in this design, 205318, exceed maximum allowed 50000. See the Vivado Licensing page for tier details and how to get the right license.

@@ -1,0 +1,66 @@
+Reading pref.tcl
+
+# 2020.1
+
+# do sim/run_sim_axis_int8.do
+# 20
+# 30
+# 2
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:49:29 on Dec 21,2026
+# vlog -sv "+incdir+." rtl/stream_fifo.sv rtl/int8/conv_kxk_int8.sv rtl/int8/c3k2_int8.sv rtl/int8/backbone_l0_l5_int8.sv 
+# -- Compiling module stream_fifo
+# -- Compiling module conv_kxk_int8
+# -- Compiling module c3k2_int8
+# -- Compiling module backbone_l0_l5_int8
+# 
+# Top level modules:
+# 	backbone_l0_l5_int8
+# End time: 23:49:29 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:49:29 on Dec 21,2026
+# vlog rtl/axis/axis_unpack.v rtl/axis/axis_backbone_int8.v 
+# -- Compiling module axis_unpack
+# -- Compiling module axis_backbone_int8
+# 
+# Top level modules:
+# 	axis_backbone_int8
+# End time: 23:49:29 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 23:49:29 on Dec 21,2026
+# vlog -sv "+incdir+." tb/int8/tb_axis_backbone_int8.sv 
+# -- Compiling module axis_i8_sink
+# -- Compiling module tb_axis_backbone_int8
+# 
+# Top level modules:
+# 	tb_axis_backbone_int8
+# End time: 23:49:29 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs=""+acc"" work.tb_axis_backbone_int8 "+BUBBLE=20" "+BACKPRESSURE=30" "+FRAMES=2" 
+# Start time: 23:49:29 on Dec 21,2026
+# Loading sv_std.std
+# Loading work.tb_axis_backbone_int8
+# Loading work.axis_backbone_int8
+# Loading work.backbone_l0_l5_int8
+# Loading work.conv_kxk_int8
+# Loading work.c3k2_int8
+# Loading work.stream_fifo
+# Loading work.axis_unpack
+# Loading work.axis_i8_sink
+# ==================================================
+#  tb_axis_backbone_int8: 64x64, 2 frame, BUBBLE=20%
+#   [p3] word diterima 4096 / 4096, mismatch 0, TLAST salah 0
+#   [l5] word diterima 1024 / 1024, mismatch 0, TLAST salah 0
+#   Siklus clock : 64081
+#   STATUS: LULUS (bit-exact, TLAST benar)
+# ==================================================
+# ** Note: $stop    : tb/int8/tb_axis_backbone_int8.sv(146)
+#    Time: 641106 ns  Iteration: 0  Instance: /tb_axis_backbone_int8
+# Break in Module tb_axis_backbone_int8 at tb/int8/tb_axis_backbone_int8.sv line 146
+# Stopped at tb/int8/tb_axis_backbone_int8.sv line 146
+#   [stream_fifo tb_axis_backbone_int8.dut.u_bb.u_l2.u_fifo] isi maksimum 40 dari 52 entri
+#   [stream_fifo tb_axis_backbone_int8.dut.u_bb.u_l4.u_fifo] isi maksimum 23 dari 36 entri
+# End time: 23:50:01 on Dec 21,2026, Elapsed time: 0:00:32
+# Errors: 0, Warnings: 0

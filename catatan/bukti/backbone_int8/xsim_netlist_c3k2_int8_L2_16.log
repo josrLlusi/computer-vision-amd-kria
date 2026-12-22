@@ -1,0 +1,18 @@
+
+
+source xsim.dir/snap/xsim_script.tcl
+# xsim {snap} -testplusarg FRAMES=2 -testplusarg BUBBLE=20 -testplusarg BACKPRESSURE=50 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==================================================
+ tb_int8 mode c3k2: in 16x16x32, out1 16x16x64, 2 frame
+  BUBBLE=20%
+  [out1] beat diterima 512 / 512, mismatch 0, selisih maks 0 LSB
+  Siklus clock : 35707
+  STATUS: LULUS (bit-exact)
+==================================================
+$stop called at time : 357366 ns : File "D:/kv_uji/ns_c3/tb_netlist.sv" Line 197
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:23:33 . Memory (MB): peak = 249.848 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 319800 KB (Peak: 319800 KB), Simulation CPU Usage: 1404702 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 01:37:43 2026...

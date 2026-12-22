@@ -1,0 +1,16 @@
+==================================================================
+ Data uji Kria - backbone L0-L5 INT8, 640x640
+==================================================================
+  Kalibrasi tetap: D:/kv_data/kalibrasi_asim_640_p99.99.npy
+  layer  bentuk            INT8 vs PyTorch (relatif)
+  L0     (16, 320, 320)    2.10e-02
+  L1     (32, 160, 160)    5.07e-02
+  L2     (64, 160, 160)    1.05e-01
+  L3     (64, 80, 80)      6.15e-02
+  L4     (128, 80, 80)     1.24e-01
+  L5     (128, 40, 40)     6.66e-02
+  Tersimpan: 72 file bobot L0i8 .. L5i8
+  Tersimpan: bb_input.npy, bb_gold_p3.npy, bb_gold_l5.npy, bb_ref.npz
+
+Folder: <folder sementara>/i8tmp
+Lanjut di Vivado (Tcl Console): set IMG 640; source kria/tambah_sumber_backbone_int8.tcl

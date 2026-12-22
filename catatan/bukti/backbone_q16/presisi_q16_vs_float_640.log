@@ -1,0 +1,18 @@
+==================================================================
+ Data uji backbone - mode chain
+==================================================================
+  Bobot  : D:/computer-vision-amd-kria/yolo26n.pt (BN dilebur, eps=0.001)
+  Input  : citra 'D:/computer-vision-amd-kria/assets/gambar_tes.jpeg' diubah ke 640x640
+  Menghitung golden integer (bisa beberapa menit untuk 640) ...
+  Cek BN-fold: numpy float vs PyTorch, selisih maks L4 4.90e-06, L5 8.94e-06
+
+  P3 (L4)   : 128 ch x 80 x 80 | Q16.16 vs float: err maks 2.26e-03 (148 LSB), relatif 3.28e-04
+  L5        : 128 ch x 40 x 40 | Q16.16 vs float: err maks 1.73e-03 (113 LSB), relatif 2.03e-04
+
+Mengekspor ...
+  Tersimpan: 24 file bobot/bias (L0.w.hex ... L5.b.hex)
+  Tersimpan: sigmoid_lut.hex        (2049 baris)
+  Tersimpan: tb_input.hex           (1228800 baris)
+  Tersimpan: gold_o1.hex            (819200 baris)
+  Tersimpan: gold_o2.hex            (204800 baris)
+  Tersimpan: tb_cfg.svh

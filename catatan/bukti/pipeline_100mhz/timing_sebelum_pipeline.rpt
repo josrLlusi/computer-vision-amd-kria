@@ -1,0 +1,641 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Mon Dec 21 16:35:43 2026
+| Host              : DESKTOP-US49KTE running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -file D:/kv_uji/timing.rpt
+| Design            : design_1_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : C
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity  Description                   Violations  
+---------  --------  ----------------------------  ----------  
+LUTAR-1    Warning   LUT drives async reset alert  3           
+TIMING-16  Warning   Large setup violation         512         
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -12.386    -6152.218                    551                42551        0.006        0.000                      0                42551        3.500        0.000                       0                 11230  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock     Waveform(ns)       Period(ns)      Frequency(MHz)
+-----     ------------       ----------      --------------
+clk_pl_0  {0.000 5.000}      10.000          100.000         
+clk_pl_1  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_pl_0          -12.386    -6152.218                    551                42455        0.006        0.000                      0                42455        3.500        0.000                       0                 11230  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**  clk_pl_0           clk_pl_0                 8.521        0.000                      0                   96        0.233        0.000                      0                   96  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :          551  Failing Endpoints,  Worst Slack      -12.386ns,  Total Violation    -6152.218ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.006ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -12.386ns  (required time - arrival time)
+  Source:                 design_1_i/yolo_l0/inst/u/u_conv/mac_step0_return28__1_replica_54/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[45]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        22.410ns  (logic 13.634ns (60.840%)  route 8.776ns (39.160%))
+  Logic Levels:           55  (CARRY8=12 DSP_A_B_DATA=3 DSP_ALU=6 DSP_M_DATA=3 DSP_MULTIPLIER=3 DSP_OUTPUT=6 DSP_PREADD_DATA=3 LUT2=2 LUT3=3 LUT4=6 LUT5=2 LUT6=5 MUXF7=1)
+  Clock Path Skew:        0.110ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.035ns = ( 13.035 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.160ns
+    Clock Pessimism Removal (CPR):    0.235ns
+  Clock Uncertainty:      0.130ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.893ns (routing 1.304ns, distribution 1.589ns)
+  Clock Net Delay (Destination): 2.819ns (routing 1.194ns, distribution 1.625ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       2.893     3.160    design_1_i/yolo_l0/inst/u/u_conv/aclk
+    SLICE_X34Y134        FDRE                                         r  design_1_i/yolo_l0/inst/u/u_conv/mac_step0_return28__1_replica_54/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y134        FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.112     3.272 r  design_1_i/yolo_l0/inst/u/u_conv/mac_step0_return28__1_replica_54/Q
+                         net (fo=5, routed)           0.119     3.392    design_1_i/yolo_l0/inst/u/u_conv/sel[1]_repN_54
+    SLICE_X34Y133        LUT2 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.135     3.527 r  design_1_i/yolo_l0/inst/u/u_conv/g6_b0__13_i_1/O
+                         net (fo=171, routed)         0.123     3.649    design_1_i/yolo_l0/inst/u/u_conv/g6_b0__13_i_1_n_0
+    SLICE_X34Y131        LUT4 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.152     3.801 r  design_1_i/yolo_l0/inst/u/u_conv/g0_b21__0__2_i_10/O
+                         net (fo=1, routed)           0.022     3.823    design_1_i/yolo_l0/inst/u/u_conv/g0_b21__0__2_i_10_n_0
+    SLICE_X34Y131        CARRY8 (Prop_CARRY8_SLICEM_S[1]_O[2])
+                                                      0.179     4.002 f  design_1_i/yolo_l0/inst/u/u_conv/g0_b21__0__2_i_3/O[2]
+                         net (fo=176, routed)         0.385     4.387    design_1_i/yolo_l0/inst/u/u_conv/g0_b21__0__2_i_3_n_13
+    SLICE_X34Y140        LUT4 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.186     4.573 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__79_i_88/O
+                         net (fo=6, routed)           0.226     4.799    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__79_i_88_n_0
+    SLICE_X34Y145        LUT4 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.056     4.855 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__87_i_32/O
+                         net (fo=88, routed)          0.458     5.312    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__87_i_32_n_0
+    SLICE_X45Y146        LUT5 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.137     5.449 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89_i_29/O
+                         net (fo=1, routed)           0.428     5.877    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89_i_29_n_0
+    SLICE_X42Y147        LUT5 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.224     6.101 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89_i_4/O
+                         net (fo=1, routed)           0.856     6.957    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/A[18]
+    DSP48E2_X4Y58        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[18]_A2_DATA[18])
+                                                      0.258     7.215 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_A_B_DATA_INST/A2_DATA[18]
+                         net (fo=1, routed)           0.000     7.215    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_A_B_DATA.A2_DATA<18>
+    DSP48E2_X4Y58        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[18]_A2A1[18])
+                                                      0.114     7.329 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_PREADD_DATA_INST/A2A1[18]
+                         net (fo=1, routed)           0.000     7.329    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_PREADD_DATA.A2A1<18>
+    DSP48E2_X4Y58        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[18]_U[38])
+                                                      0.700     8.029 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_MULTIPLIER_INST/U[38]
+                         net (fo=1, routed)           0.000     8.029    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_MULTIPLIER.U<38>
+    DSP48E2_X4Y58        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[38]_U_DATA[38])
+                                                      0.067     8.096 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_M_DATA_INST/U_DATA[38]
+                         net (fo=1, routed)           0.000     8.096    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_M_DATA.U_DATA<38>
+    DSP48E2_X4Y58        DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[38]_ALU_OUT[47])
+                                                      0.727     8.823 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.823    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X4Y58        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     8.990 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__89/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     9.004    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__90/PCIN[47]
+    DSP48E2_X4Y59        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[0])
+                                                      0.739     9.743 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__90/DSP_ALU_INST/ALU_OUT[0]
+                         net (fo=1, routed)           0.000     9.743    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__90/DSP_ALU.ALU_OUT<0>
+    DSP48E2_X4Y59        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[0]_P[0])
+                                                      0.146     9.889 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__90/DSP_OUTPUT_INST/P[0]
+                         net (fo=2, routed)           0.502    10.391    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__90_n_105
+    SLICE_X18Y131        LUT3 (Prop_B5LUT_SLICEM_I0_O)
+                                                      0.097    10.488 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_1128/O
+                         net (fo=2, routed)           0.243    10.731    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_1128_n_0
+    SLICE_X18Y131        LUT4 (Prop_C6LUT_SLICEM_I3_O)
+                                                      0.220    10.951 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_1136/O
+                         net (fo=1, routed)           0.029    10.980    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_1136_n_0
+    SLICE_X18Y131        CARRY8 (Prop_CARRY8_SLICEM_S[2]_CO[7])
+                                                      0.229    11.209 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_627/CO[7]
+                         net (fo=1, routed)           0.030    11.239    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_627_n_0
+    SLICE_X18Y132        CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
+                                                      0.078    11.317 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_624/O[0]
+                         net (fo=2, routed)           0.585    11.902    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_624_n_15
+    SLICE_X16Y140        LUT3 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.083    11.985 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_274/O
+                         net (fo=2, routed)           0.297    12.282    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_274_n_0
+    SLICE_X15Y133        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.152    12.434 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_282/O
+                         net (fo=1, routed)           0.013    12.447    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_282_n_0
+    SLICE_X15Y133        CARRY8 (Prop_CARRY8_SLICEL_S[1]_O[3])
+                                                      0.178    12.625 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_76/O[3]
+                         net (fo=3, routed)           0.237    12.862    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_76_n_12
+    SLICE_X13Y131        LUT3 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.226    13.088 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_80/O
+                         net (fo=2, routed)           0.556    13.644    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_80_n_0
+    SLICE_X10Y131        LUT6 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.080    13.724 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_18/O
+                         net (fo=1, routed)           0.032    13.756    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_18_n_0
+    SLICE_X10Y131        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.232    13.988 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_1/CO[7]
+                         net (fo=1, routed)           0.030    14.018    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_1_n_0
+    SLICE_X10Y132        CARRY8 (Prop_CARRY8_SLICEM_CI_O[2])
+                                                      0.093    14.111 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__111_i_2/O[2]
+                         net (fo=619, routed)         0.529    14.640    design_1_i/yolo_l0/inst/u/u_conv/mac_step0_return[34]
+    SLICE_X7Y131         LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.226    14.866 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_820/O
+                         net (fo=1, routed)           0.311    15.177    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_820_n_0
+    SLICE_X5Y134         LUT6 (Prop_B6LUT_SLICEM_I5_O)
+                                                      0.137    15.314 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_543/O
+                         net (fo=1, routed)           0.022    15.336    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_543_n_0
+    SLICE_X5Y134         MUXF7 (Prop_F7MUX_AB_SLICEM_I0_O)
+                                                      0.102    15.438 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_186/O
+                         net (fo=2, routed)           0.391    15.829    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_186_n_0
+    SLICE_X3Y135         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.226    16.055 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_58/O
+                         net (fo=1, routed)           0.203    16.258    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_58_n_0
+    SLICE_X4Y135         CARRY8 (Prop_CARRY8_SLICEM_DI[6]_CO[7])
+                                                      0.092    16.350 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_5/CO[7]
+                         net (fo=1, routed)           0.030    16.380    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_5_n_0
+    SLICE_X4Y136         CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.171    16.551 f  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1_i_4/O[7]
+                         net (fo=1, routed)           0.349    16.900    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/A[15]
+    DSP48E2_X1Y54        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[15]_A2_DATA[15])
+                                                      0.258    17.158 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_A_B_DATA_INST/A2_DATA[15]
+                         net (fo=1, routed)           0.000    17.158    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_A_B_DATA.A2_DATA<15>
+    DSP48E2_X1Y54        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[15]_A2A1[15])
+                                                      0.114    17.272 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_PREADD_DATA_INST/A2A1[15]
+                         net (fo=1, routed)           0.000    17.272    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_PREADD_DATA.A2A1<15>
+    DSP48E2_X1Y54        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[15]_U[36])
+                                                      0.700    17.972 f  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_MULTIPLIER_INST/U[36]
+                         net (fo=1, routed)           0.000    17.972    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_MULTIPLIER.U<36>
+    DSP48E2_X1Y54        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[36]_U_DATA[36])
+                                                      0.067    18.039 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_M_DATA_INST/U_DATA[36]
+                         net (fo=1, routed)           0.000    18.039    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_M_DATA.U_DATA<36>
+    DSP48E2_X1Y54        DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[36]_ALU_OUT[47])
+                                                      0.727    18.766 f  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    18.766    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X1Y54        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167    18.933 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014    18.947    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__0__0/PCIN[47]
+    DSP48E2_X1Y55        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[5])
+                                                      0.739    19.686 f  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__0__0/DSP_ALU_INST/ALU_OUT[5]
+                         net (fo=1, routed)           0.000    19.686    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__0__0/DSP_ALU.ALU_OUT<5>
+    DSP48E2_X1Y55        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[5]_P[5])
+                                                      0.146    19.832 r  design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__0__0/DSP_OUTPUT_INST/P[5]
+                         net (fo=1, routed)           0.240    20.072    design_1_i/yolo_l0/inst/u/u_conv/(null)[0].(null)[0].(null)[0].(null)[0].b1__0__0_n_100
+    SLICE_X4Y133         LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.138    20.210 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__111_i_56/O
+                         net (fo=1, routed)           0.018    20.228    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__111_i_56_n_0
+    SLICE_X4Y133         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.236    20.464 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__111_i_4/CO[7]
+                         net (fo=1, routed)           0.030    20.494    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__111_i_4_n_0
+    SLICE_X4Y134         CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
+                                                      0.078    20.572 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__111_i_3/O[0]
+                         net (fo=2, routed)           0.417    20.989    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/B[16]
+    DSP48E2_X1Y50        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[16]_B2_DATA[16])
+                                                      0.216    21.205 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_A_B_DATA_INST/B2_DATA[16]
+                         net (fo=1, routed)           0.000    21.205    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_A_B_DATA.B2_DATA<16>
+    DSP48E2_X1Y50        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[16]_B2B1[16])
+                                                      0.097    21.302 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_PREADD_DATA_INST/B2B1[16]
+                         net (fo=1, routed)           0.000    21.302    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_PREADD_DATA.B2B1<16>
+    DSP48E2_X1Y50        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[16]_U[43])
+                                                      0.773    22.075 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_MULTIPLIER_INST/U[43]
+                         net (fo=1, routed)           0.000    22.075    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_MULTIPLIER.U<43>
+    DSP48E2_X1Y50        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[43]_U_DATA[43])
+                                                      0.067    22.142 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_M_DATA_INST/U_DATA[43]
+                         net (fo=1, routed)           0.000    22.142    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_M_DATA.U_DATA<43>
+    DSP48E2_X1Y50        DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[43]_ALU_OUT[47])
+                                                      0.727    22.869 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    22.869    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X1Y50        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167    23.036 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__1__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014    23.050    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__2__0/PCIN[47]
+    DSP48E2_X1Y51        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[2])
+                                                      0.739    23.789 f  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__2__0/DSP_ALU_INST/ALU_OUT[2]
+                         net (fo=1, routed)           0.000    23.789    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__2__0/DSP_ALU.ALU_OUT<2>
+    DSP48E2_X1Y51        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[2]_P[2])
+                                                      0.146    23.935 r  design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__2__0/DSP_OUTPUT_INST/P[2]
+                         net (fo=2, routed)           0.346    24.281    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__2__0_n_103
+    SLICE_X4Y126         LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.080    24.361 r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out[487]_i_7/O
+                         net (fo=1, routed)           0.032    24.393    design_1_i/yolo_l0/inst/u/u_conv/pixel_out[487]_i_7_n_0
+    SLICE_X4Y126         CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.232    24.625 r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[487]_i_2/CO[7]
+                         net (fo=1, routed)           0.030    24.655    design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[487]_i_2_n_0
+    SLICE_X4Y127         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.161    24.816 r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[495]_i_2/O[5]
+                         net (fo=1, routed)           0.183    24.999    design_1_i/yolo_l0/inst/u/u_conv/mul_q16_return__3__0[29]
+    SLICE_X2Y127         LUT4 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.138    25.137 r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out[493]_i_1/O
+                         net (fo=8, routed)           0.433    25.570    design_1_i/yolo_l0/inst/u/u_conv/pixel_out[493]_i_1_n_0
+    SLICE_X2Y126         FDRE                                         r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[45]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000    10.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       2.819    13.035    design_1_i/yolo_l0/inst/u/u_conv/aclk
+    SLICE_X2Y126         FDRE                                         r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[45]/C
+                         clock pessimism              0.235    13.270    <hidden>
+                         clock uncertainty           -0.130    13.140    <hidden>
+    SLICE_X2Y126         FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.044    13.184    design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[45]
+  -------------------------------------------------------------------
+                         required time                         13.184    <hidden>
+                         arrival time                         -25.570    <hidden>
+  -------------------------------------------------------------------
+                         slack                                -12.386    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.006ns  (arrival time - required time)
+  Source:                 design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[322]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/yolo_l0/inst/u/u_unpack/buf_data_reg[322]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.450ns  (logic 0.112ns (24.889%)  route 0.338ns (75.111%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.342ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.608ns
+    Source Clock Delay      (SCD):    3.031ns
+    Clock Pessimism Removal (CPR):    0.235ns
+  Clock Net Delay (Source):      2.815ns (routing 1.194ns, distribution 1.621ns)
+  Clock Net Delay (Destination): 3.341ns (routing 1.304ns, distribution 2.037ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       2.815     3.031    design_1_i/yolo_l0/inst/u/u_conv/aclk
+    SLICE_X2Y141         FDRE                                         r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[322]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y141         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.112     3.143 r  design_1_i/yolo_l0/inst/u/u_conv/pixel_out_reg[322]/Q
+                         net (fo=1, routed)           0.338     3.481    design_1_i/yolo_l0/inst/u/u_unpack/D[322]
+    SLICE_X2Y129         FDRE                                         r  design_1_i/yolo_l0/inst/u/u_unpack/buf_data_reg[322]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       3.341     3.608    design_1_i/yolo_l0/inst/u/u_unpack/aclk
+    SLICE_X2Y129         FDRE                                         r  design_1_i/yolo_l0/inst/u/u_unpack/buf_data_reg[322]/C
+                         clock pessimism             -0.235     3.373    <hidden>
+    SLICE_X2Y129         FDRE (Hold_BFF2_SLICEM_C_D)
+                                                      0.102     3.475    design_1_i/yolo_l0/inst/u/u_unpack/buf_data_reg[322]
+  -------------------------------------------------------------------
+                         required time                         -3.475    <hidden>
+                         arrival time                           3.481    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.006    <hidden>
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP0ACLK  n/a            3.000         10.000      7.000      PS8_X0Y0  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+High Pulse Width  Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        8.521ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.233ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             8.521ns  (required time - arrival time)
+  Source:                 design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (recovery check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        1.178ns  (logic 0.344ns (29.204%)  route 0.834ns (70.796%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.078ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.044ns = ( 13.044 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.351ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.130ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.084ns (routing 1.304ns, distribution 1.780ns)
+  Clock Net Delay (Destination): 2.828ns (routing 1.194ns, distribution 1.634ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       3.084     3.351    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X4Y92          FDRE                                         r  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y92          FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.118     3.469 f  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.247     3.716    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X4Y92          LUT3 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.226     3.942 f  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=32, routed)          0.587     4.529    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X5Y89          FDCE                                         f  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000    10.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       2.828    13.044    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X5Y89          FDCE                                         r  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism              0.229    13.273    <hidden>
+                         clock uncertainty           -0.130    13.143    <hidden>
+    SLICE_X5Y89          FDCE (Recov_AFF_SLICEM_C_CLR)
+                                                     -0.093    13.050    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         13.050    <hidden>
+                         arrival time                          -4.529    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  8.521    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.233ns  (arrival time - required time)
+  Source:                 design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (removal check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.227ns  (logic 0.119ns (52.359%)  route 0.108ns (47.641%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.040ns
+    Source Clock Delay      (SCD):    1.857ns
+    Clock Pessimism Removal (CPR):    0.171ns
+  Clock Net Delay (Source):      1.706ns (routing 0.731ns, distribution 0.975ns)
+  Clock Net Delay (Destination): 1.853ns (routing 0.799ns, distribution 1.054ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.129     0.129    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.022     0.151 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       1.706     1.857    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X4Y92          FDRE                                         r  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y92          FDRE (Prop_AFF_SLICEM_C_Q)
+                                                      0.082     1.939 f  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=3, routed)           0.031     1.970    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X4Y92          LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.037     2.007 f  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=32, routed)          0.077     2.084    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X4Y92          FDPE                                         f  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  design_1_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  design_1_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y2 (CLOCK_ROOT)    net (fo=11482, routed)       1.853     2.040    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X4Y92          FDPE                                         r  design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.171     1.869    <hidden>
+    SLICE_X4Y92          FDPE (Remov_EFF_SLICEM_C_PRE)
+                                                     -0.018     1.851    design_1_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -1.851    <hidden>
+                         arrival time                           2.084    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.233    <hidden>
+
+
+
+
+

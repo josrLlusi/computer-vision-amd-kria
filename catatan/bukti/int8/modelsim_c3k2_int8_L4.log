@@ -1,0 +1,49 @@
+Reading pref.tcl
+
+# 2020.1
+
+# do sim/run_sim_int8.do
+# 20
+# 20
+# 2
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 13:39:45 on Dec 21,2026
+# vlog -sv "+incdir+." rtl/stream_fifo.sv rtl/int8/conv_kxk_int8.sv rtl/int8/c3k2_int8.sv 
+# -- Compiling module stream_fifo
+# -- Compiling module conv_kxk_int8
+# -- Compiling module c3k2_int8
+# 
+# Top level modules:
+# 	c3k2_int8
+# End time: 13:39:45 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 13:39:45 on Dec 21,2026
+# vlog -sv "+incdir+." tb/int8/tb_int8.sv 
+# -- Compiling module tb_int8
+# 
+# Top level modules:
+# 	tb_int8
+# End time: 13:39:46 on Dec 21,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -voptargs=""+acc"" work.tb_int8 "+BUBBLE=20" "+BACKPRESSURE=20" "+FRAMES=2" 
+# Start time: 13:39:46 on Dec 21,2026
+# Loading sv_std.std
+# Loading work.tb_int8
+# Loading work.c3k2_int8
+# Loading work.conv_kxk_int8
+# Loading work.stream_fifo
+# ==================================================
+#  tb_int8 mode c3k2: 8x8x64 -> 8x8x128, 2 frame
+#   BUBBLE=20% BACKPRESSURE=20%
+#   beat diterima 128 / 128, mismatch 0, selisih maks 0 LSB
+#   Siklus clock : 38532
+#   STATUS: LULUS (bit-exact)
+# ==================================================
+# ** Note: $stop    : tb/int8/tb_int8.sv(134)
+#    Time: 385365 ns  Iteration: 1  Instance: /tb_int8
+# Break in Module tb_int8 at tb/int8/tb_int8.sv line 134
+# Stopped at tb/int8/tb_int8.sv line 134
+#   [stream_fifo tb_int8.g_c3k2.dut.u_fifo] isi maksimum 20 dari 36 entri
+# End time: 13:39:49 on Dec 21,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0

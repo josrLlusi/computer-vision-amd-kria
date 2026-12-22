@@ -1,0 +1,56 @@
+Reading pref.tcl
+
+# 2020.1
+
+# do sim/run_sim_int8.do
+# 20
+# 50
+# 2
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 22:55:14 on Dec 21,2026
+# vlog -sv "+incdir+." rtl/stream_fifo.sv rtl/int8/conv_kxk_int8.sv rtl/int8/c3k2_int8.sv rtl/int8/backbone_l0_l5_int8.sv 
+# -- Compiling module stream_fifo
+# -- Compiling module conv_kxk_int8
+# -- Compiling module c3k2_int8
+# -- Compiling module backbone_l0_l5_int8
+# 
+# Top level modules:
+# 	backbone_l0_l5_int8
+# End time: 22:55:14 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 22:55:14 on Dec 21,2026
+# vlog -sv "+incdir+." tb/int8/tb_int8.sv 
+# -- Compiling module i8_sink
+# -- Compiling module tb_int8
+# 
+# Top level modules:
+# 	tb_int8
+# End time: 22:55:14 on Dec 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs=""+acc"" work.tb_int8 "+BUBBLE=20" "+BACKPRESSURE=50" "+FRAMES=2" 
+# Start time: 22:55:14 on Dec 21,2026
+# Loading sv_std.std
+# Loading work.tb_int8
+# Loading work.i8_sink
+# Loading work.backbone_l0_l5_int8
+# Loading work.conv_kxk_int8
+# Loading work.c3k2_int8
+# Loading work.stream_fifo
+# ==================================================
+#  tb_int8 mode backbone L0-L5: in 64x64x3, out1 8x8x128, 2 frame
+#   out2 4x4x128
+#   BUBBLE=20%
+#   [out1] beat diterima 128 / 128, mismatch 0, selisih maks 0 LSB
+#   [out2] beat diterima 32 / 32, mismatch 0, selisih maks 0 LSB
+#   Siklus clock : 63489
+#   STATUS: LULUS (bit-exact)
+# ==================================================
+# ** Note: $stop    : tb/int8/tb_int8.sv(205)
+#    Time: 634936 ns  Iteration: 0  Instance: /tb_int8
+# Break in Module tb_int8 at tb/int8/tb_int8.sv line 205
+# Stopped at tb/int8/tb_int8.sv line 205
+#   [stream_fifo tb_int8.g_chain.dut.u_l2.u_fifo] isi maksimum 40 dari 52 entri
+#   [stream_fifo tb_int8.g_chain.dut.u_l4.u_fifo] isi maksimum 23 dari 36 entri
+# End time: 22:55:52 on Dec 21,2026, Elapsed time: 0:00:38
+# Errors: 0, Warnings: 0

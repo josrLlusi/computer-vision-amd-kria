@@ -107,6 +107,26 @@ kedalaman 80-160).
    Waktu total perkiraan L6-22: CONV 15,9 + elemen 0,9 + attention 3,0 = sekitar 19,8 ms (belum termasuk
    aliran bobot DDR dan LOAD/STORE).
 5. Pengurut program + AXI master (bobot/aktivasi DDR) + AXI-Lite kontrol.
+   **Selesai**: `rtl/tahap2/t2_mesin.sv` (modul puncak, port vektor biasa). Pengurut: ambil instruksi (8 beat)
+   -> dekode -> CONV / ADD-MAXPOOL5 / ATTN / LOAD / STORE -> sampai END. AXI4 master 128 bit (burst INCR
+   maks 16 beat, tidak melewati 4 KB, maks 8 burst baca tertunda; STORE lewat FIFO 16 word). Memori aktivasi
+   `t2_mem` 24.576 x 128 bit (URAM), latensi baca 3. Peta AXI-Lite:
+   | Offset | Isi |
+   |---|---|
+   | 0x00 | tulis bit0 = start; baca = status |
+   | 0x04 | status: bit0 sibuk, bit1 selesai (lengket), bit2 galat AXI |
+   | 0x08 / 0x0C | IMG_BASE lo / hi (alamat image program di DDR) |
+   | 0x10 / 0x14, 0x18 / 0x1C, 0x20 / 0x24 | REG0 (L4), REG1 (L5), REG2 (image head), lo / hi |
+   | 0x28 - 0x38 | siklus total, CONV, ADD/MAXPOOL5, ATTN, lain (ambil instruksi, LOAD, STORE) |
+   | 0x3C | PC terakhir |
+   Sintesis OOC seluruh mesin: LUT 16.532 (pengurut+AXI 1.205, CONV 11.294, elemen 2.250, attention 1.782),
+   FF 10.744, DSP 355, URAM 12, BRAM 0,5, WNS +2,95 ns @ 100 MHz. Bukti: `bukti/tahap2/sintesis_t2_mesin_*`.
 6. Simulasi L6-22 penuh vs golden (bit-exact).
+   **Selesai**: `tb/tahap2/tb_t2_mesin.sv`, `sim/run_sim_t2_mesin.do` (data dari `buat_program_neck.py`).
+   Model DDR AXI dengan ready/valid acak (cek burst 4 KB, WLAST, WSTRB), program diberi lewat AXI-Lite.
+   gambar_tes, DDR siap 75%: image head 11.200/11.200 word sama, galat protokol 0, 99 instruksi,
+   2.032.801 siklus = 20,33 ms @ 100 MHz (CONV 16,0, elemen 0,9, ATTN 3,0, ambil instruksi/LOAD/STORE 0,4).
+   Gambar coco128 000000000650, DDR hanya siap 40%: juga 11.200/11.200 sama, 22,17 ms (aliran bobot melambat).
+   Bukti: `bukti/tahap2/modelsim_t2_mesin_*.log`.
 7. Sintesis/implementasi bersama backbone + head (cek LUT/BRAM/timing 100 MHz).
 8. Uji board: gambar -> deteksi, semua perhitungan di PL, dibandingkan dengan model integer.

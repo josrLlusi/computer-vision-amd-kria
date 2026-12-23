@@ -1,0 +1,42 @@
+Reading pref.tcl
+
+# 2020.1
+
+# set DIR D:/kv_t2/uji
+# D:/kv_t2/uji
+#  do sim/run_sim_t2_mesin.do
+# 75
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 14:43:20 on Dec 23,2026
+# vlog -sv rtl/tahap2/t2_conv.sv rtl/tahap2/t2_elt.sv rtl/tahap2/t2_attn.sv rtl/tahap2/t2_mesin.sv tb/tahap2/tb_t2_mesin.sv 
+# -- Compiling module t2_conv
+# ** Warning: rtl/tahap2/t2_conv.sv(29): (vlog-13314) Defaulting port 'inst' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module t2_elt
+# ** Warning: rtl/tahap2/t2_elt.sv(25): (vlog-13314) Defaulting port 'inst' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module t2_attn
+# ** Warning: rtl/tahap2/t2_attn.sv(30): (vlog-13314) Defaulting port 'inst' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module t2_mem
+# -- Compiling module t2_mesin
+# -- Compiling module tb_t2_mesin
+# 
+# Top level modules:
+# 	tb_t2_mesin
+# End time: 14:43:20 on Dec 23,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 3
+# vsim -voptargs=""+acc"" work.tb_t2_mesin "+DIR=D:/kv_t2/uji" "+PR=75" 
+# Start time: 14:43:20 on Dec 23,2026
+# Loading sv_std.std
+# Loading work.tb_t2_mesin
+# Loading work.t2_mesin
+# Loading work.t2_mem
+# Loading work.t2_conv
+# Loading work.t2_elt
+# Loading work.t2_attn
+# status 010, PC akhir 98, burst baca 9327, burst tulis 700, galat protokol 0
+# siklus: total 2032801 = CONV 1599593 + ADD/MAXPOOL5 92339 + ATTN 302058 + lain 38811  (20.33 ms @ 100 MHz)
+# image head: 11200/11200 word sama dengan golden (PR 75%)
+# STATUS: LULUS
+# ** Note: $finish    : tb/tahap2/tb_t2_mesin.sv(172)
+#    Time: 20340805 ns  Iteration: 1  Instance: /tb_t2_mesin
+# End time: 14:51:26 on Dec 23,2026, Elapsed time: 0:08:06
+# Errors: 0, Warnings: 0

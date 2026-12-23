@@ -60,7 +60,7 @@ Terakhir diperbarui: 22 Desember 2026.
 | `rtl/axis/` | Pembungkus AXI-Stream (untuk DMA): `axis_backbone_int8.v`, `axis_pack.v`, `axis_unpack.v`, `axis_conv_kxk.v` | Jose |
 | `rtl/conv_kxk.sv`, `rtl/c3k2.sv`, `rtl/backbone_l0_l5.sv`, `rtl/conv3x3_s2.sv` | Jalur Q16.16 (acuan presisi) | Jose |
 | `rtl/stream_fifo.sv` | FIFO stream, dipakai C3k2 | Jose |
-| `rtl/tahap2/` | Tahap 2 (layer 6-22 di PL): `t2_conv.sv` inti CONV INT8 terprogram (larik 16x16), `t2_elt.sv` ADD + MAXPOOL5, `t2_attn.sv` attention + softmax integer. Testbench `tb/tahap2/`, skrip `sim/run_sim_t2_*.do` | Jose |
+| `rtl/tahap2/` | Tahap 2 (layer 6-22 di PL): `t2_conv.sv` inti CONV INT8 terprogram (larik 16x16), `t2_elt.sv` ADD + MAXPOOL5, `t2_attn.sv` attention + softmax integer, `t2_mesin.sv` modul puncak (pengurut + AXI4 master + AXI-Lite + memori URAM). Testbench `tb/tahap2/`, skrip `sim/run_sim_t2_*.do` | Jose |
 | `rtl/yolo_*.v` | Blok dasar tim: conv, C3k, C3k2, C2PSA, SPPF, attention, SiLU, line buffer | Nicholas |
 | `rtl/conv_engine.v`, `det_post.v`, `topk_sorter.v`, `ram_tdp.v`, `yolo26_head_*.v` | Head YOLO26n (AXI-Lite di Kria) | Danny / tim |
 

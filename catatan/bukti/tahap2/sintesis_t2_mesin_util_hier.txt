@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Dec 23 14:46:48 2026
+| Host         : DESKTOP-US49KTE running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 1 -file util_hier.rpt
+| Design       : t2_mesin
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|   Instance   |  Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| t2_mesin     |   (top) |      16532 |      11450 |    4940 |  142 | 10744 |      0 |      1 |   12 |        355 |
+|   (t2_mesin) |   (top) |       1205 |       1129 |      76 |    0 |  1582 |      0 |      0 |    0 |          6 |
+|   u_attn     | t2_attn |       1782 |       1628 |     128 |   26 |  1683 |      0 |      1 |    0 |         39 |
+|   u_conv     | t2_conv |      11294 |       6447 |    4736 |  111 |  5834 |      0 |      0 |    0 |        288 |
+|   u_elt      |  t2_elt |       2250 |       2245 |       0 |    5 |  1645 |      0 |      0 |    0 |         22 |
++--------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
+
+

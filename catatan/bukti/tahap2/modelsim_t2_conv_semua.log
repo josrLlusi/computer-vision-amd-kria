@@ -1,0 +1,77 @@
+# python kria/e2e/siapkan_uji_rtl_t2.py --out <folder> --semua
+# vsim -c -do "set DAFTAR <folder>/daftar.txt; do sim/run_sim_t2_conv.do"   (GAP 20% = beat blob tertunda acak)
+Errors: 0, Warnings: 1
+LULUS <folder>/L6_cv1           3200/3200 word sama, 27263 siklus, blob 1104 beat
+LULUS <folder>/L6_m0_cv1        800/800 word sama, 3452 siklus, blob 160 beat
+LULUS <folder>/L6_m0_m0_cv1     800/800 word sama, 15238 siklus, blob 608 beat
+LULUS <folder>/L6_m0_m0_cv2     800/800 word sama, 15205 siklus, blob 608 beat
+LULUS <folder>/L6_m0_m1_cv1     800/800 word sama, 15249 siklus, blob 608 beat
+LULUS <folder>/L6_m0_m1_cv2     800/800 word sama, 15234 siklus, blob 608 beat
+LULUS <folder>/L6_m0_cv2        800/800 word sama, 3471 siklus, blob 160 beat
+LULUS <folder>/L6_m0_cv3        1600/1600 word sama, 6926 siklus, blob 304 beat
+LULUS <folder>/L6_cv2           3200/3200 word sama, 40682 siklus, blob 1616 beat
+LULUS <folder>/L7               1600/1600 word sama, 139053 siklus, blob 18576 beat
+LULUS <folder>/L8_cv1           1600/1600 word sama, 31399 siklus, blob 4240 beat
+LULUS <folder>/L8_m0_cv1        400/400 word sama, 4057 siklus, blob 560 beat
+LULUS <folder>/L8_m0_m0_cv1     400/400 word sama, 17472 siklus, blob 2352 beat
+LULUS <folder>/L8_m0_m0_cv2     400/400 word sama, 17522 siklus, blob 2352 beat
+LULUS <folder>/L8_m0_m1_cv1     400/400 word sama, 17482 siklus, blob 2352 beat
+LULUS <folder>/L8_m0_m1_cv2     400/400 word sama, 17436 siklus, blob 2352 beat
+LULUS <folder>/L8_m0_cv2        400/400 word sama, 4038 siklus, blob 560 beat
+LULUS <folder>/L8_m0_cv3        800/800 word sama, 8041 siklus, blob 1104 beat
+LULUS <folder>/L8_cv2           1600/1600 word sama, 46924 siklus, blob 6288 beat
+LULUS <folder>/L9_cv1           800/800 word sama, 15787 siklus, blob 2128 beat
+LULUS <folder>/L9_cv2           1600/1600 word sama, 62136 siklus, blob 8336 beat
+LULUS <folder>/L10_cv1          1600/1600 word sama, 31497 siklus, blob 4240 beat
+LULUS <folder>/L10_m0_attn_qkv_q 400/400 word sama, 4031 siklus, blob 560 beat
+LULUS <folder>/L10_m0_attn_qkv_k 400/400 word sama, 4045 siklus, blob 560 beat
+LULUS <folder>/L10_m0_attn_qkv_v 800/800 word sama, 8075 siklus, blob 1104 beat
+LULUS <folder>/L10_m0_attn_pe   800/800 word sama, 7662 siklus, blob 152 beat
+LULUS <folder>/L10_m0_attn_proj 800/800 word sama, 8057 siklus, blob 1104 beat
+LULUS <folder>/L10_m0_ffn0      1600/1600 word sama, 16117 siklus, blob 2192 beat
+LULUS <folder>/L10_m0_ffn1      800/800 word sama, 15664 siklus, blob 2128 beat
+LULUS <folder>/L10_cv2          1600/1600 word sama, 31488 siklus, blob 4240 beat
+LULUS <folder>/L13_cv1          3200/3200 word sama, 81008 siklus, blob 3152 beat
+LULUS <folder>/L13_m0_cv1       800/800 word sama, 3474 siklus, blob 160 beat
+LULUS <folder>/L13_m0_m0_cv1    800/800 word sama, 15229 siklus, blob 608 beat
+LULUS <folder>/L13_m0_m0_cv2    800/800 word sama, 15223 siklus, blob 608 beat
+LULUS <folder>/L13_m0_m1_cv1    800/800 word sama, 15238 siklus, blob 608 beat
+LULUS <folder>/L13_m0_m1_cv2    800/800 word sama, 15211 siklus, blob 608 beat
+LULUS <folder>/L13_m0_cv2       800/800 word sama, 3467 siklus, blob 160 beat
+LULUS <folder>/L13_m0_cv3       1600/1600 word sama, 6920 siklus, blob 304 beat
+LULUS <folder>/L13_cv2          3200/3200 word sama, 40680 siklus, blob 1616 beat
+LULUS <folder>/L16_cv1          6400/6400 word sama, 103867 siklus, blob 1072 beat
+LULUS <folder>/L16_m0_cv1       1600/1600 word sama, 6503 siklus, blob 56 beat
+LULUS <folder>/L16_m0_m0_cv1    1600/1600 word sama, 14644 siklus, blob 168 beat
+LULUS <folder>/L16_m0_m0_cv2    1600/1600 word sama, 14642 siklus, blob 168 beat
+LULUS <folder>/L16_m0_m1_cv1    1600/1600 word sama, 14645 siklus, blob 168 beat
+LULUS <folder>/L16_m0_m1_cv2    1600/1600 word sama, 14642 siklus, blob 168 beat
+LULUS <folder>/L16_m0_cv2       1600/1600 word sama, 6499 siklus, blob 56 beat
+LULUS <folder>/L16_m0_cv3       3200/3200 word sama, 12984 siklus, blob 96 beat
+LULUS <folder>/L16_cv2          6400/6400 word sama, 39076 siklus, blob 432 beat
+LULUS <folder>/L17              1600/1600 word sama, 60680 siklus, blob 2352 beat
+LULUS <folder>/L19_cv1          3200/3200 word sama, 40742 siklus, blob 1616 beat
+LULUS <folder>/L19_m0_cv1       800/800 word sama, 3462 siklus, blob 160 beat
+LULUS <folder>/L19_m0_m0_cv1    800/800 word sama, 15228 siklus, blob 608 beat
+LULUS <folder>/L19_m0_m0_cv2    800/800 word sama, 15225 siklus, blob 608 beat
+LULUS <folder>/L19_m0_m1_cv1    800/800 word sama, 15231 siklus, blob 608 beat
+LULUS <folder>/L19_m0_m1_cv2    800/800 word sama, 15225 siklus, blob 608 beat
+LULUS <folder>/L19_m0_cv2       800/800 word sama, 3478 siklus, blob 160 beat
+LULUS <folder>/L19_m0_cv3       1600/1600 word sama, 6921 siklus, blob 304 beat
+LULUS <folder>/L19_cv2          3200/3200 word sama, 40689 siklus, blob 1616 beat
+LULUS <folder>/L20              800/800 word sama, 69576 siklus, blob 9296 beat
+LULUS <folder>/L22_cv1          1600/1600 word sama, 46833 siklus, blob 6288 beat
+LULUS <folder>/L22_m0_0_cv1     400/400 word sama, 34679 siklus, blob 4656 beat
+LULUS <folder>/L22_m0_0_cv2     800/800 word sama, 34955 siklus, blob 4688 beat
+LULUS <folder>/L22_m0_1_attn_qkv_q 400/400 word sama, 4057 siklus, blob 560 beat
+LULUS <folder>/L22_m0_1_attn_qkv_k 400/400 word sama, 4037 siklus, blob 560 beat
+LULUS <folder>/L22_m0_1_attn_qkv_v 800/800 word sama, 8047 siklus, blob 1104 beat
+LULUS <folder>/L22_m0_1_attn_pe 800/800 word sama, 7654 siklus, blob 152 beat
+LULUS <folder>/L22_m0_1_attn_proj 800/800 word sama, 8061 siklus, blob 1104 beat
+LULUS <folder>/L22_m0_1_ffn0    1600/1600 word sama, 16025 siklus, blob 2192 beat
+LULUS <folder>/L22_m0_1_ffn1    800/800 word sama, 15743 siklus, blob 2128 beat
+LULUS <folder>/L22_cv2          1600/1600 word sama, 46799 siklus, blob 6288 beat
+==== RINGKASAN: 70/70 instruksi lulus (GAP 20%)
+STATUS: LULUS
+Errors: 0, Warnings: 0
+total siklus 70 CONV: 1588002 (15,9 ms @ 100 MHz); ideal 354,1 M MAC / 256 = 1383203

@@ -18,7 +18,7 @@ Instruksi = 32 word u32:
   w0      opcode | k << 4 | s << 8 | dw << 12 | nseg << 16
   w1-3    ref keluaran
   w4-15   ref masukan 0..3
-  CONV    w16 = pad(u8) | cout_chunk << 8 ;  w17 = offset par ;  w18 = offset LUT ;  w19 = offset bobot (byte image)
+  CONV    w16 = pad(u8) | cout_chunk << 8 ;  w17 = offset blob (byte image) ;  w18 = panjang blob (byte)
   ADD     w16 = za | zb << 8 | zo << 16 | sh << 24 (u8 masing-masing) ;  w17 = ma ;  w18 = mb
   ATTN    masukan q, k, v ;  w16 = nh | kd << 8 | hd << 16 ;  w17 = me ;  w18 = she | sho << 8 | zo << 16 ;  w19 = mo
   LOAD    ref keluaran = tujuan URAM ;  w16 = register pointer DDR ;  w17 = offset byte
@@ -27,11 +27,13 @@ Instruksi = 32 word u32:
 Register pointer DDR: 0 = keluaran layer 4 (P3 backbone), 1 = keluaran layer 5, 2 = image masukan head (P3/P4/P5
 di offset word 0 / 6400 / 9600, sama dengan in_base head tim).
 
-Image DDR (byte): [program][par][LUT][bobot], tiap bagian rata 64 byte.
-  par  : per saluran keluaran 8 byte: bias int32, M u16, SH u8, 0
-  LUT  : 256 byte int8 per CONV
-  bobot: padat  : untuk ubin keluaran t (16 sal): untuk ky,kx: untuk chunk masukan (urut segmen): 16 x 16 byte [oc][ic]
-         depthwise: untuk ubin t: untuk ky,kx: 16 byte
+Image DDR (byte): [program][blob CONV 0][blob CONV 1]..., tiap blob rata 64 byte. Blob = urutan yang dibaca
+mesin, jadi satu baca DDR berurutan per CONV (beat 128 bit = 16 byte):
+  LUT 256 byte (16 beat), lalu untuk tiap ubin keluaran t (16 saluran):
+    par 128 byte (8 beat): per saluran 8 byte = bias int32, M u16, SH u8, 0
+    bobot padat    : untuk ky,kx: untuk chunk masukan ci (urut segmen): 16 beat, beat j = lajur masukan j,
+                     16 byte = saluran keluaran 0..15  (blok [ic][oc] -> beat j langsung ke bank lajur j)
+    bobot depthwise: untuk ky,kx: 1 beat = 16 byte bobot saluran 0..15
 """
 import numpy as np
 
@@ -112,14 +114,14 @@ def rakit(r):
         return [base[t], cw(C) | (ref["coff"] // LANES) << 8 | (ref["c"] // LANES) << 16 | int(ref["up"]) << 24,
                 H << 16 | W]
 
-    # bagian image
-    par, lut, wgt = bytearray(), bytearray(), bytearray()
+    # instruksi + blob
+    blobs = []
     inst = []
     for o in seq:
         w = [0] * IW
-        k, s, dw = o.get("k", 0), o.get("s", 0), int(o.get("dw", False))
+        k, s_, dw = o.get("k", 0), o.get("s", 0), int(o.get("dw", False))
         nseg = len(o.get("inp", []))
-        w[0] = OP[o["op"]] | k << 4 | s << 8 | dw << 12 | nseg << 16
+        w[0] = OP[o["op"]] | k << 4 | s_ << 8 | dw << 12 | nseg << 16
         if "out" in o:
             w[1:4] = ref_w(dict(t=o["out"], coff=0, c=shape[o["out"]][0], up=False))
         for j, ref in enumerate(o.get("inp", [])):
@@ -127,21 +129,22 @@ def rakit(r):
         if o["op"] == "CONV":
             cout = o["cout"]
             w[16] = (o["pad"] & 0xFF) | cw(cout) << 8
-            w[17], w[18], w[19] = len(par), len(lut), len(wgt)
-            for oc in range(cout):
-                par += int(o["b"][oc]).to_bytes(4, "little", signed=True)
-                par += int(o["m"][oc]).to_bytes(2, "little") + bytes([int(o["sh"][oc]), 0])
-            lut += bytes((np.asarray(o["lut"]) & 0xFF).astype(np.uint8))
+            bl = bytearray(bytes((np.asarray(o["lut"]) & 0xFF).astype(np.uint8)))
             wq = np.asarray(o["w"])
             for t in range(cw(cout)):
+                for oc in range(t * 16, t * 16 + 16):
+                    bl += int(o["b"][oc]).to_bytes(4, "little", signed=True)
+                    bl += int(o["m"][oc]).to_bytes(2, "little") + bytes([int(o["sh"][oc]), 0])
                 for ky in range(k):
                     for kx in range(k):
                         if dw:
-                            wgt += bytes((wq[t * 16:(t + 1) * 16, 0, ky, kx] & 0xFF).astype(np.uint8))
+                            bl += bytes((wq[t * 16:(t + 1) * 16, 0, ky, kx] & 0xFF).astype(np.uint8))
                         else:
                             for ci in range(cw(wq.shape[1])):
-                                blk = wq[t * 16:(t + 1) * 16, ci * 16:(ci + 1) * 16, ky, kx]
-                                wgt += bytes((blk & 0xFF).astype(np.uint8).reshape(-1))
+                                blk = wq[t * 16:(t + 1) * 16, ci * 16:(ci + 1) * 16, ky, kx].T     # [ic][oc]
+                                bl += bytes((blk & 0xFF).astype(np.uint8).reshape(-1))
+            w[18] = len(bl)
+            blobs.append((len(inst), bl))
         elif o["op"] == "ADD":
             w[16] = (o["za"] & 0xFF) | (o["zb"] & 0xFF) << 8 | (o["z_out"] & 0xFF) << 16 | o["sh"] << 24
             w[17], w[18] = o["ma"], o["mb"]
@@ -152,27 +155,22 @@ def rakit(r):
             w[19] = o["mo"]
         elif o["op"] in ("LOAD", "STORE"):
             w[16], w[17] = o["reg"], o["off"]
-        assert all(0 <= v < 2**32 for v in w), (o.get("nama"), w)
         inst.append(w)
 
     P = Program()
     P.seq, P.shape, P.base, P.words, P.puncak = seq, shape, base, words, puncak
-    off_par = _al(len(inst) * IW * 4)
-    off_lut = _al(off_par + len(par))
-    off_wgt = _al(off_lut + len(lut))
-    for w, o in zip(inst, seq):           # offset relatif -> absolut dalam image
-        if o["op"] == "CONV":
-            w[17] += off_par
-            w[18] += off_lut
-            w[19] += off_wgt
-    img = bytearray(_al(off_wgt + len(wgt)))
+    pos = _al(len(inst) * IW * 4)
+    img = bytearray(pos)
+    for i, bl in blobs:
+        inst[i][17] = pos
+        img += bl + bytes(_al(len(bl)) - len(bl))
+        pos = len(img)
+    for w, o in zip(inst, seq):
+        assert all(0 <= v < 2**32 for v in w), (o.get("nama"), w)
     img[0:len(inst) * IW * 4] = np.asarray(inst, dtype=np.uint32).tobytes()
-    img[off_par:off_par + len(par)] = par
-    img[off_lut:off_lut + len(lut)] = lut
-    img[off_wgt:off_wgt + len(wgt)] = wgt
     P.img, P.inst = bytes(img), inst
-    P.bagian = dict(program=(0, len(inst) * IW * 4), par=(off_par, len(par)), lut=(off_lut, len(lut)),
-                    bobot=(off_wgt, len(wgt)))
+    P.bagian = dict(program=(0, len(inst) * IW * 4),
+                    blob_conv=(_al(len(inst) * IW * 4), sum(len(b) for _, b in blobs)))
     return P
 
 
@@ -201,9 +199,10 @@ def _s8(v):
     return v - 256 if v >= 128 else v
 
 
-def eksekusi(img, ddr, puncak, jejak=None):
+def eksekusi(img, ddr, puncak, jejak=None, snap=None):
     """img = image DDR (bytes); ddr = {reg: bytearray} (0: L4, 1: L5 dalam format HWC int8, 2: keluaran head).
-    jejak: dict opsional, diisi keluaran tiap instruksi (nama urutan) untuk dibandingkan dengan golden."""
+    jejak: dict opsional, diisi keluaran tiap instruksi (nama urutan) untuk dibandingkan dengan golden.
+    snap : dict opsional {pc: None}; diisi salinan memori aktivasi TEPAT SEBELUM instruksi pc (data uji RTL)."""
     from neck_int8 import EXP_LUT, _rshift_round
     mem = np.zeros((puncak, LANES), dtype=np.int64)
     u8 = np.frombuffer(img, dtype=np.uint8)
@@ -213,6 +212,8 @@ def eksekusi(img, ddr, puncak, jejak=None):
         op, k, s, dw, nseg = w[0] & 0xF, (w[0] >> 4) & 0xF, (w[0] >> 8) & 0xF, (w[0] >> 12) & 1, (w[0] >> 16) & 0xF
         if op == OP["END"]:
             break
+        if snap is not None and pc in snap:
+            snap[pc] = mem.copy()
         o1, o2, o3 = w[1:4]
         Ho, Wo = o3 >> 16, o3 & 0xFFFF
         refs = [w[4 + 3 * j:7 + 3 * j] for j in range(nseg)]
@@ -233,19 +234,21 @@ def eksekusi(img, ddr, puncak, jejak=None):
             x = np.concatenate([_baca(mem, *r, Hi, Wi) for r in refs])
             cin, cout = x.shape[0], (w[16] >> 8 & 0xFF) * LANES
             pad = _s8(w[16])
-            pr = np.frombuffer(img, dtype=np.uint8, count=8 * cout, offset=w[17]).reshape(cout, 8)
+            nt = cout // LANES
+            nci = 1 if dw else cin // LANES
+            per = 128 + k * k * (LANES if dw else nci * 256)          # byte per ubin
+            assert w[18] == 256 + nt * per
+            lut = u8[w[17]:w[17] + 256].astype(np.int8).astype(np.int64)
+            ub = u8[w[17] + 256:w[17] + w[18]].reshape(nt, per)
+            pr = ub[:, :128].reshape(cout, 8)
             b = pr[:, 0:4].copy().view(np.int32).reshape(-1).astype(np.int64)
             m = pr[:, 4:6].copy().view(np.uint16).reshape(-1).astype(np.int64)
             sh = pr[:, 6].astype(np.int64)
-            lut = u8[w[18]:w[18] + 256].astype(np.int8).astype(np.int64)
-            nt = cout // LANES
+            raw = ub[:, 128:].astype(np.int8).astype(np.int64)
             if dw:
-                raw = u8[w[19]:w[19] + nt * k * k * LANES].astype(np.int8).astype(np.int64)
                 wq = raw.reshape(nt, k, k, LANES).transpose(0, 3, 1, 2).reshape(cout, 1, k, k)
-            else:
-                nci = cin // LANES
-                raw = u8[w[19]:w[19] + nt * k * k * nci * 256].astype(np.int8).astype(np.int64)
-                wq = raw.reshape(nt, k, k, nci, LANES, LANES).transpose(0, 4, 3, 5, 1, 2).reshape(cout, cin, k, k)
+            else:   # (t, ky, kx, ci, ic, oc) -> (t, oc, ci, ic, ky, kx)
+                wq = raw.reshape(nt, k, k, nci, LANES, LANES).transpose(0, 5, 3, 4, 1, 2).reshape(cout, cin, k, k)
             from neck_int8 import _conv_int
             acc = _conv_int(x, wq, b, k, s, cout if dw else 1, pad)
             pre = np.clip(_rshift_round(acc * m[:, None, None], sh[:, None, None]), -128, 127)

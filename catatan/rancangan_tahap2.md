@@ -78,6 +78,15 @@ kedalaman 80-160).
    Puncak memori aktivasi 24.000 word x 128 bit = 375 KB (sekitar 12 URAM). Image DDR 2,06 MB
    (program 12,7 KB, par 53 KB, LUT 18 KB, bobot 2,03 MB). Bukti: `bukti/tahap2/program_neck_*`.
 2. RTL inti CONV (1x1, 3x3 s1/s2, depthwise) + requant + LUT, testbench ModelSim per layer asli.
+   **Selesai**: `rtl/tahap2/t2_conv.sv` (larik MAC sistolik 16x16, bobot per tile 16 oc di 16 bank LUTRAM,
+   4 unit requant bergiliran, LUT SiLU 256 per oc), `tb/tahap2/tb_t2_conv.sv`, `sim/run_sim_t2_conv.do`,
+   data uji dari `kria/e2e/siapkan_uji_rtl_t2.py`. ModelSim: 70/70 CONV bit-exact (aliran bobot diberi
+   jeda acak 20%), total 1.588.002 siklus = 15,9 ms @ 100 MHz (ideal 1.383.203, efisiensi sekitar 87%).
+   Sintesis OOC xck26 @ 100 MHz: LUT 11.054 (logika 6.208, LUTRAM 4.736), FF 5.871, DSP 288, BRAM/URAM 0,
+   WNS +5,26 ns. Sintesis pertama tanpa `use_dsp` memakai 24.754 LUT (MAC dipetakan ke fabric).
+   Bukti: `bukti/tahap2/modelsim_t2_conv_semua.log`, `bukti/tahap2/sintesis_t2_conv_*`.
+   Catatan sumber daya: setelah tahap 1 tersisa sekitar 22 ribu LUT, jadi untuk langkah 3-5 tinggal sekitar
+   11 ribu LUT. Cadangan penghematan: bank bobot pindah ke BRAM (16 x RAMB36), atau larik 16x8.
 3. ADD, MAXPOOL5, upsample (alamat), concat (segmen).
 4. Unit attention + softmax integer.
 5. Pengurut program + AXI master (bobot/aktivasi DDR) + AXI-Lite kontrol.

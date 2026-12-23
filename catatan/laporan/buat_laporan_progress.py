@@ -764,13 +764,16 @@ s.append(tabel([
     ["End-to-end, logit kelas int16 (simulasi, ubah RTL)", "80,8%", "94,7%", "87,2", "0,970"],
     ["End-to-end, logit INT8 dipotong +-8/16/32 (tanpa ubah RTL)", "80,1-82,1%", "93,7-95,7%", "86,8-87,6", "0,970"],
     ["End-to-end, kalibrasi head ulang 32 gambar, p99,99", "84,0%", "95,9%", "89,6", "0,966"],
+    ["End-to-end, koreksi bias logit kelas +0,3 / +0,6 / +1,2", "94,1-98,7%", "46,7-76,1%", "63,4-84,1", "0,968"],
 ], [7.8, 2.2, 2.4, 1.8, 1.6], sorot=[4]))
 s.append(Spacer(1, 4))
 s.append(kotak("e2e/logit_kelas_acuan_one2one.log",
                kutip("e2e/logit_kelas_acuan_one2one.log", [r"^Acuan", r"cocok \d+/307"], maks=12),
                "simulasi presisi logit kelas dan sumber galat"))
-s.append(kotak("e2e/bias_logit_kelas_head.log", baca("e2e/bias_logit_kelas_head.log"),
-               "selisih logit kelas head INT8 terhadap float"))
+s.append(kotak("e2e/logit_kelas_koreksi_bias.log",
+               kutip("e2e/logit_kelas_koreksi_bias.log", [r"pilih sel"], maks=4) +
+               kutip("e2e/logit_kelas_koreksi_bias.log", [r"^\s+(int8_tim|int8_bias|p99\.99)\S*\s*: cocok"], maks=8),
+               "selisih logit kelas head INT8 terhadap float dan koreksi bias"))
 s.append(P("<b>Koreksi acuan:</b> versi awal laporan ini memakai <font face='Courier'>predict()</font> bawaan "
            "Ultralytics 8.4.x sebagai acuan (recall end-to-end 78,9%). Ternyata di versi ini mode end2end tidak aktif "
            "secara bawaan, sehingga <font face='Courier'>predict()</font> memakai cabang one2many + NMS, bukan cabang "
@@ -778,17 +781,20 @@ s.append(P("<b>Koreksi acuan:</b> versi awal laporan ini memakai <font face='Cou
            "logit one2many berbeda sampai 95. Angka di atas memakai acuan one2one yang benar; log lama disimpan sebagai "
            "<font face='Courier'>akurasi_e2e_320_vs_float_one2many.log</font>."))
 s.append(P("<b>Temuan:</b> logit kelas INT8 dengan satu skala bersama (sekitar 0,93 logit per LSB) membuat skor "
-           "hanya bernilai 0,28 / 0,50 / 0,72 / ... (terlihat di keluaran board). Namun simulasi menunjukkan logit int16 "
-           "<b>tidak</b> menaikkan F1 (87,1 menjadi 87,2): recall turun 7 poin dan presisi naik 8 poin. Penyebabnya, "
-           "logit dari layer head INT8 sebelumnya sudah rata-rata 0,6 logit di bawah float (simpangan 1,6), dan "
-           "pembulatan kasar kebetulan menaikkan sebagian deteksi di dekat ambang. Jadi usulan logit 16 bit "
-           "<b>dibatalkan</b>. Galat terbesar ada di layer-layer head INT8 (dikalibrasi hanya dengan 1 gambar); "
-           "kalibrasi head dengan 32 gambar sudah menaikkan F1 ke 89,6 tanpa mengubah RTL."))
+           "hanya bernilai 0,28 / 0,50 / 0,72 / ... (terlihat di keluaran board). Namun logit int16 <b>tidak</b> "
+           "menaikkan F1 (87,1 menjadi 87,2): recall turun 7 poin dan presisi naik 8 poin, jadi usulan logit 16 bit "
+           "<b>dibatalkan</b>. Koreksi bias logit (+0,3 sampai +1,2) juga menurunkan F1 (63-84), karena presisi anjlok. "
+           "Selisih logit INT8 terhadap float hampir tidak bias (rata-rata -0,2 di semua sel); angka -0,75 yang muncul "
+           "bila sel dipilih dari skor float tinggi adalah efek seleksi (bila dipilih dari skor INT8 tinggi justru "
+           "+0,19). Masalah sebenarnya adalah <b>derau</b> logit dari layer-layer head INT8 (simpangan 1,3 di semua sel, "
+           "2,2-2,5 di sel yang berskor). Kalibrasi head dengan 32 gambar menaikkan F1 ke 89,6 tanpa mengubah RTL; "
+           "penurunan derau lebih jauh butuh kalibrasi dengan data aplikasi atau quantization-aware training."))
 s.append(P("11.5 Langkah berikutnya", "h2"))
 s += L([
     "<b>Tahap 2</b>: layer 6-22 (termasuk C2PSA) dipindah ke PL dalam INT8 dengan buffer di DDR, supaya seluruh "
     "perhitungan di FPGA. Layer 6-22 di PS sekarang 221 ms dari 318 ms per frame.",
-    "Memperbaiki kalibrasi head INT8 (banyak gambar, koreksi bias logit) tanpa mengubah RTL; dibahas dengan tim.",
+    "Memperbaiki kalibrasi head INT8 dengan banyak gambar (sebaiknya dari data aplikasi) tanpa mengubah RTL; "
+    "dibahas dengan tim. Bila belum cukup: fine-tune dan quantization-aware training.",
     "Head 54 ms per frame di 320 menjadi bagian FPGA terlambat; percepatan head dibahas dengan tim.",
     "Pengukuran mAP COCO val2017 memakai model integer (bit-exact dengan board).",
 ])

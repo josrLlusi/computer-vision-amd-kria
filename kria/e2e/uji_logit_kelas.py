@@ -13,6 +13,11 @@ Varian yang dibandingkan (fitur masukan head sama: backbone INT8 -> neck numpy, 
                  skor ~0). Hanya angka kalibrasi (mult/shift layer terakhir + LUT sigmoid) yang berubah,
                  RTL dan format program SAMA. Dijalankan lewat golden.py asli (bit-exact RTL).
   float_logit  : logit layer terakhir tanpa requant (batas atas untuk presisi logit kelas)
+  int8_biasD   : INT8 tim, bias float layer kelas akhir + D logit (koreksi bias head INT8 yang rata-rata
+                 di bawah float). Hanya isi par (bias) layer kelas akhir yang berubah; RTL dan format sama.
+  int8_bias_cal: idem, D = -(rata-rata logit_int - logit_float) diukur di gambar kalibrasi [0:n_cal]
+                 (terpisah dari gambar uji), fitur rantai e2e, sel dengan skor float > 0,1.
+  p99.99 / p99.99_bias_cal : kalibrasi head ulang 32 gambar (persentil 99,99, --kal-pkl), tanpa / dengan koreksi bias
 Diagnosis sumber galat (awalan ff_ = fitur float model asli, e2e_ = fitur rantai board):
   ff_headfloat  : fitur float + head float (quantize.fchain/float_post) -> harus ~ acuan
   e2e_headfloat : fitur rantai + head float      -> galat backbone INT8 + neck saja
@@ -109,22 +114,77 @@ def head_float(q, head, feats, K=100):
     return np.c_[r[:, :4] * 4, r[:, 4] * 65535, r[:, 5]]
 
 
-def program_klip(hd, C):
-    """Program head tim dengan s_cls = C/127 (hanya layer kelas akhir + LUT sigmoid yang berubah)."""
-    st = copy.deepcopy(hd.st)
-    st["s_cls"] = C / 127.0
-    import cv2
-    from ultra_adapter import UltraHead
-    u = UltraHead(R.PT)
-    feats0, _ = u.features(cv2.imread(os.path.join(R.ROOT, "assets", "gambar_tes.jpeg")), R.N)
-    P = hd.q.build_program(u.head, st, feats0, u.nc, FB=5, lanes=16)
-    # pastikan hanya layer kelas akhir yang berbeda dari program tim
-    beda = [i for i, (a, b) in enumerate(zip(hd.P.layers, P.layers))
+_U = {}
+
+
+def _ultra():
+    if "u" not in _U:
+        import cv2
+        from ultra_adapter import UltraHead
+        u = UltraHead(R.PT)
+        _U["u"] = u
+        _U["f0"] = u.features(cv2.imread(os.path.join(R.ROOT, "assets", "gambar_tes.jpeg")), R.N)[0]
+    return _U["u"], _U["f0"]
+
+
+def program_varian(q, P0, st, s_cls=None, delta=0.0):
+    """Program head dari statistik st (format tim), opsional s_cls lain dan/atau bias layer kelas akhir + delta
+    logit. Memastikan hanya layer kelas akhir (dan LUT sigmoid bila s_cls berubah) yang berbeda dari P0."""
+    u, f0 = _ultra()
+    st = copy.deepcopy(st)
+    if s_cls is not None:
+        st["s_cls"] = s_cls
+    head = copy.deepcopy(u.head)
+    for s in range(3):
+        head["cls"][s][-1]["b"] = head["cls"][s][-1]["b"] + delta
+    P = q.build_program(head, st, f0, u.nc, FB=5, lanes=16)
+    beda = [i for i, (a, b) in enumerate(zip(P0.layers, P.layers))
             if not (np.array_equal(a.mult, b.mult) and np.array_equal(a.shift, b.shift)
                     and np.array_equal(a.w, b.w) and np.array_equal(a.bias, b.bias))]
     assert set(beda) <= set(lapisan_kelas_akhir(P)), beda
-    assert np.array_equal(hd.P.wgt, P.wgt) and hd.P.prog == P.prog
+    assert np.array_equal(P0.wgt, P.wgt) and P0.prog == P.prog
+    P._s_cls = st["s_cls"]
     return P
+
+
+def program_klip(hd, C):
+    """Program head tim dengan s_cls = C/127 (hanya layer kelas akhir + LUT sigmoid yang berubah)."""
+    return program_varian(hd.q, hd.P, hd.st, s_cls=C / 127.0)
+
+
+def ukur_bias(q, P, s_cls, fitur_list, ff_list):
+    """Selisih logit kelas head INT8 (sebelum pembulatan akhir) - logit float.
+    fitur_list = masukan head yang dikuantisasi (fitur rantai), ff_list = fitur float (acuan logit float).
+    Mengembalikan statistik untuk sel skor float > 0,1 (dipakai untuk D_cal) dan mencetak pembanding pemilihan
+    sel lain: memilih sel karena skor FLOAT tinggi membuat selisih tampak negatif (efek seleksi / regresi ke
+    rata-rata), memilih karena skor INT8 tinggi membuatnya tampak positif."""
+    import golden as g
+    u, _ = _ultra()
+    akhir = lapisan_kelas_akhir(P)
+    LI, LF = [], []
+    for fq, ff in zip(fitur_list, ff_list):
+        act = g.set_inputs(P, fq)
+        for i, Ly in enumerate(P.layers):
+            x = g.read_tensor(act, Ly.in_base, Ly.cin, Ly.H, Ly.W, P.L)
+            if i in akhir:
+                s = akhir.index(i)
+                t = (g.np_conv_acc(x, Ly) + Ly.bias[:, None, None]) * Ly.mult[:, None, None]
+                lg = t / 2.0 ** Ly.shift[:, None, None] * s_cls
+                fl = q.fchain(u.head["cls"][s], ff[s])[-1][1]
+                LI.append(lg.ravel())
+                LF.append(fl.ravel())
+                continue
+            y = g.run_layer_np(x, Ly)
+            if not Ly.sat16:
+                g.write_tensor(act, Ly.out_base, y, P.L)
+    li, lf = np.concatenate(LI), np.concatenate(LF)
+    d, th = li - lf, -2.1972                                     # logit skor 0,1
+    for nm, m in (("semua sel", np.ones_like(d, bool)), ("skor float > 0,1", lf > th), ("skor INT8 > 0,1", li > th),
+                  ("float ATAU INT8 > 0,1", (lf > th) | (li > th))):
+        print(f"    pilih sel {nm:<22}: n={int(m.sum()):>8}, rata2 (int - float) {d[m].mean():+.3f}, "
+              f"median {np.median(d[m]):+.3f}, std {d[m].std():.3f}")
+    m = lf > th
+    return float(d[m].mean()), float(np.median(d[m])), float(d[m].std()), int(m.sum())
 
 
 def main():
@@ -136,6 +196,9 @@ def main():
     ap.add_argument("--conf", type=float, default=0.25)
     ap.add_argument("--klip", type=float, nargs="*", default=[8, 12, 16, 24])
     ap.add_argument("--acuan", choices=["one2one", "one2many"], default="one2one")
+    ap.add_argument("--bias", type=float, nargs="*", default=[], help="koreksi bias logit kelas tetap (logit)")
+    ap.add_argument("--kal-pkl", default=os.path.join(HERE, "data", "kal_head_feats.pkl"),
+                    help="fitur rantai gambar kalibrasi [0:n_cal] (dibuat uji_e2e.py); kosong = lewati varian p99.99")
     a = ap.parse_args()
 
     import cv2
@@ -153,6 +216,34 @@ def main():
     for C in a.klip:
         PK[f"int8_klip{C:g}"] = program_klip(hd, C)
         print(f"  int8_klip{C:g}: s_cls {C/127:.4f} logit/LSB, program sama kecuali layer kelas akhir + LUT sigmoid")
+    # koreksi bias: diukur di gambar kalibrasi (terpisah dari gambar uji)
+    cal = files[:a.n_cal]
+    u0, _ = _ultra()
+    fe_cal, ff_cal = [], []
+    for fn in cal:
+        bgr = cv2.imread(fn)
+        rgb, *_ = R.letterbox(bgr)
+        fe_cal.append([f.astype(np.float64) for f in ch.fitur(rgb)[2]])
+        ff_cal.append(u0.features(bgr, R.N)[0])
+    for D in a.bias:
+        PK[f"int8_bias{D:g}"] = program_varian(hd.q, hd.P, hd.st, delta=D)
+    mb = ukur_bias(hd.q, hd.P, hd.st["s_cls"], [hd.quant(f) for f in fe_cal], ff_cal)
+    D_cal = -mb[0]
+    print(f"bias logit kelas head tim di {len(cal)} gambar kalibrasi (fitur rantai): rata2 {mb[0]:+.3f}, median "
+          f"{mb[1]:+.3f}, std {mb[2]:.3f}, n={mb[3]} -> koreksi D_cal = {D_cal:+.3f}")
+    PK["int8_bias_cal"] = program_varian(hd.q, hd.P, hd.st, delta=D_cal)
+    HP = {}
+    if a.kal_pkl and os.path.exists(a.kal_pkl):
+        import pickle
+        with open(a.kal_pkl, "rb") as f:
+            kal = pickle.load(f)
+        h2 = R.Head(kal, 99.99)
+        h2.P._s_cls = h2.st["s_cls"]
+        HP["p99.99"] = (h2, h2.P)
+        mb2 = ukur_bias(h2.q, h2.P, h2.st["s_cls"], [h2.quant(f) for f in fe_cal], ff_cal)
+        print(f"bias logit kelas head p99.99: rata2 {mb2[0]:+.3f}, median {mb2[1]:+.3f}, std {mb2[2]:.3f} "
+              f"-> koreksi {-mb2[0]:+.3f}")
+        HP["p99.99_bias_cal"] = (h2, program_varian(h2.q, h2.P, h2.st, delta=-mb2[0]))
     yolo = YOLO(R.PT)
     import torch
     net = YOLO(R.PT).model.eval()
@@ -161,7 +252,7 @@ def main():
     u = UltraHead(R.PT)
 
     import golden as g
-    mode = ["int8_tim", "int16", "float_logit"] + list(PK) + ["ff_headfloat", "e2e_headfloat", "ff_int8", "ff_int16"]
+    mode = ["int8_tim", "int16", "float_logit"] + list(PK) + list(HP) + ["ff_headfloat", "e2e_headfloat", "ff_int8", "ff_int16"]
     H = {m: dict(tp=0, nd=0, ious=[]) for m in mode}
     nref = 0
     for k, fn in enumerate(test):
@@ -185,6 +276,10 @@ def main():
         rows = {"int8_tim": hd.jalan(fq),
                 "int16": jalan_lebar(hd.P, fq, "int16"),
                 "float_logit": jalan_lebar(hd.P, fq, "float")}
+        for m, (h2, P2) in HP.items():
+            fq2 = h2.quant(fe)
+            act, box = g.golden_layers(P2, g.set_inputs(P2, fq2))
+            rows[m] = np.array(g.post(act, box, P2, 100), dtype=np.int64)
         rows["ff_headfloat"] = head_float(hd.q, u.head, ff)
         rows["e2e_headfloat"] = head_float(hd.q, u.head, [f.astype(np.float64) for f in fe])
         rows["ff_int8"] = hd.jalan(fqf)
@@ -207,8 +302,9 @@ def main():
     print(f"Deteksi float (acuan): {nref}")
     for m in mode:
         h = H[m]
-        print(f"  {m:<13}: cocok {h['tp']}/{nref} (recall {100*h['tp']/max(nref,1):.1f}%), "
-              f"presisi thd float {100*h['tp']/max(h['nd'],1):.1f}%, IoU rata2 "
+        rc, pr = h['tp'] / max(nref, 1), h['tp'] / max(h['nd'], 1)
+        print(f"  {m:<16}: cocok {h['tp']}/{nref} (recall {100*rc:.1f}%), "
+              f"presisi thd float {100*pr:.1f}%, F1 {200*rc*pr/max(rc+pr,1e-9):.1f}, IoU rata2 "
               f"{np.mean(h['ious']) if h['ious'] else 0:.3f}")
     print(f"Waktu total {time.time()-t0:.0f} s")
 

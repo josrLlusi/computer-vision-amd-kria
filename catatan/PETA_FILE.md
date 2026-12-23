@@ -9,6 +9,7 @@ Terakhir diperbarui: 22 Desember 2026.
 |---|---|
 | **Laporan progress (PDF)** | `catatan/laporan/laporan_progress_2026-12-22.pdf` |
 | Skrip pembuat PDF (jalankan ulang setelah ada bukti baru) | `catatan/laporan/buat_laporan_progress.py` |
+| **Laporan progress tahap 2 (PDF, murni FPGA)** | `catatan/laporan/laporan_progress_tahap2_2026-12-23.pdf` (skrip `catatan/laporan/buat_laporan_tahap2.py`) |
 | Catatan harian (apa yang dikerjakan, hasil, temuan) | `catatan/2026-12-21.md`, `catatan/2026-12-22.md` |
 | Bukti hasil uji di board Kria (notebook, HTML, CSV) | `catatan/bukti/kria_board/` |
 | Bukti simulasi dan sintesis (log ModelSim/xsim, laporan Vivado) | `catatan/bukti/<topik>/` (lihat bagian 3) |

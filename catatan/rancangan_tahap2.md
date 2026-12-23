@@ -97,6 +97,15 @@ kedalaman 80-160).
    Sintesis OOC: LUT 2.260, FF 1.686, DSP 22, WNS +5,29 ns. Bukti: `bukti/tahap2/*t2_elt*`.
    Total CONV + elemen: sekitar 13,3 ribu LUT, sisa sekitar 8,7 ribu untuk attention, pengurut, dan AXI.
 4. Unit attention + softmax integer.
+   **Selesai**: `rtl/tahap2/t2_attn.sv`, `tb/tahap2/tb_t2_attn.sv`, `sim/run_sim_t2_attn.do`. Per kepala dan
+   per baris query: muat q, S = q.k (16 DSP + pohon penjumlah, sekaligus catat maksimum), e = EXP_LUT (ROM 256),
+   R lewat pembagi berurutan 32 siklus, o = sum v.p (16 DSP MAC), requant serial 1 lajur per siklus.
+   Penyangga S/e 256 word (setengah BRAM). ModelSim: 8/8 ATTN bit-exact (L10 dan L22, 4 gambar:
+   gambar_tes + 3 gambar coco128), 150.625 siklus per ATTN = 1,5 ms (dua ATTN 3,0 ms).
+   Sintesis OOC: LUT 1.807, FF 1.658, DSP 39, BRAM 0,5, WNS +6,28 ns. Bukti: `bukti/tahap2/*t2_attn*`.
+   Total tiga unit: sekitar 15,1 ribu LUT, sisa sekitar 6,9 ribu untuk pengurut dan AXI.
+   Waktu total perkiraan L6-22: CONV 15,9 + elemen 0,9 + attention 3,0 = sekitar 19,8 ms (belum termasuk
+   aliran bobot DDR dan LOAD/STORE).
 5. Pengurut program + AXI master (bobot/aktivasi DDR) + AXI-Lite kontrol.
 6. Simulasi L6-22 penuh vs golden (bit-exact).
 7. Sintesis/implementasi bersama backbone + head (cek LUT/BRAM/timing 100 MHz).

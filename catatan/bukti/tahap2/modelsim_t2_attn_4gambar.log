@@ -1,0 +1,37 @@
+Reading pref.tcl
+
+# 2020.1
+
+# set DAFTAR D:/kv_t2/daftar_attn_multi.txt
+# D:/kv_t2/daftar_attn_multi.txt
+#  do sim/run_sim_t2_attn.do
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 14:34:39 on Dec 23,2026
+# vlog -sv rtl/tahap2/t2_attn.sv tb/tahap2/tb_t2_attn.sv 
+# -- Compiling module t2_attn
+# ** Warning: rtl/tahap2/t2_attn.sv(30): (vlog-13314) Defaulting port 'inst' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module tb_t2_attn
+# 
+# Top level modules:
+# 	tb_t2_attn
+# End time: 14:34:39 on Dec 23,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
+# vsim -voptargs=""+acc"" work.tb_t2_attn "+DAFTAR=D:/kv_t2/daftar_attn_multi.txt" 
+# Start time: 14:34:39 on Dec 23,2026
+# Loading sv_std.std
+# Loading work.tb_t2_attn
+# Loading work.t2_attn
+# LULUS D:/kv_t2/rtl_attn_000000000641/L10_m0_attn op 4, 800/800 word sama, 150625 siklus
+# LULUS D:/kv_t2/rtl_attn_000000000641/L22_m0_1_attn op 4, 800/800 word sama, 150625 siklus
+# LULUS D:/kv_t2/rtl_attn_000000000643/L10_m0_attn op 4, 800/800 word sama, 150625 siklus
+# LULUS D:/kv_t2/rtl_attn_000000000643/L22_m0_1_attn op 4, 800/800 word sama, 150625 siklus
+# LULUS D:/kv_t2/rtl_attn_000000000650/L10_m0_attn op 4, 800/800 word sama, 150625 siklus
+# LULUS D:/kv_t2/rtl_attn_000000000650/L22_m0_1_attn op 4, 800/800 word sama, 150625 siklus
+# LULUS D:/kv_t2/rtl_attn/L10_m0_attn            op 4, 800/800 word sama, 150625 siklus
+# LULUS D:/kv_t2/rtl_attn/L22_m0_1_attn          op 4, 800/800 word sama, 150625 siklus
+# ==== RINGKASAN: 8/8 instruksi lulus, total 1205000 siklus
+# STATUS: LULUS
+# ** Note: $finish    : tb/tahap2/tb_t2_attn.sv(77)
+#    Time: 12050365 ns  Iteration: 1  Instance: /tb_t2_attn
+# End time: 14:35:08 on Dec 23,2026, Elapsed time: 0:00:29
+# Errors: 0, Warnings: 0

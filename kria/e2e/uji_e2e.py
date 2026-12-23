@@ -2,7 +2,8 @@
 uji_e2e.py - Akurasi rantai end-to-end @320 (model integer = board) terhadap YOLO26n float.
 
 Untuk tiap gambar uji (letterbox 320):
-  float     : YOLO26n float penuh, predict() resmi Ultralytics (acuan)
+  float     : YOLO26n float penuh cabang one2one (end2end, tanpa NMS) = cabang head FPGA (acuan, bawaan).
+              --acuan one2many: predict() bawaan ultralytics 8.4.x (cabang one2many + NMS, BUKAN cabang FPGA)
   head_int8 : backbone + neck float, hanya head INT8 (kalibrasi tim)          -> galat head saja
   e2e_tim   : backbone INT8 -> neck numpy -> head INT8, kalibrasi head tim (1 gambar)
   e2e_pXX   : sama, kalibrasi head diulang pada fitur rantai kita (N gambar kalibrasi coco128),
@@ -58,6 +59,7 @@ def main():
     ap.add_argument("--conf", type=float, default=0.25)
     ap.add_argument("--pct", type=float, nargs="+", default=[100.0],
                     help="persentil kalibrasi head, boleh beberapa (100 = maksimum seperti quantize.calibrate tim)")
+    ap.add_argument("--acuan", choices=["one2one", "one2many"], default="one2one")
     ap.add_argument("--simpan-kal", default=os.path.join(HERE, "data", "kal_head_feats.pkl"),
                     help="cache fitur kalibrasi head")
     a = ap.parse_args()
@@ -95,6 +97,8 @@ def main():
     det.register_forward_pre_hook(lambda m, i: cap.__setitem__("x", [t.detach().numpy()[0].astype(np.float64)
                                                                     for t in i[0]]))
     yolo = YOLO(R.PT)
+    net = YOLO(R.PT).model.eval()
+    net.model[-1].end2end = True          # ultralytics 8.4.x: end2end tidak aktif secara bawaan
 
     mode = ("head_int8", "e2e_tim") + tuple(HK)
     H = {m: dict(tp=0, nd=0, ious=[]) for m in mode}
@@ -106,8 +110,14 @@ def main():
         x = torch.from_numpy(np.ascontiguousarray(rgb.transpose(2, 0, 1))).float()[None] / 255.0
         with torch.no_grad():
             model(x)
-        res = yolo.predict(rgb[..., ::-1].copy(), imgsz=R.N, conf=a.conf, verbose=False)[0]
-        y = np.c_[res.boxes.xyxy.numpy() * 4, res.boxes.conf.numpy() * 65535, res.boxes.cls.numpy()]
+        if a.acuan == "one2many":
+            res = yolo.predict(rgb[..., ::-1].copy(), imgsz=R.N, conf=a.conf, verbose=False)[0]
+            y = np.c_[res.boxes.xyxy.numpy() * 4, res.boxes.conf.numpy() * 65535, res.boxes.cls.numpy()]
+        else:
+            with torch.no_grad():
+                o = net(x)
+            o = (o[0] if isinstance(o, (tuple, list)) else o)[0].numpy()
+            y = np.c_[o[:, :4] * 4, o[:, 4] * 65535, o[:, 5]]
         ref = R.baris_ke_deteksi(y, r, left, top, bgr.shape[:2], a.conf)
         nref += len(ref)
         p3q, l5q, feats = ch.fitur(rgb)
@@ -129,7 +139,7 @@ def main():
 
     print("=" * 80)
     print(f"Gambar uji: {len(test)} (kalibrasi {len(cal)} gambar terpisah), masukan 320 letterbox, conf > {a.conf}")
-    print(f"Deteksi float (acuan): {nref}")
+    print(f"Deteksi float (acuan cabang {a.acuan}): {nref}")
     for m in mode:
         h = H[m]
         print(f"  {m:<12}: cocok {h['tp']}/{nref} (recall {100*h['tp']/max(nref,1):.1f}%), "

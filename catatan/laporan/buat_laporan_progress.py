@@ -752,29 +752,43 @@ s.append(KeepTogether([gambar_nb("kria_board/uji_end_to_end.ipynb"),
                        P("Hasil deteksi di board pada 7 gambar uji (gambar letterbox 320x320, digambar oleh notebook). "
                          "Sumber: <font face='Courier'>catatan/bukti/kria_board/uji_end_to_end.ipynb</font>", "cap")]))
 s.append(Spacer(1, 6))
-s.append(P("<b>Akurasi terhadap YOLO26n float</b> (<font face='Courier'>predict()</font> resmi @320), diukur di laptop "
-           "dengan model yang bit-exact dengan board, 97 gambar uji (96 coco128 + gambar_tes), 336 deteksi acuan, "
-           "conf > 0,25:"))
+s.append(P("<b>Akurasi terhadap YOLO26n float cabang one2one</b> (end2end, tanpa NMS, cabang yang sama dengan head "
+           "FPGA), diukur di laptop dengan model yang bit-exact dengan board, 97 gambar uji (96 coco128 + gambar_tes), "
+           "307 deteksi acuan, conf > 0,25. F1 = rata-rata harmonik recall dan presisi."))
 s.append(tabel([
-    ["Jalur", "Recall", "Presisi", "IoU rata-rata"],
-    ["Hanya head INT8 (backbone + neck float)", "81,0%", "86,9%", "0,949"],
-    ["End-to-end, kalibrasi head tim (yang dijalankan di board)", "78,9%", "84,7%", "0,945"],
-    ["End-to-end, kalibrasi head ulang (persentil 99,9-100)", "58,6-75,6%", "78,6-96,6%", "0,942-0,952"],
-], [8.6, 2.6, 2.6, 3.2], sorot=[2]))
+    ["Jalur", "Recall", "Presisi", "F1", "IoU"],
+    ["Fitur float + head float tim (cek acuan)", "100%", "100%", "100", "1,000"],
+    ["Fitur rantai (backbone INT8 + layer 6-22) + head float", "92,2%", "95,3%", "93,7", "0,985"],
+    ["Fitur float + head INT8 tim", "90,2%", "88,5%", "89,3", "0,975"],
+    ["End-to-end, head INT8 tim (yang dijalankan di board)", "87,9%", "86,3%", "87,1", "0,968"],
+    ["End-to-end, logit kelas int16 (simulasi, ubah RTL)", "80,8%", "94,7%", "87,2", "0,970"],
+    ["End-to-end, logit INT8 dipotong +-8/16/32 (tanpa ubah RTL)", "80,1-82,1%", "93,7-95,7%", "86,8-87,6", "0,970"],
+    ["End-to-end, kalibrasi head ulang 32 gambar, p99,99", "84,0%", "95,9%", "89,6", "0,966"],
+], [7.8, 2.2, 2.4, 1.8, 1.6], sorot=[4]))
 s.append(Spacer(1, 4))
-s.append(kotak("e2e/akurasi_e2e_320_vs_float.log",
-               kutip("e2e/akurasi_e2e_320_vs_float.log", [r"cocok \d+/336"], maks=12),
-               "akurasi rantai end-to-end vs float"))
-s.append(P("<b>Temuan:</b> backbone INT8 dan layer 6-22 hanya menambah galat sekitar 2 poin recall. Galat terbesar "
-           "datang dari head: logit kelas INT8 memakai satu skala bersama (sekitar 0,93 logit per LSB), sehingga skor "
-           "hanya bisa bernilai 0,28 / 0,50 / 0,72 / 0,86 / 0,94 (terlihat di keluaran board di atas). Deteksi di dekat "
-           "ambang 0,25 jadi mudah hilang atau muncul, dan kalibrasi ulang hanya menggeser recall terhadap presisi. "
-           "Usulan ke tim: logit kelas 16 bit (seperti jalur box). Ini mengubah RTL head, jadi perlu disepakati tim."))
+s.append(kotak("e2e/logit_kelas_acuan_one2one.log",
+               kutip("e2e/logit_kelas_acuan_one2one.log", [r"^Acuan", r"cocok \d+/307"], maks=12),
+               "simulasi presisi logit kelas dan sumber galat"))
+s.append(kotak("e2e/bias_logit_kelas_head.log", baca("e2e/bias_logit_kelas_head.log"),
+               "selisih logit kelas head INT8 terhadap float"))
+s.append(P("<b>Koreksi acuan:</b> versi awal laporan ini memakai <font face='Courier'>predict()</font> bawaan "
+           "Ultralytics 8.4.x sebagai acuan (recall end-to-end 78,9%). Ternyata di versi ini mode end2end tidak aktif "
+           "secara bawaan, sehingga <font face='Courier'>predict()</font> memakai cabang one2many + NMS, bukan cabang "
+           "one2one yang dijalankan head FPGA. Logit one2one PyTorch identik dengan head float tim (selisih maks 1e-4), "
+           "logit one2many berbeda sampai 95. Angka di atas memakai acuan one2one yang benar; log lama disimpan sebagai "
+           "<font face='Courier'>akurasi_e2e_320_vs_float_one2many.log</font>."))
+s.append(P("<b>Temuan:</b> logit kelas INT8 dengan satu skala bersama (sekitar 0,93 logit per LSB) membuat skor "
+           "hanya bernilai 0,28 / 0,50 / 0,72 / ... (terlihat di keluaran board). Namun simulasi menunjukkan logit int16 "
+           "<b>tidak</b> menaikkan F1 (87,1 menjadi 87,2): recall turun 7 poin dan presisi naik 8 poin. Penyebabnya, "
+           "logit dari layer head INT8 sebelumnya sudah rata-rata 0,6 logit di bawah float (simpangan 1,6), dan "
+           "pembulatan kasar kebetulan menaikkan sebagian deteksi di dekat ambang. Jadi usulan logit 16 bit "
+           "<b>dibatalkan</b>. Galat terbesar ada di layer-layer head INT8 (dikalibrasi hanya dengan 1 gambar); "
+           "kalibrasi head dengan 32 gambar sudah menaikkan F1 ke 89,6 tanpa mengubah RTL."))
 s.append(P("11.5 Langkah berikutnya", "h2"))
 s += L([
     "<b>Tahap 2</b>: layer 6-22 (termasuk C2PSA) dipindah ke PL dalam INT8 dengan buffer di DDR, supaya seluruh "
     "perhitungan di FPGA. Layer 6-22 di PS sekarang 221 ms dari 318 ms per frame.",
-    "Usulan logit kelas 16 bit di head (perlu kesepakatan tim) untuk memperbaiki recall.",
+    "Memperbaiki kalibrasi head INT8 (banyak gambar, koreksi bias logit) tanpa mengubah RTL; dibahas dengan tim.",
     "Head 54 ms per frame di 320 menjadi bagian FPGA terlambat; percepatan head dibahas dengan tim.",
     "Pengukuran mAP COCO val2017 memakai model integer (bit-exact dengan board).",
 ])

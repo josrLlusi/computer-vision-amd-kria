@@ -17,6 +17,7 @@ gambar -> letterbox 320 -> int8 (PS)
 | `rantai.py` | Model rantai di laptop: backbone integer (= bitstream), neck numpy, head golden tim (= RTL) |
 | `uji_e2e.py` | Akurasi rantai vs YOLO26n float di coco128; membandingkan kalibrasi head |
 | `siapkan_e2e.py` | Membuat paket board (bobot neck, program head, gambar uji, golden tiap tahap) |
+| `uji_logit_kelas.py` | Simulasi presisi logit kelas head (int8/int16/klip/float) dan pemisahan sumber galat |
 | `buat_notebook_e2e.py` | Membuat `uji_end_to_end.ipynb` untuk board |
 | `uji_notebook_tiruan.py` | Menjalankan sel notebook di laptop dengan pynq ditiru (cek logika sebelum ke board) |
 
@@ -36,3 +37,5 @@ Catatan:
 - Backbone memakai kalibrasi yang tertanam di bitstream (`kalibrasi_asim_640_p99.99.npy`).
 - Neck di PS memakai float32; di board hasilnya bisa beda +-1 di sedikit elemen masukan head dibanding
   laptop (urutan penjumlahan BLAS berbeda). Backbone tetap harus bit-exact.
+- Acuan akurasi = YOLO26n float cabang **one2one** (`end2end=True`). Di ultralytics 8.4.x `predict()` bawaan memakai
+  cabang one2many + NMS, yang bukan cabang head FPGA.

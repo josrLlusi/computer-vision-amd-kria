@@ -12,6 +12,7 @@ Daftar folder ditulis ke <out>/daftar.txt.
 Contoh (dari root repo):
   python kria/e2e/siapkan_uji_rtl_t2.py --out D:/kv_t2/rtl_conv
   python kria/e2e/siapkan_uji_rtl_t2.py --out D:/kv_t2/rtl_conv --semua      (semua CONV)
+  python kria/e2e/siapkan_uji_rtl_t2.py --out D:/kv_t2/rtl_elt --semua --jenis ADD MAXPOOL5
 """
 import argparse
 import os
@@ -41,7 +42,8 @@ def main():
     ap.add_argument("--image", default=os.path.join(R.ROOT, "assets", "gambar_tes.jpeg"))
     ap.add_argument("--kal", default=os.path.join(HERE, "data", "kal_neck_int8.pkl"))
     ap.add_argument("--out", required=True)
-    ap.add_argument("--semua", action="store_true", help="semua instruksi CONV")
+    ap.add_argument("--semua", action="store_true", help="semua instruksi dengan opcode di --jenis")
+    ap.add_argument("--jenis", nargs="*", default=["CONV"], help="opcode untuk --semua (CONV ADD MAXPOOL5 ATTN)")
     ap.add_argument("--op", nargs="*", default=None, help="nama instruksi (bawaan: daftar PILIH)")
     a = ap.parse_args()
 
@@ -68,7 +70,7 @@ def main():
 
     nama = [o.get("nama") for o in P.seq]
     if a.semua:
-        pcs = [i for i, o in enumerate(P.seq) if o["op"] == "CONV"]
+        pcs = [i for i, o in enumerate(P.seq) if o["op"] in a.jenis]
     else:
         pcs = [nama.index(n) for n in (a.op or PILIH)]
     snap = {pc: None for pc in pcs}

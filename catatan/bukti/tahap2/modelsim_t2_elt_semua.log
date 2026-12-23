@@ -1,0 +1,50 @@
+Reading pref.tcl
+
+# 2020.1
+
+# set DAFTAR D:/kv_t2/rtl_elt/daftar.txt
+# D:/kv_t2/rtl_elt/daftar.txt
+#  do sim/run_sim_t2_elt.do
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 14:27:06 on Dec 23,2026
+# vlog -sv rtl/tahap2/t2_elt.sv tb/tahap2/tb_t2_elt.sv 
+# -- Compiling module t2_elt
+# ** Warning: rtl/tahap2/t2_elt.sv(25): (vlog-13314) Defaulting port 'inst' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module tb_t2_elt
+# 
+# Top level modules:
+# 	tb_t2_elt
+# End time: 14:27:06 on Dec 23,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
+# vsim -voptargs=""+acc"" work.tb_t2_elt "+DAFTAR=D:/kv_t2/rtl_elt/daftar.txt" 
+# Start time: 14:27:06 on Dec 23,2026
+# Loading sv_std.std
+# Loading work.tb_t2_elt
+# Loading work.t2_elt
+# LULUS D:/kv_t2/rtl_elt/L6_m0_m0_add            op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L6_m0_m1_add            op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L8_m0_m0_add            op 2, 400/400 word sama, 813 siklus
+# LULUS D:/kv_t2/rtl_elt/L8_m0_m1_add            op 2, 400/400 word sama, 813 siklus
+# LULUS D:/kv_t2/rtl_elt/L9_mp0                  op 3, 800/800 word sama, 20007 siklus
+# LULUS D:/kv_t2/rtl_elt/L9_mp1                  op 3, 800/800 word sama, 20007 siklus
+# LULUS D:/kv_t2/rtl_elt/L9_mp2                  op 3, 800/800 word sama, 20007 siklus
+# LULUS D:/kv_t2/rtl_elt/L9_add                  op 2, 1600/1600 word sama, 3213 siklus
+# LULUS D:/kv_t2/rtl_elt/L10_m0_attn_o+pe        op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L10_m0_add1             op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L10_m0_add2             op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L13_m0_m0_add           op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L13_m0_m1_add           op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L16_m0_m0_add           op 2, 1600/1600 word sama, 3213 siklus
+# LULUS D:/kv_t2/rtl_elt/L16_m0_m1_add           op 2, 1600/1600 word sama, 3213 siklus
+# LULUS D:/kv_t2/rtl_elt/L19_m0_m0_add           op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L19_m0_m1_add           op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L22_m0_0_add            op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L22_m0_1_attn_o+pe      op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L22_m0_1_add1           op 2, 800/800 word sama, 1613 siklus
+# LULUS D:/kv_t2/rtl_elt/L22_m0_1_add2           op 2, 800/800 word sama, 1613 siklus
+# ==== RINGKASAN: 21/21 instruksi lulus, total 92255 siklus
+# STATUS: LULUS
+# ** Note: $finish    : tb/tahap2/tb_t2_elt.sv(77)
+#    Time: 923435 ns  Iteration: 1  Instance: /tb_t2_elt
+# End time: 14:27:09 on Dec 23,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0

@@ -88,6 +88,14 @@ kedalaman 80-160).
    Catatan sumber daya: setelah tahap 1 tersisa sekitar 22 ribu LUT, jadi untuk langkah 3-5 tinggal sekitar
    11 ribu LUT. Cadangan penghematan: bank bobot pindah ke BRAM (16 x RAMB36), atau larik 16x8.
 3. ADD, MAXPOOL5, upsample (alamat), concat (segmen).
+   **Selesai**: `rtl/tahap2/t2_elt.sv` (antarmuka memori sama dengan `t2_conv`), `tb/tahap2/tb_t2_elt.sv`,
+   `sim/run_sim_t2_elt.do`. Upsample dan concat tidak butuh unit sendiri: CONV membaca beberapa ref dan bit
+   `up` (sudah teruji di 70/70 CONV); split saluran lewat `coff` (dipakai juga oleh ADD L10/L22).
+   ADD: 2 baca per word, requant 8 lajur per siklus (2 siklus per word). MAXPOOL5: 25 baca per word.
+   ModelSim: 21/21 instruksi bit-exact (18 ADD + 3 MAXPOOL5), total 92.255 siklus = 0,92 ms
+   (MAXPOOL5 60 ribu siklus; bisa dipercepat dengan max terpisah baris/kolom bila perlu).
+   Sintesis OOC: LUT 2.260, FF 1.686, DSP 22, WNS +5,29 ns. Bukti: `bukti/tahap2/*t2_elt*`.
+   Total CONV + elemen: sekitar 13,3 ribu LUT, sisa sekitar 8,7 ribu untuk attention, pengurut, dan AXI.
 4. Unit attention + softmax integer.
 5. Pengurut program + AXI master (bobot/aktivasi DDR) + AXI-Lite kontrol.
 6. Simulasi L6-22 penuh vs golden (bit-exact).

@@ -1,0 +1,6 @@
+# python kria/e2e/buat_program_neck.py --image assets/gambar_tes.jpeg --out <folder>
+instruksi 99 {'LOAD': 2, 'CONV': 70, 'ADD': 18, 'MAXPOOL5': 3, 'ATTN': 2, 'STORE': 3, 'END': 1}
+puncak memori aktivasi 24000 word x 128 bit = 375 KB (~12 URAM 4Kx72)
+image DDR 2061.1 KB: program 12672 B @ 0, par 53248 B @ 12672, lut 17920 B @ 65920, bobot 2026752 B @ 83840
+eksekutor dari image terenkode: 93/93 operasi bit-exact, image masukan head sama
+file ditulis ke <folder>

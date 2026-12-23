@@ -1,0 +1,103 @@
+instruksi 99 {'LOAD': 2, 'CONV': 70, 'ADD': 18, 'MAXPOOL5': 3, 'ATTN': 2, 'STORE': 3, 'END': 1}
+puncak memori aktivasi 24000 word x 128 bit = 375 KB (~12 URAM 4Kx72)
+image DDR 2061.1 KB: program 12672 B @ 0, par 53248 B @ 12672, lut 17920 B @ 65920, bobot 2026752 B @ 83840
+
+  0 LOAD                            () -> L5@0
+  1 CONV     L6.cv1                 (L5) -> L6.cv1@3200 k1 s1 128->128 (20, 20)
+  2 CONV     L6.m0.cv1              (L6.cv1[64:128]) -> L6.m0.cv1@0 k1 s1 64->32 (20, 20)
+  3 CONV     L6.m0.m0.cv1           (L6.m0.cv1) -> L6.m0.m0.cv1@800 k3 s1 32->32 (20, 20)
+  4 CONV     L6.m0.m0.cv2           (L6.m0.m0.cv1) -> L6.m0.m0.cv2@1600 k3 s1 32->32 (20, 20)
+  5 ADD      L6.m0.m0.add           (L6.m0.cv1, L6.m0.m0.cv2) -> L6.m0.m0.add@800
+  6 CONV     L6.m0.m1.cv1           (L6.m0.m0.add) -> L6.m0.m1.cv1@0 k3 s1 32->32 (20, 20)
+  7 CONV     L6.m0.m1.cv2           (L6.m0.m1.cv1) -> L6.m0.m1.cv2@1600 k3 s1 32->32 (20, 20)
+  8 ADD      L6.m0.m1.add           (L6.m0.m0.add, L6.m0.m1.cv2) -> L6.m0.m1.add@0
+  9 CONV     L6.m0.cv2              (L6.cv1[64:128]) -> L6.m0.cv2@800 k1 s1 64->32 (20, 20)
+ 10 CONV     L6.m0.cv3              (L6.m0.m1.add, L6.m0.cv2) -> L6.m0.cv3@1600 k1 s1 64->64 (20, 20)
+ 11 CONV     L6.cv2                 (L6.cv1[0:64], L6.cv1[64:128], L6.m0.cv3) -> L6.cv2@6400 k1 s1 192->128 (20, 20)
+ 12 CONV     L7                     (L6.cv2) -> L7@0 k3 s2 128->256 (10, 10)
+ 13 CONV     L8.cv1                 (L7) -> L8.cv1@1600 k1 s1 256->256 (10, 10)
+ 14 CONV     L8.m0.cv1              (L8.cv1[128:256]) -> L8.m0.cv1@0 k1 s1 128->64 (10, 10)
+ 15 CONV     L8.m0.m0.cv1           (L8.m0.cv1) -> L8.m0.m0.cv1@400 k3 s1 64->64 (10, 10)
+ 16 CONV     L8.m0.m0.cv2           (L8.m0.m0.cv1) -> L8.m0.m0.cv2@800 k3 s1 64->64 (10, 10)
+ 17 ADD      L8.m0.m0.add           (L8.m0.cv1, L8.m0.m0.cv2) -> L8.m0.m0.add@400
+ 18 CONV     L8.m0.m1.cv1           (L8.m0.m0.add) -> L8.m0.m1.cv1@0 k3 s1 64->64 (10, 10)
+ 19 CONV     L8.m0.m1.cv2           (L8.m0.m1.cv1) -> L8.m0.m1.cv2@800 k3 s1 64->64 (10, 10)
+ 20 ADD      L8.m0.m1.add           (L8.m0.m0.add, L8.m0.m1.cv2) -> L8.m0.m1.add@0
+ 21 CONV     L8.m0.cv2              (L8.cv1[128:256]) -> L8.m0.cv2@400 k1 s1 128->64 (10, 10)
+ 22 CONV     L8.m0.cv3              (L8.m0.m1.add, L8.m0.cv2) -> L8.m0.cv3@800 k1 s1 128->128 (10, 10)
+ 23 CONV     L8.cv2                 (L8.cv1[0:128], L8.cv1[128:256], L8.m0.cv3) -> L8.cv2@3200 k1 s1 384->256 (10, 10)
+ 24 CONV     L9.cv1                 (L8.cv2) -> L9.cv1@0 k1 s1 256->128 (10, 10)
+ 25 MAXPOOL5 L9.mp0                 (L9.cv1) -> L9.mp0@800
+ 26 MAXPOOL5 L9.mp1                 (L9.mp0) -> L9.mp1@1600
+ 27 MAXPOOL5 L9.mp2                 (L9.mp1) -> L9.mp2@2400
+ 28 CONV     L9.cv2                 (L9.cv1, L9.mp0, L9.mp1, L9.mp2) -> L9.cv2@4800 k1 s1 512->256 (10, 10)
+ 29 ADD      L9.add                 (L9.cv2, L8.cv2) -> L9.add@0
+ 30 CONV     L10.cv1                (L9.add) -> L10.cv1@1600 k1 s1 256->256 (10, 10)
+ 31 CONV     L10.m0.attn.qkv.q      (L10.cv1[128:256]) -> L10.m0.attn.qkv.q@0 k1 s1 128->64 (10, 10)
+ 32 CONV     L10.m0.attn.qkv.k      (L10.cv1[128:256]) -> L10.m0.attn.qkv.k@400 k1 s1 128->64 (10, 10)
+ 33 CONV     L10.m0.attn.qkv.v      (L10.cv1[128:256]) -> L10.m0.attn.qkv.v@800 k1 s1 128->128 (10, 10)
+ 34 ATTN     L10.m0.attn            (L10.m0.attn.qkv.q, L10.m0.attn.qkv.k, L10.m0.attn.qkv.v) -> L10.m0.attn@3200
+ 35 CONV     L10.m0.attn.pe         (L10.m0.attn.qkv.v) -> L10.m0.attn.pe@0 k3 s1 dw 128->128 (10, 10)
+ 36 ADD      L10.m0.attn.o+pe       (L10.m0.attn, L10.m0.attn.pe) -> L10.m0.attn.o+pe@800
+ 37 CONV     L10.m0.attn.proj       (L10.m0.attn.o+pe) -> L10.m0.attn.proj@0 k1 s1 128->128 (10, 10)
+ 38 ADD      L10.m0.add1            (L10.cv1[128:256], L10.m0.attn.proj) -> L10.m0.add1@800
+ 39 CONV     L10.m0.ffn0            (L10.m0.add1) -> L10.m0.ffn0@3200 k1 s1 128->256 (10, 10)
+ 40 CONV     L10.m0.ffn1            (L10.m0.ffn0) -> L10.m0.ffn1@0 k1 s1 256->128 (10, 10)
+ 41 ADD      L10.m0.add2            (L10.m0.add1, L10.m0.ffn1) -> L10.m0.add2@3200
+ 42 CONV     L10.cv2                (L10.cv1[0:128], L10.m0.add2) -> L10.cv2@0 k1 s1 256->256 (10, 10)
+ 43 CONV     L13.cv1                (L10.cv2^2, L6.cv2) -> L13.cv1@1600 k1 s1 384->128 (20, 20)
+ 44 CONV     L13.m0.cv1             (L13.cv1[64:128]) -> L13.m0.cv1@4800 k1 s1 64->32 (20, 20)
+ 45 CONV     L13.m0.m0.cv1          (L13.m0.cv1) -> L13.m0.m0.cv1@5600 k3 s1 32->32 (20, 20)
+ 46 CONV     L13.m0.m0.cv2          (L13.m0.m0.cv1) -> L13.m0.m0.cv2@6400 k3 s1 32->32 (20, 20)
+ 47 ADD      L13.m0.m0.add          (L13.m0.cv1, L13.m0.m0.cv2) -> L13.m0.m0.add@5600
+ 48 CONV     L13.m0.m1.cv1          (L13.m0.m0.add) -> L13.m0.m1.cv1@4800 k3 s1 32->32 (20, 20)
+ 49 CONV     L13.m0.m1.cv2          (L13.m0.m1.cv1) -> L13.m0.m1.cv2@6400 k3 s1 32->32 (20, 20)
+ 50 ADD      L13.m0.m1.add          (L13.m0.m0.add, L13.m0.m1.cv2) -> L13.m0.m1.add@4800
+ 51 CONV     L13.m0.cv2             (L13.cv1[64:128]) -> L13.m0.cv2@5600 k1 s1 64->32 (20, 20)
+ 52 CONV     L13.m0.cv3             (L13.m0.m1.add, L13.m0.cv2) -> L13.m0.cv3@6400 k1 s1 64->64 (20, 20)
+ 53 CONV     L13.cv2                (L13.cv1[0:64], L13.cv1[64:128], L13.m0.cv3) -> L13.cv2@8000 k1 s1 192->128 (20, 20)
+ 54 LOAD                            () -> L4@11200
+ 55 CONV     L16.cv1                (L13.cv2^2, L4) -> L16.cv1@1600 k1 s1 256->64 (40, 40)
+ 56 CONV     L16.m0.cv1             (L16.cv1[32:64]) -> L16.m0.cv1@11200 k1 s1 32->16 (40, 40)
+ 57 CONV     L16.m0.m0.cv1          (L16.m0.cv1) -> L16.m0.m0.cv1@12800 k3 s1 16->16 (40, 40)
+ 58 CONV     L16.m0.m0.cv2          (L16.m0.m0.cv1) -> L16.m0.m0.cv2@14400 k3 s1 16->16 (40, 40)
+ 59 ADD      L16.m0.m0.add          (L16.m0.cv1, L16.m0.m0.cv2) -> L16.m0.m0.add@12800
+ 60 CONV     L16.m0.m1.cv1          (L16.m0.m0.add) -> L16.m0.m1.cv1@11200 k3 s1 16->16 (40, 40)
+ 61 CONV     L16.m0.m1.cv2          (L16.m0.m1.cv1) -> L16.m0.m1.cv2@14400 k3 s1 16->16 (40, 40)
+ 62 ADD      L16.m0.m1.add          (L16.m0.m0.add, L16.m0.m1.cv2) -> L16.m0.m1.add@11200
+ 63 CONV     L16.m0.cv2             (L16.cv1[32:64]) -> L16.m0.cv2@12800 k1 s1 32->16 (40, 40)
+ 64 CONV     L16.m0.cv3             (L16.m0.m1.add, L16.m0.cv2) -> L16.m0.cv3@14400 k1 s1 32->32 (40, 40)
+ 65 CONV     L16.cv2                (L16.cv1[0:32], L16.cv1[32:64], L16.m0.cv3) -> L16.cv2@17600 k1 s1 96->64 (40, 40)
+ 66 STORE                           (L16.cv2)
+ 67 CONV     L17                    (L16.cv2) -> L17@1600 k3 s2 64->64 (20, 20)
+ 68 CONV     L19.cv1                (L17, L13.cv2) -> L19.cv1@3200 k1 s1 192->128 (20, 20)
+ 69 CONV     L19.m0.cv1             (L19.cv1[64:128]) -> L19.m0.cv1@1600 k1 s1 64->32 (20, 20)
+ 70 CONV     L19.m0.m0.cv1          (L19.m0.cv1) -> L19.m0.m0.cv1@2400 k3 s1 32->32 (20, 20)
+ 71 CONV     L19.m0.m0.cv2          (L19.m0.m0.cv1) -> L19.m0.m0.cv2@6400 k3 s1 32->32 (20, 20)
+ 72 ADD      L19.m0.m0.add          (L19.m0.cv1, L19.m0.m0.cv2) -> L19.m0.m0.add@2400
+ 73 CONV     L19.m0.m1.cv1          (L19.m0.m0.add) -> L19.m0.m1.cv1@1600 k3 s1 32->32 (20, 20)
+ 74 CONV     L19.m0.m1.cv2          (L19.m0.m1.cv1) -> L19.m0.m1.cv2@6400 k3 s1 32->32 (20, 20)
+ 75 ADD      L19.m0.m1.add          (L19.m0.m0.add, L19.m0.m1.cv2) -> L19.m0.m1.add@1600
+ 76 CONV     L19.m0.cv2             (L19.cv1[64:128]) -> L19.m0.cv2@2400 k1 s1 64->32 (20, 20)
+ 77 CONV     L19.m0.cv3             (L19.m0.m1.add, L19.m0.cv2) -> L19.m0.cv3@6400 k1 s1 64->64 (20, 20)
+ 78 CONV     L19.cv2                (L19.cv1[0:64], L19.cv1[64:128], L19.m0.cv3) -> L19.cv2@8000 k1 s1 192->128 (20, 20)
+ 79 STORE                           (L19.cv2)
+ 80 CONV     L20                    (L19.cv2) -> L20@1600 k3 s2 128->128 (10, 10)
+ 81 CONV     L22.cv1                (L20, L10.cv2) -> L22.cv1@2400 k1 s1 384->256 (10, 10)
+ 82 CONV     L22.m0.0.cv1           (L22.cv1[128:256]) -> L22.m0.0.cv1@0 k3 s1 128->64 (10, 10)
+ 83 CONV     L22.m0.0.cv2           (L22.m0.0.cv1) -> L22.m0.0.cv2@400 k3 s1 64->128 (10, 10)
+ 84 ADD      L22.m0.0.add           (L22.cv1[128:256], L22.m0.0.cv2) -> L22.m0.0.add@1200
+ 85 CONV     L22.m0.1.attn.qkv.q    (L22.m0.0.add) -> L22.m0.1.attn.qkv.q@0 k1 s1 128->64 (10, 10)
+ 86 CONV     L22.m0.1.attn.qkv.k    (L22.m0.0.add) -> L22.m0.1.attn.qkv.k@400 k1 s1 128->64 (10, 10)
+ 87 CONV     L22.m0.1.attn.qkv.v    (L22.m0.0.add) -> L22.m0.1.attn.qkv.v@4000 k1 s1 128->128 (10, 10)
+ 88 ATTN     L22.m0.1.attn          (L22.m0.1.attn.qkv.q, L22.m0.1.attn.qkv.k, L22.m0.1.attn.qkv.v) -> L22.m0.1.attn@4800
+ 89 CONV     L22.m0.1.attn.pe       (L22.m0.1.attn.qkv.v) -> L22.m0.1.attn.pe@0 k3 s1 dw 128->128 (10, 10)
+ 90 ADD      L22.m0.1.attn.o+pe     (L22.m0.1.attn, L22.m0.1.attn.pe) -> L22.m0.1.attn.o+pe@4000
+ 91 CONV     L22.m0.1.attn.proj     (L22.m0.1.attn.o+pe) -> L22.m0.1.attn.proj@0 k1 s1 128->128 (10, 10)
+ 92 ADD      L22.m0.1.add1          (L22.m0.0.add, L22.m0.1.attn.proj) -> L22.m0.1.add1@4000
+ 93 CONV     L22.m0.1.ffn0          (L22.m0.1.add1) -> L22.m0.1.ffn0@0 k1 s1 128->256 (10, 10)
+ 94 CONV     L22.m0.1.ffn1          (L22.m0.1.ffn0) -> L22.m0.1.ffn1@1600 k1 s1 256->128 (10, 10)
+ 95 ADD      L22.m0.1.add2          (L22.m0.1.add1, L22.m0.1.ffn1) -> L22.m0.1.add2@0
+ 96 CONV     L22.cv2                (L22.cv1[0:128], L22.cv1[128:256], L22.m0.1.add2) -> L22.cv2@800 k1 s1 384->256 (10, 10)
+ 97 STORE                           (L22.cv2)
+ 98 END                             ()

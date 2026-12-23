@@ -17,7 +17,7 @@ Tulis hanya yang benar-benar dijalankan. Kalau sesuatu belum diuji, tulis "belum
 |---|---|
 | [2026-12-21](2026-12-21.md) | Jalur INT8 pertama (conv bit-exact), pembungkus AXI-Stream, persiapan Zybo, studi INT8, temuan integrasi |
 | [2026-12-22](2026-12-22.md) | Kalibrasi tetap, skala asimetris, PDF progress, uji backbone dan head di board, cek muat + UltraRAM |
-| [2026-12-23](2026-12-23.md) | Integrasi tahap 1 (backbone 320 + head di satu bitstream) lulus bit-exact di board |
+| [2026-12-23](2026-12-23.md) | Integrasi tahap 1 lulus bit-exact di board; rantai end-to-end (gambar -> deteksi) disiapkan dan diuji di laptop |
 
 ## Dua jalur desain
 

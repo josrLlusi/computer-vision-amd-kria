@@ -14,6 +14,8 @@ Terakhir diperbarui: 22 Desember 2026.
 | Bukti simulasi dan sintesis (log ModelSim/xsim, laporan Vivado) | `catatan/bukti/<topik>/` (lihat bagian 3) |
 | Bitstream tahap 1 (backbone + head) | `D:\kv_gab\out\yolo_gab.bit` dan `.hwh` (sudah lulus di board) |
 | Paket yang diunggah ke board untuk uji tahap 1 | `D:\kv_gab\board\` |
+| Uji end-to-end (gambar -> kotak deteksi): kode | `kria/e2e/` (lihat `README.md` di sana) |
+| Paket board end-to-end | `D:\kv_e2e\board\` (notebook `uji_end_to_end.ipynb`) |
 | Bitstream backbone 640 yang sudah lulus di board | `D:\kv_bb\out\yolo_bb_i8.bit` dan `.hwh` |
 | Versi yang sudah di-push ke GitHub (branch `jose-integration`) | `D:\ji\` |
 
@@ -44,8 +46,9 @@ Terakhir diperbarui: 22 Desember 2026.
 | `bukti/int8/` | Log ModelSim conv/C3k2/backbone INT8 (bit-exact) |
 | `bukti/pipeline_100mhz/` | Sebelum vs sesudah pipeline (timing 100 MHz) |
 | `bukti/rom_bobot/` | ROM per bobot vs ROM ber-word lebar (hemat BRAM) |
-| `bukti/kria_board/` | Hasil uji nyata di board: backbone (`uji_backbone_int8.*`), head tim (`uji_head_tim_*`), integrasi tahap 1 (`uji_gabungan_tahap1.*`) |
+| `bukti/kria_board/` | Hasil uji nyata di board: backbone (`uji_backbone_int8.*`), head tim (`uji_head_tim_*`), integrasi tahap 1 (`uji_gabungan_tahap1.*`), end-to-end (`uji_end_to_end.*`) |
 | `bukti/integrasi/` | Cek muat backbone 320 + head, perbaikan UltraRAM, regresi head, laporan implementasi bitstream tahap 1 (`tahap1_impl_*.rpt`) |
+| `bukti/e2e/` | Bukti laptop end-to-end: neck numpy vs PyTorch, akurasi rantai vs float, uji notebook tiruan |
 
 ### `rtl/` - desain hardware (Verilog/SystemVerilog)
 
@@ -70,6 +73,7 @@ Terakhir diperbarui: 22 Desember 2026.
 | `scripts/int8/` | Python INT8: model integer bit-exact (`ekstrak_uji_int8.py`), kalibrasi (`uji_kalibrasi_int8.py`), uji deteksi, analisis galat |
 | `kria/` | Uji di Kria: pembuat data board (`siapkan_data_*.py`), skrip sumber Vivado (`tambah_sumber_*.tcl`), notebook board (`uji_*.ipynb`), `README.md` berisi langkah lengkap |
 | `kria/data_bb_i8/` | Bobot `.hex` backbone INT8 (dibaca Vivado saat sintesis) + data uji 640. Dibuat ulang oleh skrip, tidak masuk git |
+| `kria/e2e/` | End-to-end: `neck_np.py` (layer 6-22 numpy untuk PS), `rantai.py` (model rantai laptop), `uji_e2e.py` (akurasi), `siapkan_e2e.py` (paket board), `buat_notebook_e2e.py`, `uji_notebook_tiruan.py`. Folder `data/` (bobot neck, cache kalibrasi) dibuat ulang, tidak masuk git |
 | `zybo/` | Persiapan untuk Zybo Z7-10 (proyek, constraint, cek resource) |
 | `docs/` | README per bagian (backbone, building blocks, conv3x3, head) |
 | `py/` | Python milik head tim: golden model, kuantisasi, cek hasil, pembuat top |
@@ -93,6 +97,7 @@ Semua diabaikan git dan boleh dihapus kapan saja (bisa dibuat ulang).
 |---|---|
 | `D:\ji\` | Worktree branch `jose-integration`. Tempat commit dan push ke GitHub. |
 | `D:\kv_gab\` | **Integrasi tahap 1 (backbone 320 + head).** `build.tcl` = skrip block design sampai bitstream, `jalan.bat` = menjalankan build, `head_rtl/` = RTL head dengan RAM UltraRAM, `data320/` = data uji backbone 320, `board/` = paket untuk diunggah ke board, `out/` = bitstream hasil, `proj/` = proyek Vivado. |
+| `D:\kv_e2e\` | **Uji end-to-end.** `board/` = paket untuk diunggah ke board (bobot neck, program head, gambar uji + golden, notebook) |
 | `D:\kv_bb\` | Build bitstream backbone 640 (yang sudah lulus di board). `out/` = `.bit` dan `.hwh`. |
 | `D:\kv_uji\` | Proyek uji Vivado lama: simulasi netlist, uji pipeline, uji backbone 640. |
 | `D:\kv_data\` | Data: `coco128/` (gambar kalibrasi dan uji), file kalibrasi `kalibrasi_*.npy`, zip kode tim (`tim_integration_test_2bbebf5.zip`). **Yang dipakai bitstream sekarang: `kalibrasi_asim_640_p99.99.npy`.** |
@@ -107,5 +112,6 @@ Semua diabaikan git dan boleh dihapus kapan saja (bisa dibuat ulang).
 | `yolo26_test/tim/` | Kode tim (zip `marco/integration-test`), notebook benchmark head, golden head 160/320/640 |
 | (folder tempat uji backbone diunggah) | Uji backbone 640: `uji_backbone_int8.ipynb`, `yolo_bb_i8.bit/.hwh`, data `bb_*.npy`, `bb_ref.npz` |
 | `yolo26_test/gabungan/` | bitstream gabungan + paket dari `D:\kv_gab\board\` |
+| `yolo26_test/e2e/` | paket dari `D:\kv_e2e\board\` (bitstream tetap dari `../gabungan/`) |
 
 Backup seluruh `yolo26_test` sudah diunduh ke laptop (`yolo26_test_backup.zip`).

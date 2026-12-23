@@ -1,0 +1,5 @@
+# python kria/e2e/ekspor_neck.py
+Tersimpan: <repo>\kria\e2e\data\neck_w.npz (66 conv, 2,033,408 parameter, 8.21 MB)
+  layer 16: (64, 40, 40)  maks |numpy - torch| = 1.56e-05 (maks |torch| 4.86)
+  layer 19: (128, 20, 20)  maks |numpy - torch| = 6.22e-05 (maks |torch| 4.55)
+  layer 22: (256, 10, 10)  maks |numpy - torch| = 2.22e-05 (maks |torch| 10.72)

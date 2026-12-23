@@ -1,0 +1,61 @@
+# python kria/e2e/siapkan_e2e.py --out <kerja>/kv_e2e/board
+  gambar_tes.jpeg      3 deteksi: car 0.94, car 0.72, car 0.28
+  000000000036.jpg     2 deteksi: person 0.94, umbrella 0.86
+  000000000042.jpg     1 deteksi: teddy bear 0.28
+  000000000049.jpg     2 deteksi: person 0.28, horse 0.28
+  000000000061.jpg     0 deteksi: 
+  000000000071.jpg     1 deteksi: train 0.50
+  000000000074.jpg     7 deteksi: dog 0.72, bicycle 0.72, person 0.28, person 0.28, person 0.28, person 0.28, person 0.28
+Head: 224 prog, 9503 wgt, 1516 par, s_in [    0.03829     0.03643      0.0904]
+Folder: <kerja>/kv_e2e/board
+
+# python kria/e2e/uji_notebook_tiruan.py <kerja>/kv_e2e/board
+# (pynq ditiru di laptop: DMA = model integer backbone, MMIO = model golden head. Angka waktu di bawah BUKAN waktu board.)
+bitstream yolo_gab.bit, clock PL 100.0 MHz, IP: ['yolo_head', 'axi_dma_0', 'axi_dma_1']
+7 gambar uji, kalibrasi head: tim, skala masukan head [    0.03829     0.03643      0.0904]
+ID 0x59323648 (harus 0x59323648), LANES 16
+program + bobot head dimuat dalam 0.0 s
+tulis ACT: cepat (MMIO.array, terverifikasi baca-balik)
+[1] gambar_tes.jpeg
+    pra-proses sama: True | backbone bit-exact: True | masukan head beda 0/179200 (maks 0) | baris head sama 100/100 | deteksi sama: True
+    waktu: pra 6.6 ms, backbone 257.5 ms, neck_ps 28.1 ms, kuant 0.6 ms, head 87.1 ms | total 380 ms (~2.6 fps), inti head 0.00 ms
+      car            0.94  [20, 155, 380, 373]
+      car            0.72  [354, 151, 399, 231]
+      car            0.28  [1, 375, 38, 501]
+[2] 000000000036.jpg
+    pra-proses sama: True | backbone bit-exact: True | masukan head beda 0/179200 (maks 0) | baris head sama 100/100 | deteksi sama: True
+    waktu: pra 4.8 ms, backbone 253.0 ms, neck_ps 26.2 ms, kuant 0.4 ms, head 82.4 ms | total 367 ms (~2.7 fps), inti head 0.00 ms
+      person         0.94  [174, 156, 480, 638]
+      umbrella       0.86  [4, 58, 450, 486]
+[3] 000000000042.jpg
+    pra-proses sama: True | backbone bit-exact: True | masukan head beda 0/179200 (maks 0) | baris head sama 100/100 | deteksi sama: True
+    waktu: pra 4.4 ms, backbone 246.2 ms, neck_ps 26.9 ms, kuant 0.4 ms, head 85.0 ms | total 363 ms (~2.8 fps), inti head 0.00 ms
+      teddy bear     0.28  [114, 44, 566, 314]
+[4] 000000000049.jpg
+    pra-proses sama: True | backbone bit-exact: True | masukan head beda 0/179200 (maks 0) | baris head sama 100/100 | deteksi sama: True
+    waktu: pra 4.9 ms, backbone 253.8 ms, neck_ps 32.4 ms, kuant 0.4 ms, head 89.4 ms | total 381 ms (~2.6 fps), inti head 0.00 ms
+      person         0.28  [276, 328, 300, 360]
+      horse          0.28  [78, 239, 292, 409]
+[5] 000000000061.jpg
+    pra-proses sama: True | backbone bit-exact: True | masukan head beda 0/179200 (maks 0) | baris head sama 100/100 | deteksi sama: True
+    waktu: pra 4.6 ms, backbone 259.8 ms, neck_ps 32.1 ms, kuant 0.4 ms, head 99.0 ms | total 396 ms (~2.5 fps), inti head 0.00 ms
+[6] 000000000071.jpg
+    pra-proses sama: True | backbone bit-exact: True | masukan head beda 0/179200 (maks 0) | baris head sama 100/100 | deteksi sama: True
+    waktu: pra 5.1 ms, backbone 262.4 ms, neck_ps 26.0 ms, kuant 0.4 ms, head 84.4 ms | total 378 ms (~2.6 fps), inti head 0.00 ms
+      train          0.50  [191, 192, 526, 296]
+[7] 000000000074.jpg
+    pra-proses sama: True | backbone bit-exact: True | masukan head beda 0/179200 (maks 0) | baris head sama 100/100 | deteksi sama: True
+    waktu: pra 4.3 ms, backbone 258.1 ms, neck_ps 27.4 ms, kuant 0.4 ms, head 82.6 ms | total 373 ms (~2.7 fps), inti head 0.00 ms
+      dog            0.72  [61, 275, 359, 379]
+      bicycle        0.72  [2, 2, 166, 330]
+      person         0.28  [325, 94, 338, 134]
+      person         0.28  [297, 92, 321, 157]
+      person         0.28  [322, 94, 338, 148]
+      person         0.28  [334, 94, 352, 148]
+      person         0.28  [351, 96, 372, 148]
+======================================================================
+BACKBONE: LULUS (bit-exact semua gambar)
+BARIS HEAD vs laptop: 700/700 sama persis; deteksi (skor > 0,25) sama di 7/7 gambar
+RATA-RATA WAKTU: pra 5.0 ms, backbone 255.8 ms, neck_ps 28.4 ms, kuant 0.4 ms, head 87.2 ms | total 377 ms per frame
+STATUS END-TO-END: LULUS
+Semua sel notebook jalan di tiruan.

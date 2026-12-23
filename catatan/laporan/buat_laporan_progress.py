@@ -16,8 +16,8 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import (CondPageBreak, KeepTogether, PageBreak, Paragraph, Preformatted, SimpleDocTemplate,
-                                Spacer, Table, TableStyle)
+from reportlab.platypus import (CondPageBreak, Image, KeepTogether, PageBreak, Paragraph, Preformatted,
+                                SimpleDocTemplate, Spacer, Table, TableStyle)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -168,7 +168,7 @@ s += [Spacer(1, 3 * cm),
       P("<b>Perbandingan pilihan desain (metode A vs B) beserta bukti simulasi dan sintesis</b>", "sub"),
       Spacer(1, 1.2 * cm),
       P("Disusun oleh: Jose Luis Fernando Saragi", "sub"),
-      P("Tanggal: 22 Desember 2026", "sub"),
+      P("Tanggal: 22 Desember 2026 (diperbarui 23 Desember 2026: uji end-to-end di board)", "sub"),
       Spacer(1, 1.5 * cm)]
 s.append(tabel([
     ["Bagian", "Isi"],
@@ -182,7 +182,7 @@ s.append(tabel([
     ["8", "Hasil integrasi saat ini (bitstream KV260) dan cakupan verifikasi"],
     ["9", "Prioritas tim, keterbatasan, dan langkah berikutnya"],
     ["10", "Riset novelty: penelitian terkait dan kandidat kebaruan"],
-    ["11", "Uji di board KV260 dan integrasi tahap 1 (backbone + head di satu bitstream)"],
+    ["11", "Uji di board KV260, integrasi tahap 1 (backbone + head di satu bitstream), dan uji end-to-end"],
     ["Lampiran", "Daftar file bukti dan cara mengulang"],
 ], [2.5, 14.5]))
 s.append(PageBreak())
@@ -427,6 +427,9 @@ s.append(tabel([
                                                                           "layer 5 51.200/51.200 word"],
     ["Board KV260 (tahap 1)", "Satu bitstream: backbone 320 (2 AXI DMA) + head tim (AXI-Lite), bagian 11.3",
      "Bit-exact: P3 51.200/51.200, layer 5 12.800/12.800, head 100/100 baris"],
+    ["Board KV260 (end-to-end)", "Gambar -> backbone (FPGA) -> layer 6-22 (PS, numpy) -> head (FPGA) -> deteksi, "
+                                 "7 gambar, bagian 11.4",
+     "Backbone bit-exact 7/7, baris head 696/700 sama, deteksi sama 7/7"],
 ], [3.8, 8.2, 5.0]))
 s.append(Spacer(1, 4))
 s.append(kotak("backbone_int8/modelsim_axis_backbone_int8_64.log",
@@ -470,6 +473,8 @@ s += L([
     "Uji bitstream backbone INT8 di board KV260: <b>selesai</b>, bit-exact, 38,8 ms per frame (bagian 11).",
     "Integrasi tahap 1 (backbone + head di satu bitstream, input 320): <b>selesai</b>, lulus bit-exact di board "
     "(bagian 11.3).",
+    "Uji end-to-end di board (gambar -> kotak deteksi, layer 6-22 sementara di PS): <b>selesai</b>, lulus, "
+    "318 ms per frame (bagian 11.4).",
     "Rancangan memori untuk layer 6 ke atas (URAM + DDR), lalu C3k2 versi c3k, SPPF, C2PSA, neck, dan head dalam INT8.",
     "Mengurangi BRAM line buffer (lebar 1024 bit dengan kedalaman hanya 80-160 memboroskan BRAM).",
     "Menjalankan pengukuran mAP COCO val2017 memakai model integer (bit-exact dengan RTL) supaya bisa "
@@ -544,7 +549,7 @@ s.append(KeepTogether([P("10.4 Kandidat kebaruan proyek ini", "h2"), tabel([
      "Banyak sistem menjalankan NMS di CPU [4]. YOLO26 tidak memakai NMS, jadi pasca-proses bisa seluruhnya "
      "di PL (top-k).",
      "Head tim (24 layer conv INT8 + top-k) sudah lulus di board KV260: 100/100 baris bit-exact, 13,75 ms. "
-     "Sudah dicek muat bersama backbone (bagian 11). Belum disambung end-to-end."],
+     "Sudah disambung end-to-end di board bersama backbone (bagian 11.4)."],
     ["N4", "Metodologi verifikasi bit-exact berlapis (Python integer = RTL = netlist)",
      "Hasil di board bisa diprediksi persis dari Python. Ini kontribusi rekayasa, lemah jika berdiri sendiri.",
      "Sudah berjalan: log ModelSim dan xsim di catatan/bukti."],
@@ -686,12 +691,92 @@ s.append(KeepTogether([tabel([
 s.append(Spacer(1, 4))
 s.append(kotak("kria_board/uji_gabungan_tahap1.ipynb", keluaran_nb("kria_board/uji_gabungan_tahap1.ipynb"),
                "keluaran notebook tahap 1 di board"))
-s.append(P("11.4 Langkah berikutnya", "h2"))
+s.append(CondPageBreak(8 * cm))
+s.append(P("11.4 Uji end-to-end di board: gambar -> kotak deteksi", "h2"))
+s.append(P("Bitstream tahap 1 dipakai apa adanya (tanpa build ulang). Layer 6-22 (sisa backbone dan neck, termasuk "
+           "C2PSA) sementara dihitung di PS (ARM Cortex-A53) dengan numpy float32. Kode di "
+           "<font face='Courier'>kria/e2e/</font>; notebook board <font face='Courier'>uji_end_to_end.ipynb</font> "
+           "membandingkan setiap tahap dengan model laptop pada 7 gambar uji."))
+s.append(tabel([
+    ["Tahap", "Di mana", "Isi"],
+    ["1. Pra-proses", "PS", "Letterbox 320x320 (pad 114) -> int8 skala 1/127"],
+    ["2. Backbone L0-L5 INT8", "FPGA (2 AXI DMA)", "P3 40x40x128 dan layer 5 20x20x128 (int8 asimetris)"],
+    ["3. Layer 6-22", "PS (numpy float32)", "Dequant -> sisa backbone + neck -> P3/P4/P5 -> int8 skala head"],
+    ["4. Head INT8 tim", "FPGA (AXI-Lite)", "24 conv, decode box, sigmoid, top-k 100"],
+    ["5. Pasca-proses", "PS", "Ambang skor 0,25, koordinat letterbox -> gambar asli"],
+], [4.0, 3.6, 9.4]))
+s.append(Spacer(1, 4))
+s.append(KeepTogether([tabel([
+    ["Pemeriksaan (7 gambar)", "Hasil di board", "Keterangan"],
+    ["Pra-proses vs laptop", "Sama 7/7", "-"],
+    ["Backbone vs model integer", "Bit-exact 7/7", "STATUS BACKBONE: LULUS"],
+    ["Masukan head (179.200 elemen)", "Beda 0-2 elemen, maks 1 LSB",
+     "Neck float: urutan penjumlahan ARM vs x86 berbeda"],
+    ["Baris head vs laptop", "696/700 sama persis", "4 baris beda di gambar 7, semua di bawah ambang skor"],
+    ["Deteksi akhir (skor > 0,25)", "Sama 7/7 gambar", "STATUS END-TO-END: LULUS"],
+], [4.6, 4.4, 8.0], sorot=[2, 5])]))
+s.append(Spacer(1, 4))
+s.append(P("Waktu rata-rata per frame (clock PL 100 MHz):"))
+s.append(tabel([
+    ["Pra-proses", "Backbone (FPGA)", "Layer 6-22 (PS)", "Kuantisasi", "Head (FPGA)", "Total"],
+    ["19,2 ms", "11,3 ms", "221,5 ms", "3,4 ms", "62,6 ms (inti 54,43 ms)", "318 ms (~3,1 fps)"],
+], [2.4, 2.6, 2.8, 2.2, 4.0, 3.0]))
+s.append(Spacer(1, 4))
+s.append(P("Layer 6-22 di ARM memakan 70% waktu frame. Ini alasan utama tahap 2 (layer 6-22 dipindah ke PL). "
+           "Bagian FPGA saat ini (backbone + head) sekitar 74 ms."))
+s.append(kotak("kria_board/uji_end_to_end.ipynb",
+               keluaran_nb("kria_board/uji_end_to_end.ipynb",
+                           [r"^bitstream", r"^ID ", r"^\[\d\]", r"backbone bit-exact", r"waktu:", r"^={5}",
+                            r"^BACKBONE", r"^BARIS", r"^RATA", r"^STATUS"]),
+               "keluaran notebook end-to-end di board"))
+
+
+def gambar_nb(rel, lebar=4.1 * cm):
+    """Gambar PNG keluaran notebook (deteksi digambar di atas gambar letterbox) sebagai grid."""
+    import base64, io, json
+    with open(os.path.join(BUKTI, rel), encoding="utf-8") as f:
+        nb = json.load(f)
+    img = []
+    for c in nb["cells"]:
+        for o in c.get("outputs", []):
+            png = o.get("data", {}).get("image/png")
+            if png:
+                img.append(Image(io.BytesIO(base64.b64decode("".join(png))), lebar, lebar))
+    baris = [img[i:i + 4] + [""] * (4 - len(img[i:i + 4])) for i in range(0, len(img), 4)]
+    t = Table(baris, colWidths=[lebar + 0.15 * cm] * 4)
+    t.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
+    return t
+
+
+s.append(KeepTogether([gambar_nb("kria_board/uji_end_to_end.ipynb"),
+                       P("Hasil deteksi di board pada 7 gambar uji (gambar letterbox 320x320, digambar oleh notebook). "
+                         "Sumber: <font face='Courier'>catatan/bukti/kria_board/uji_end_to_end.ipynb</font>", "cap")]))
+s.append(Spacer(1, 6))
+s.append(P("<b>Akurasi terhadap YOLO26n float</b> (<font face='Courier'>predict()</font> resmi @320), diukur di laptop "
+           "dengan model yang bit-exact dengan board, 97 gambar uji (96 coco128 + gambar_tes), 336 deteksi acuan, "
+           "conf > 0,25:"))
+s.append(tabel([
+    ["Jalur", "Recall", "Presisi", "IoU rata-rata"],
+    ["Hanya head INT8 (backbone + neck float)", "81,0%", "86,9%", "0,949"],
+    ["End-to-end, kalibrasi head tim (yang dijalankan di board)", "78,9%", "84,7%", "0,945"],
+    ["End-to-end, kalibrasi head ulang (persentil 99,9-100)", "58,6-75,6%", "78,6-96,6%", "0,942-0,952"],
+], [8.6, 2.6, 2.6, 3.2], sorot=[2]))
+s.append(Spacer(1, 4))
+s.append(kotak("e2e/akurasi_e2e_320_vs_float.log",
+               kutip("e2e/akurasi_e2e_320_vs_float.log", [r"cocok \d+/336"], maks=12),
+               "akurasi rantai end-to-end vs float"))
+s.append(P("<b>Temuan:</b> backbone INT8 dan layer 6-22 hanya menambah galat sekitar 2 poin recall. Galat terbesar "
+           "datang dari head: logit kelas INT8 memakai satu skala bersama (sekitar 0,93 logit per LSB), sehingga skor "
+           "hanya bisa bernilai 0,28 / 0,50 / 0,72 / 0,86 / 0,94 (terlihat di keluaran board di atas). Deteksi di dekat "
+           "ambang 0,25 jadi mudah hilang atau muncul, dan kalibrasi ulang hanya menggeser recall terhadap presisi. "
+           "Usulan ke tim: logit kelas 16 bit (seperti jalur box). Ini mengubah RTL head, jadi perlu disepakati tim."))
+s.append(P("11.5 Langkah berikutnya", "h2"))
 s += L([
-    "<b>Tahap berikutnya</b>: menyambung P3 dan layer 5 ke layer 6-10 + neck (sementara INT8 di PS), lalu ke head, "
-    "dengan satu kalibrasi untuk seluruh jaringan. Hasilnya deteksi end-to-end dari gambar.",
-    "<b>Tahap 2</b>: layer 6-10 dan neck dipindah ke PL dengan buffer di DDR, supaya seluruh perhitungan di FPGA.",
-    "Head 54 ms per frame di 320 menjadi bagian terlambat; percepatan head dibahas dengan tim.",
+    "<b>Tahap 2</b>: layer 6-22 (termasuk C2PSA) dipindah ke PL dalam INT8 dengan buffer di DDR, supaya seluruh "
+    "perhitungan di FPGA. Layer 6-22 di PS sekarang 221 ms dari 318 ms per frame.",
+    "Usulan logit kelas 16 bit di head (perlu kesepakatan tim) untuk memperbaiki recall.",
+    "Head 54 ms per frame di 320 menjadi bagian FPGA terlambat; percepatan head dibahas dengan tim.",
+    "Pengukuran mAP COCO val2017 memakai model integer (bit-exact dengan board).",
 ])
 
 # ---- lampiran ----------------------------------------------------------------------

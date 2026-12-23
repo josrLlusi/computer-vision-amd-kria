@@ -1,0 +1,73 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Dec 23 20:30:52 2026
+| Host         : DESKTOP-US49KTE running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -file D:/kv_gab2/util_hier.rpt
+| Design       : design_1_wrapper
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------------------+------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|                        Instance                        |                                 Module                                 | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------------------------------------+------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| design_1_wrapper                                       |                                                                  (top) |     113151 |     101029 |   11518 |  604 | 89188 |    114 |     24 |   44 |        449 |
+|   design_1_i                                           |                                                               design_1 |     113151 |     101029 |   11518 |  604 | 89188 |    114 |     24 |   44 |        449 |
+|     yolo_t2                                            |                                                     design_1_yolo_t2_0 |      16340 |      11331 |    4874 |  135 | 10738 |      0 |      1 |   12 |        355 |
+|       inst                                             |                                        design_1_yolo_t2_0_t2_mesin_top |      16340 |      11331 |    4874 |  135 | 10735 |      0 |      1 |   12 |        355 |
+|         u                                              |                                            design_1_yolo_t2_0_t2_mesin |      16340 |      11331 |    4874 |  135 | 10735 |      0 |      1 |   12 |        355 |
+|     axi_dma_0                                          |                                                   design_1_axi_dma_0_0 |       1369 |       1247 |       8 |  114 |  2011 |      2 |      0 |    0 |          0 |
+|       U0                                               |                                           design_1_axi_dma_0_0_axi_dma |       1369 |       1247 |       8 |  114 |  2011 |      2 |      0 |    0 |          0 |
+|         INCLUDE_MM2S_SOF_EOF_GENERATOR.I_MM2S_DMA_MNGR |                                 design_1_axi_dma_0_0_axi_dma_mm2s_mngr |         14 |         14 |       0 |    0 |    76 |      0 |      0 |    0 |          0 |
+|         INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR |                                 design_1_axi_dma_0_0_axi_dma_s2mm_mngr |         29 |         29 |       0 |    0 |   104 |      0 |      0 |    0 |          0 |
+|         I_AXI_DMA_REG_MODULE                           |                                design_1_axi_dma_0_0_axi_dma_reg_module |        146 |        146 |       0 |    0 |   265 |      0 |      0 |    0 |          0 |
+|         I_PRMRY_DATAMOVER                              |                                     design_1_axi_dma_0_0_axi_datamover |       1162 |       1040 |       8 |  114 |  1528 |      2 |      0 |    0 |          0 |
+|     axi_dma_1                                          |                                                   design_1_axi_dma_1_0 |        937 |        851 |       8 |   78 |  1369 |      1 |      0 |    0 |          0 |
+|       U0                                               |                                           design_1_axi_dma_1_0_axi_dma |        937 |        851 |       8 |   78 |  1369 |      1 |      0 |    0 |          0 |
+|         INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR |                                 design_1_axi_dma_1_0_axi_dma_s2mm_mngr |         30 |         30 |       0 |    0 |   104 |      0 |      0 |    0 |          0 |
+|         I_AXI_DMA_REG_MODULE                           |                                design_1_axi_dma_1_0_axi_dma_reg_module |         79 |         79 |       0 |    0 |   171 |      0 |      0 |    0 |          0 |
+|         I_PRMRY_DATAMOVER                              |                                     design_1_axi_dma_1_0_axi_datamover |        819 |        733 |       8 |   78 |  1070 |      1 |      0 |    0 |          0 |
+|     axi_smc                                            |                                                     design_1_axi_smc_0 |       2840 |       2140 |     674 |   26 |  4588 |      0 |      0 |    0 |          0 |
+|       inst                                             |                                             design_1_axi_smc_0_bd_afc3 |       2840 |       2140 |     674 |   26 |  4588 |      0 |      0 |    0 |          0 |
+|         m00_exit_pipeline                              |                       design_1_axi_smc_0_m00_exit_pipeline_imp_1TZX5BB |        299 |        286 |       0 |   13 |   827 |      0 |      0 |    0 |          0 |
+|         m00_nodes                                      |                               design_1_axi_smc_0_m00_nodes_imp_1GOYQYZ |        683 |        407 |     274 |    2 |   737 |      0 |      0 |    0 |          0 |
+|         s00_entry_pipeline                             |                       design_1_axi_smc_0_s00_entry_pipeline_imp_USCCV8 |        183 |        183 |       0 |    0 |   364 |      0 |      0 |    0 |          0 |
+|         s00_nodes                                      |                                design_1_axi_smc_0_s00_nodes_imp_Y7M43I |        301 |        173 |     128 |    0 |   326 |      0 |      0 |    0 |          0 |
+|         s01_entry_pipeline                             |                      design_1_axi_smc_0_s01_entry_pipeline_imp_1W4H5O0 |        211 |        206 |       0 |    5 |   402 |      0 |      0 |    0 |          0 |
+|         s01_nodes                                      |                               design_1_axi_smc_0_s01_nodes_imp_1RW0SI0 |        362 |        226 |     136 |    0 |   532 |      0 |      0 |    0 |          0 |
+|         s02_entry_pipeline                             |                      design_1_axi_smc_0_s02_entry_pipeline_imp_10GEI8D |        214 |        209 |       0 |    5 |   402 |      0 |      0 |    0 |          0 |
+|         s02_nodes                                      |                               design_1_axi_smc_0_s02_nodes_imp_16RLGGJ |        362 |        226 |     136 |    0 |   532 |      0 |      0 |    0 |          0 |
+|         switchboards                                   |                             design_1_axi_smc_0_switchboards_imp_4N4PBE |        215 |        215 |       0 |    0 |   436 |      0 |      0 |    0 |          0 |
+|     axi_smc_1                                          |                                                   design_1_axi_smc_1_0 |       1344 |       1066 |     264 |   14 |  1542 |      0 |      0 |    0 |          0 |
+|       inst                                             |                                           design_1_axi_smc_1_0_bd_a878 |       1344 |       1066 |     264 |   14 |  1542 |      0 |      0 |    0 |          0 |
+|         m00_exit_pipeline                              |                     design_1_axi_smc_1_0_m00_exit_pipeline_imp_1I3LT8L |         54 |         51 |       0 |    3 |    24 |      0 |      0 |    0 |          0 |
+|         s00_entry_pipeline                             |                     design_1_axi_smc_1_0_s00_entry_pipeline_imp_I9HTTY |        819 |        809 |       0 |   10 |   922 |      0 |      0 |    0 |          0 |
+|         s00_nodes                                      |                              design_1_axi_smc_1_0_s00_nodes_imp_NF95JW |        464 |        200 |     264 |    0 |   566 |      0 |      0 |    0 |          0 |
+|     ps8_0_axi_periph                                   |                                            design_1_ps8_0_axi_periph_0 |       1426 |       1343 |      38 |   45 |  1491 |      0 |      0 |    0 |          0 |
+|       s00_couplers                                     |                                               s00_couplers_imp_1A7ZMW4 |       1234 |       1151 |      38 |   45 |  1353 |      0 |      0 |    0 |          0 |
+|         auto_ds                                        |                                design_1_ps8_0_axi_periph_imp_auto_ds_0 |        822 |        784 |      38 |    0 |   884 |      0 |      0 |    0 |          0 |
+|         auto_pc                                        |                                design_1_ps8_0_axi_periph_imp_auto_pc_0 |        413 |        368 |       0 |   45 |   469 |      0 |      0 |    0 |          0 |
+|       xbar                                             |                                   design_1_ps8_0_axi_periph_imp_xbar_0 |        192 |        192 |       0 |    0 |   138 |      0 |      0 |    0 |          0 |
+|         inst                                           | design_1_ps8_0_axi_periph_imp_xbar_0_axi_crossbar_v2_1_39_axi_crossbar |        192 |        192 |       0 |    0 |   138 |      0 |      0 |    0 |          0 |
+|     yolo_bb                                            |                                                     design_1_yolo_bb_0 |      78108 |      72297 |    5652 |  159 | 59656 |    108 |     23 |    0 |         72 |
+|       (yolo_bb)                                        |                                                     design_1_yolo_bb_0 |       1171 |       1171 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|       inst                                             |                                      design_1_yolo_bb_0_axis_bb_i8_top |      76966 |      71155 |    5652 |  159 | 59656 |    108 |     23 |    0 |         72 |
+|         u                                              |                                  design_1_yolo_bb_0_axis_backbone_int8 |      76966 |      71155 |    5652 |  159 | 59656 |    108 |     23 |    0 |         72 |
+|     yolo_head                                          |                                                   design_1_yolo_head_0 |      10994 |      10962 |       0 |   32 |  7759 |      3 |      0 |   32 |         22 |
+|       inst                                             |                              design_1_yolo_head_0_yolo26_head_kria_top |      10994 |      10962 |       0 |   32 |  7759 |      3 |      0 |   32 |         22 |
+|         u_head                                         |                                  design_1_yolo_head_0_yolo26_head_axil |      10994 |      10962 |       0 |   32 |  7759 |      3 |      0 |   32 |         22 |
++--------------------------------------------------------+------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

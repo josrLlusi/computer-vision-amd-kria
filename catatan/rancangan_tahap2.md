@@ -128,5 +128,10 @@ kedalaman 80-160).
    2.032.801 siklus = 20,33 ms @ 100 MHz (CONV 16,0, elemen 0,9, ATTN 3,0, ambil instruksi/LOAD/STORE 0,4).
    Gambar coco128 000000000650, DDR hanya siap 40%: juga 11.200/11.200 sama, 22,17 ms (aliran bobot melambat).
    Bukti: `bukti/tahap2/modelsim_t2_mesin_*.log`.
-7. Sintesis/implementasi bersama backbone + head (cek LUT/BRAM/timing 100 MHz).
+7. Sintesis/implementasi bersama backbone + head (cek LUT/BRAM/timing 100 MHz). **Selesai**:
+   `kria/tahap2/bangun_gabungan_t2.tcl` (blok desain tahap 1 + `yolo_t2` lewat pembungkus `rtl/tahap2/t2_mesin_top.v`,
+   AXI-Lite di 0xA102_0000, AXI4 master ke DDR lewat HP1 128 bit). Setelah routing: LUT 113.151 (96,6%),
+   BRAM 126 (87,5%), URAM 44, DSP 449; WNS +0,150 ns, WHS +0,010 ns @ 100 MHz, 0 error routing, daya 4,40 W.
+   `yolo_t2` 16.340 LUT, backbone 78.108, head 10.994. Bukti `bukti/tahap2/impl_gabungan_t2_*.txt`.
+   Chip hampir penuh: penambahan logika berikutnya butuh L0-L5 dipindah ke mesin.
 8. Uji board: gambar -> deteksi, semua perhitungan di PL, dibandingkan dengan model integer.

@@ -60,7 +60,7 @@ Terakhir diperbarui: 22 Desember 2026.
 | `rtl/axis/` | Pembungkus AXI-Stream (untuk DMA): `axis_backbone_int8.v`, `axis_pack.v`, `axis_unpack.v`, `axis_conv_kxk.v` | Jose |
 | `rtl/conv_kxk.sv`, `rtl/c3k2.sv`, `rtl/backbone_l0_l5.sv`, `rtl/conv3x3_s2.sv` | Jalur Q16.16 (acuan presisi) | Jose |
 | `rtl/stream_fifo.sv` | FIFO stream, dipakai C3k2 | Jose |
-| `rtl/tahap2/` | Tahap 2 (layer 6-22 di PL): `t2_conv.sv` inti CONV INT8 terprogram (larik 16x16), `t2_elt.sv` ADD + MAXPOOL5, `t2_attn.sv` attention + softmax integer, `t2_mesin.sv` modul puncak (pengurut + AXI4 master + AXI-Lite + memori URAM). Testbench `tb/tahap2/`, skrip `sim/run_sim_t2_*.do` | Jose |
+| `rtl/tahap2/` | Tahap 2 (layer 6-22 di PL): `t2_conv.sv` inti CONV INT8 terprogram (larik 16x16), `t2_elt.sv` ADD + MAXPOOL5, `t2_attn.sv` attention + softmax integer, `t2_mesin.sv` modul puncak (pengurut + AXI4 master + AXI-Lite + memori URAM). `t2_mesin_top.v` pembungkus Verilog untuk block design. Testbench `tb/tahap2/`, skrip `sim/run_sim_t2_*.do` | Jose |
 | `rtl/yolo_*.v` | Blok dasar tim: conv, C3k, C3k2, C2PSA, SPPF, attention, SiLU, line buffer | Nicholas |
 | `rtl/conv_engine.v`, `det_post.v`, `topk_sorter.v`, `ram_tdp.v`, `yolo26_head_*.v` | Head YOLO26n (AXI-Lite di Kria) | Danny / tim |
 
@@ -75,6 +75,7 @@ Terakhir diperbarui: 22 Desember 2026.
 | `kria/` | Uji di Kria: pembuat data board (`siapkan_data_*.py`), skrip sumber Vivado (`tambah_sumber_*.tcl`), notebook board (`uji_*.ipynb`), `README.md` berisi langkah lengkap |
 | `kria/data_bb_i8/` | Bobot `.hex` backbone INT8 (dibaca Vivado saat sintesis) + data uji 640. Dibuat ulang oleh skrip, tidak masuk git |
 | `kria/e2e/` | End-to-end: `neck_np.py` (layer 6-22 numpy untuk PS), `rantai.py` (model rantai laptop), `uji_e2e.py` (akurasi), `siapkan_e2e.py` (paket board), `buat_notebook_e2e.py`, `uji_notebook_tiruan.py`. Folder `data/` (bobot neck, cache kalibrasi) dibuat ulang, tidak masuk git |
+| `kria/tahap2/` | Uji murni FPGA (tahap 2): `bangun_gabungan_t2.tcl` (build bitstream gabungan), `siapkan_t2_board.py` (paket board), `buat_notebook_t2.py` (membuat `uji_murni_fpga.ipynb`), `uji_notebook_t2_tiruan.py` (uji notebook dengan pynq tiruan) |
 | `zybo/` | Persiapan untuk Zybo Z7-10 (proyek, constraint, cek resource) |
 | `docs/` | README per bagian (backbone, building blocks, conv3x3, head) |
 | `py/` | Python milik head tim: golden model, kuantisasi, cek hasil, pembuat top |

@@ -1,0 +1,73 @@
+Uji board KV260: uji_murni_fpga.ipynb (bitstream yolo_t2.bit, tanggal 2026-12-23)
+Keluaran teks sel notebook apa adanya.
+
+--- sel exec 1 ---
+clock PL 100.0 MHz, IP: ['yolo_head', 'axi_dma_0', 'axi_dma_1', 'yolo_t2', 'zynq_ultra_ps_e_0']
+7 gambar uji, program mesin 99 instruksi, memori aktivasi 24000 word
+
+--- sel exec 2 ---
+ID head 0x59323648 (harus 0x59323648), LANES 16
+program + bobot head dimuat dalam 0.5 s
+tulis ACT: cepat (MMIO.array, terverifikasi baca-balik)
+
+--- sel exec 3 ---
+IMG   0x00000000_38300000
+REG0  0x00000000_379C0000
+REG1  0x00000000_379B0000
+REG2  0x00000000_38280000
+status mesin 0x0 (bit0 sibuk, bit1 selesai, bit2 galat AXI)
+
+--- sel exec 5 ---
+[1] gambar_tes.jpeg
+    bit-exact: pra True, backbone True, neck True, head True | byte masukan head beda 0
+    waktu: pra 22.0 ms, backbone 9.6 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.3 ms | total 115 ms (~8.7 fps)
+    siklus mesin tahap 2: total 1994776 (19.95 ms) = CONV 1565628 + ADD/MP 92339 + ATTN 302058 + lain 34751 | inti head 54.43 ms
+      car            0.94  [19, 155, 380, 371]
+      car            0.72  [354, 151, 399, 231]
+      car            0.28  [1, 375, 38, 500]
+[2] 000000000036.jpg
+    bit-exact: pra True, backbone True, neck True, head True | byte masukan head beda 0
+    waktu: pra 17.3 ms, backbone 9.4 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.2 ms | total 111 ms (~9.0 fps)
+    siklus mesin tahap 2: total 1994757 (19.95 ms) = CONV 1565629 + ADD/MP 92339 + ATTN 302058 + lain 34731 | inti head 54.43 ms
+      person         0.94  [174, 156, 480, 636]
+      umbrella       0.86  [6, 58, 454, 486]
+[3] 000000000042.jpg
+    bit-exact: pra True, backbone True, neck True, head True | byte masukan head beda 0
+    waktu: pra 14.8 ms, backbone 9.4 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.2 ms | total 108 ms (~9.3 fps)
+    siklus mesin tahap 2: total 1994622 (19.95 ms) = CONV 1565551 + ADD/MP 92339 + ATTN 302058 + lain 34674 | inti head 54.43 ms
+[4] 000000000049.jpg
+    bit-exact: pra True, backbone True, neck True, head True | byte masukan head beda 0
+    waktu: pra 17.8 ms, backbone 9.4 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.2 ms | total 111 ms (~9.0 fps)
+    siklus mesin tahap 2: total 1994742 (19.95 ms) = CONV 1565687 + ADD/MP 92339 + ATTN 302058 + lain 34658 | inti head 54.43 ms
+      horse          0.50  [78, 234, 292, 409]
+      person         0.28  [275, 328, 300, 360]
+[5] 000000000061.jpg
+    bit-exact: pra True, backbone True, neck True, head True | byte masukan head beda 0
+    waktu: pra 14.8 ms, backbone 9.4 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.3 ms | total 108 ms (~9.3 fps)
+    siklus mesin tahap 2: total 1994675 (19.95 ms) = CONV 1565609 + ADD/MP 92339 + ATTN 302058 + lain 34669 | inti head 54.43 ms
+[6] 000000000071.jpg
+    bit-exact: pra True, backbone True, neck True, head True | byte masukan head beda 0
+    waktu: pra 14.8 ms, backbone 9.4 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.3 ms | total 108 ms (~9.3 fps)
+    siklus mesin tahap 2: total 1994670 (19.95 ms) = CONV 1565551 + ADD/MP 92339 + ATTN 302058 + lain 34722 | inti head 54.43 ms
+      train          0.50  [193, 192, 527, 295]
+[7] 000000000074.jpg
+    bit-exact: pra True, backbone True, neck True, head True | byte masukan head beda 0
+    waktu: pra 17.5 ms, backbone 9.4 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.3 ms | total 111 ms (~9.0 fps)
+    siklus mesin tahap 2: total 1994856 (19.95 ms) = CONV 1565743 + ADD/MP 92339 + ATTN 302058 + lain 34716 | inti head 54.43 ms
+      dog            0.72  [61, 276, 362, 379]
+      bicycle        0.72  [2, 2, 166, 328]
+      person         0.28  [325, 94, 338, 134]
+      person         0.28  [297, 94, 320, 157]
+      person         0.28  [322, 94, 338, 148]
+      person         0.28  [335, 96, 352, 148]
+======================================================================
+pra      : 7/7 gambar bit-exact
+backbone : 7/7 gambar bit-exact
+neck     : 7/7 gambar bit-exact
+head     : 7/7 gambar bit-exact
+RATA-RATA WAKTU: pra 17.0 ms, backbone 9.4 ms, neck_pl 20.1 ms, salin_head 3.5 ms, head 60.3 ms | total 110 ms per frame
+STATUS MURNI FPGA: LULUS (semua tahap bit-exact di semua gambar)
+
+--- sel exec 7 ---
+20 frame: rata-rata 146.6 ms per frame (~6.8 fps)
+

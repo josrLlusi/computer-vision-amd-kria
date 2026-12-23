@@ -134,4 +134,10 @@ kedalaman 80-160).
    BRAM 126 (87,5%), URAM 44, DSP 449; WNS +0,150 ns, WHS +0,010 ns @ 100 MHz, 0 error routing, daya 4,40 W.
    `yolo_t2` 16.340 LUT, backbone 78.108, head 10.994. Bukti `bukti/tahap2/impl_gabungan_t2_*.txt`.
    Chip hampir penuh: penambahan logika berikutnya butuh L0-L5 dipindah ke mesin.
-8. Uji board: gambar -> deteksi, semua perhitungan di PL, dibandingkan dengan model integer.
+8. Uji board: gambar -> deteksi, semua perhitungan di PL, dibandingkan dengan model integer. **Selesai** (KV260, `uji_murni_fpga.ipynb`):
+   7/7 gambar bit-exact di semua tahap (pra-proses, backbone, layer 6-22, head) terhadap model integer laptop.
+   Mesin tahap 2 di board: sekitar 1.994.700 siklus = 19,95 ms @ 100 MHz (CONV 15,66, ADD/MAXPOOL 0,92, ATTN 3,02,
+   lain 0,35), cocok dengan simulasi. Waktu per frame: pra 17,0 ms, backbone 9,4 ms, layer 6-22 20,1 ms
+   (sebelumnya 221 ms di ARM), salin image head 3,5 ms, head 60,3 ms, total sekitar 110 ms (~9 fps);
+   ulang 20 frame termasuk overhead Python 146,6 ms (~6,8 fps). Bukti `bukti/tahap2/board_murni_fpga.txt`
+   dan `bukti/tahap2/board_t2_*.png`.

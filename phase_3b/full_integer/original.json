@@ -1,0 +1,634 @@
+{
+  "sha256": "4cd8f5334084559779424dd7223a32019ea6643d5227a84011288cc13a07d408",
+  "geometry": {
+    "shape": [
+      501,
+      399
+    ],
+    "r": 0.3193612774451098,
+    "left": 16,
+    "top": 0
+  },
+  "confidence_gt": 0.25,
+  "integer": [
+    {
+      "row": 0,
+      "id": 2,
+      "name": "car",
+      "confidence": 0.8934462500953689,
+      "xyxy": [
+        18.7875,
+        153.43125,
+        380.446875,
+        374.184375
+      ],
+      "letterbox_xyxy": [
+        22.0,
+        49.0,
+        137.5,
+        119.5
+      ]
+    },
+    {
+      "row": 1,
+      "id": 2,
+      "name": "car",
+      "confidence": 0.5000076295109483,
+      "xyxy": [
+        348.3515625,
+        147.9515625,
+        399.0,
+        228.58125
+      ],
+      "letterbox_xyxy": [
+        127.25,
+        47.25,
+        143.5,
+        73.0
+      ]
+    }
+  ],
+  "comparisons": {
+    "fp32": {
+      "reference": [
+        {
+          "id": 2,
+          "name": "car",
+          "confidence": 0.888561487197876,
+          "xyxy": [
+            18.22449517250061,
+            153.34490125179292,
+            376.6436599731445,
+            374.10563507080076
+          ],
+          "letterbox_xyxy": [
+            21.82019805908203,
+            48.9724235534668,
+            136.285400390625,
+            119.474853515625
+          ]
+        },
+        {
+          "id": 2,
+          "name": "car",
+          "confidence": 0.48819899559020996,
+          "xyxy": [
+            349.89205570220946,
+            148.45780577659608,
+            399.0,
+            228.36920642852783
+          ],
+          "letterbox_xyxy": [
+            127.74197387695312,
+            47.41167449951172,
+            143.46295166015625,
+            72.93228149414062
+          ]
+        }
+      ],
+      "matches": [
+        {
+          "reference_index": 0,
+          "iou": 0.987212084419375,
+          "delta_confidence": 0.004884762897492956,
+          "delta_xyxy": [
+            0.5630048274993911,
+            0.0863487482070866,
+            3.8032150268554688,
+            0.07873992919923012
+          ],
+          "integer_index": 0
+        },
+        {
+          "reference_index": 1,
+          "iou": 0.9609470743196563,
+          "delta_confidence": 0.011808633920738387,
+          "delta_xyxy": [
+            -1.5404932022094613,
+            -0.5062432765960807,
+            0.0,
+            0.21204357147217934
+          ],
+          "integer_index": 1
+        }
+      ],
+      "missing": [],
+      "added": []
+    },
+    "int8": {
+      "reference": [
+        {
+          "id": 2,
+          "name": "car",
+          "confidence": 0.8934462500953689,
+          "xyxy": [
+            20.353125,
+            151.865625,
+            380.446875,
+            372.61875
+          ],
+          "letterbox_xyxy": [
+            22.5,
+            48.5,
+            137.5,
+            119.0
+          ]
+        },
+        {
+          "id": 2,
+          "name": "car",
+          "confidence": 0.5000076295109483,
+          "xyxy": [
+            347.56875,
+            147.16875,
+            398.4515625,
+            228.58125
+          ],
+          "letterbox_xyxy": [
+            127.0,
+            47.0,
+            143.25,
+            73.0
+          ]
+        }
+      ],
+      "matches": [
+        {
+          "reference_index": 0,
+          "iou": 0.9816773878845154,
+          "delta_confidence": 0.0,
+          "delta_xyxy": [
+            -1.5656249999999972,
+            1.5656250000000114,
+            0.0,
+            1.5656250000000114
+          ],
+          "integer_index": 0
+        },
+        {
+          "reference_index": 1,
+          "iou": 0.9648483616148005,
+          "delta_confidence": 0.0,
+          "delta_xyxy": [
+            0.7828124999999773,
+            0.7828125000000057,
+            0.5484374999999773,
+            0.0
+          ],
+          "integer_index": 1
+        }
+      ],
+      "missing": [],
+      "added": []
+    },
+    "mixed": {
+      "reference": [
+        {
+          "row": 0,
+          "id": 2,
+          "name": "car",
+          "confidence": 0.8934462500953689,
+          "xyxy": [
+            15.65625,
+            153.43125,
+            377.315625,
+            372.61875
+          ],
+          "letterbox_xyxy": [
+            21.0,
+            49.0,
+            136.5,
+            119.0
+          ]
+        },
+        {
+          "row": 1,
+          "id": 2,
+          "name": "car",
+          "confidence": 0.5000076295109483,
+          "xyxy": [
+            348.3515625,
+            147.9515625,
+            399.0,
+            228.58125
+          ],
+          "letterbox_xyxy": [
+            127.25,
+            47.25,
+            143.5,
+            73.0
+          ]
+        }
+      ],
+      "matches": [
+        {
+          "reference_index": 0,
+          "iou": 0.9759215853398683,
+          "delta_confidence": 0.0,
+          "delta_xyxy": [
+            3.1312500000000014,
+            0.0,
+            3.131249999999966,
+            1.5656250000000114
+          ],
+          "integer_index": 0
+        },
+        {
+          "reference_index": 1,
+          "iou": 1.0,
+          "delta_confidence": 0.0,
+          "delta_xyxy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "integer_index": 1
+        }
+      ],
+      "missing": [],
+      "added": []
+    }
+  },
+  "summary": {
+    "fp32": {
+      "images": 1,
+      "reference": 2,
+      "integer": 2,
+      "matched": 2,
+      "missing": 0,
+      "added": 0,
+      "fully_matched_images": 1,
+      "both_empty": 0,
+      "mean_iou": 0.9740795793695156,
+      "min_iou": 0.9609470743196563,
+      "mean_delta": 0.008346698409115672,
+      "mean_abs_delta": 0.008346698409115672,
+      "max_abs_delta": 0.011808633920738387
+    },
+    "int8": {
+      "images": 1,
+      "reference": 2,
+      "integer": 2,
+      "matched": 2,
+      "missing": 0,
+      "added": 0,
+      "fully_matched_images": 1,
+      "both_empty": 0,
+      "mean_iou": 0.9732628747496579,
+      "min_iou": 0.9648483616148005,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "max_abs_delta": 0.0
+    },
+    "mixed": {
+      "images": 1,
+      "reference": 2,
+      "integer": 2,
+      "matched": 2,
+      "missing": 0,
+      "added": 0,
+      "fully_matched_images": 1,
+      "both_empty": 0,
+      "mean_iou": 0.9879607926699341,
+      "min_iou": 0.9759215853398683,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "max_abs_delta": 0.0
+    }
+  },
+  "rtl": {
+    "mismatches": {
+      "act": 0,
+      "box": 0,
+      "rows": 0
+    },
+    "words": {
+      "act": 9425,
+      "box": 2100,
+      "rows": 100
+    },
+    "cycles": 1375049,
+    "seconds": 46.3
+  },
+  "layers": {
+    "L0": {
+      "shape": [
+        16,
+        80,
+        80
+      ],
+      "elements": 102400,
+      "mismatches": 0
+    },
+    "L1": {
+      "shape": [
+        32,
+        40,
+        40
+      ],
+      "elements": 51200,
+      "mismatches": 0
+    },
+    "L2": {
+      "shape": [
+        64,
+        40,
+        40
+      ],
+      "elements": 102400,
+      "mismatches": 0
+    },
+    "L3": {
+      "shape": [
+        64,
+        20,
+        20
+      ],
+      "elements": 25600,
+      "mismatches": 0
+    },
+    "L4": {
+      "shape": [
+        128,
+        20,
+        20
+      ],
+      "elements": 51200,
+      "mismatches": 0,
+      "axis_frames_checked": 2
+    },
+    "L5": {
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "elements": 12800,
+      "mismatches": 0,
+      "axis_frames_checked": 2
+    },
+    "L6": {
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "elements": 12800,
+      "mismatches": 0
+    },
+    "L7": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "elements": 6400,
+      "mismatches": 0
+    },
+    "L8": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "elements": 6400,
+      "mismatches": 0
+    },
+    "L9": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "elements": 6400,
+      "mismatches": 0
+    },
+    "L10": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "elements": 6400,
+      "mismatches": 0
+    },
+    "L11": {
+      "shape": [
+        256,
+        10,
+        10
+      ],
+      "elements": 25600,
+      "mismatches": 0
+    },
+    "L12": {
+      "shape": [
+        384,
+        10,
+        10
+      ],
+      "elements": 38400,
+      "mismatches": 0
+    },
+    "L13": {
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "elements": 12800,
+      "mismatches": 0
+    },
+    "L14": {
+      "shape": [
+        128,
+        20,
+        20
+      ],
+      "elements": 51200,
+      "mismatches": 0
+    },
+    "L15": {
+      "shape": [
+        256,
+        20,
+        20
+      ],
+      "elements": 102400,
+      "mismatches": 0
+    },
+    "L16": {
+      "shape": [
+        64,
+        20,
+        20
+      ],
+      "elements": 25600,
+      "mismatches": 0
+    },
+    "L17": {
+      "shape": [
+        64,
+        10,
+        10
+      ],
+      "elements": 6400,
+      "mismatches": 0
+    },
+    "L18": {
+      "shape": [
+        192,
+        10,
+        10
+      ],
+      "elements": 19200,
+      "mismatches": 0
+    },
+    "L19": {
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "elements": 12800,
+      "mismatches": 0
+    },
+    "L20": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "elements": 3200,
+      "mismatches": 0
+    },
+    "L21": {
+      "shape": [
+        384,
+        5,
+        5
+      ],
+      "elements": 9600,
+      "mismatches": 0
+    },
+    "L22": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "elements": 6400,
+      "mismatches": 0
+    },
+    "P3": {
+      "shape": [
+        64,
+        20,
+        20
+      ],
+      "elements": 25600,
+      "mismatches": 0
+    },
+    "P4": {
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "elements": 12800,
+      "mismatches": 0
+    },
+    "P5": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "elements": 6400,
+      "mismatches": 0
+    }
+  },
+  "clipping": {
+    "L0-L22.pre_clips": {
+      "low": 53368,
+      "high": 112,
+      "total": 862400
+    },
+    "L0-L22.lut_clips": {
+      "low": 5,
+      "high": 51,
+      "total": 862400
+    },
+    "L0-L22.add_clips": {
+      "low": 8,
+      "high": 14,
+      "total": 102400
+    },
+    "L0-L22.requant_clips": {
+      "low": 342,
+      "high": 2,
+      "total": 308800
+    },
+    "L0-L22.score_clips": {
+      "low": 0,
+      "high": 0,
+      "total": 2500
+    },
+    "L0-L22.av_clips": {
+      "low": 0,
+      "high": 2,
+      "total": 6400
+    },
+    "L0-L22.P3_clips": {
+      "low": 0,
+      "high": 0,
+      "total": 25600
+    },
+    "L0-L22.P4_clips": {
+      "low": 0,
+      "high": 0,
+      "total": 12800
+    },
+    "L0-L22.P5_clips": {
+      "low": 0,
+      "high": 0,
+      "total": 6400
+    },
+    "head.pre_clips": {
+      "low": 5,
+      "high": 5,
+      "total": 187600
+    },
+    "head.lut_clips": {
+      "low": 0,
+      "high": 8,
+      "total": 187600
+    },
+    "head.box_clips": {
+      "low": 0,
+      "high": 0,
+      "total": 2100
+    },
+    "head.class_clips": {
+      "low": 1,
+      "high": 0,
+      "total": 42000
+    }
+  },
+  "maxima": {
+    "L0-L22.acc_bound": 5229344,
+    "L0-L22.abs_acc": 346548,
+    "L0-L22.rounded_product_bound": 273861154393,
+    "L0-L22.sum_bound": 23569318,
+    "L0-L22.dot_bound": 618272,
+    "L0-L22.av_bound": 4554752,
+    "L0-L22.qk_peak": 44599,
+    "L0-L22.av_peak": 4050981,
+    "head.abs_acc": 67812,
+    "head.acc_bound": 1613952,
+    "head.bias_sum_bound": 1680349,
+    "head.rounded_product_bound": 67706275983
+  },
+  "accumulator_overflows": 0
+}

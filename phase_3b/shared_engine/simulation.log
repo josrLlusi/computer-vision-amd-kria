@@ -1,0 +1,55 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) '/home/marco/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c tb_shared -onfinish exit -do "run -all; quit -f" 
+# Start time: 03:08:53 on Dec 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) '/home/marco/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.tb_shared(fast)
+# run -all
+# RESET_PASS pending_read pipeline stalled_write
+# FAULT_PASS bad_dims bad_depthwise read_error write_error shift0 shift41 overflow
+# CASE_PASS ties cycles=771 reads=69 writes=10
+# CASE_PASS odd_dense cycles=28046 reads=1126 writes=126
+# CASE_PASS odd_dw cycles=7761 reads=316 writes=60
+# CASE_PASS dw_point cycles=1957 reads=80 writes=30
+# CASE_PASS stride_point cycles=3422 reads=288 writes=35
+# CASE_PASS one_pixel cycles=476 reads=113 writes=1
+# CASE_PASS max_filter cycles=238084 reads=18224 writes=35
+# CASE_PASS max_width cycles=28677 reads=320 writes=512
+# CASE_PASS max_height cycles=14725 reads=2879 writes=128
+# CASE_PASS max_outputs cycles=10444 reads=1057 writes=64
+# CASE_PASS L0 cycles=2035085 reads=31872 writes=12800
+# CASE_PASS L6.m.0.m.0.cv1 cycles=165489 reads=4144 writes=400
+# CASE_PASS L9.cv2 cycles=545219 reads=34912 writes=800
+# CASE_PASS L10.qkv cycles=206942 reads=9136 writes=800
+# CASE_PASS L10.pe cycles=67031 reads=1136 writes=400
+# CASE_PASS L10.proj cycles=104242 reads=4784 writes=400
+# CASE_PASS L16 cycles=612894 reads=8992 writes=3200
+# CASE_PASS L17 cycles=599432 reads=17568 writes=800
+# CASE_PASS L22.psa.qkv cycles=206766 reads=9136 writes=800
+# CASE_PASS L22.psa.pe cycles=67004 reads=1136 writes=400
+# CASE_PASS L22.psa.proj cycles=104361 reads=4784 writes=400
+# ALL_PASS 21 cases
+# ** Note: $finish    : /home/marco/IC_Projects/comvis/computer-vision-amd-kria/tb/shared/tb_shared.sv(213)
+#    Time: 50498180 ns  Iteration: 1  Instance: /tb_shared
+# End time: 03:10:01 on Dec 22,2026, Elapsed time: 0:01:08
+# Errors: 0, Warnings: 0
+wall_seconds=69.13 exit=0

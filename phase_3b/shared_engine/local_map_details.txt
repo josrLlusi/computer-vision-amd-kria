@@ -1,0 +1,12 @@
+; altsyncram:act_lut_rtl_0|altsyncram_83n1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 64           ; 32           ; 64           ; 2048   ; None ;
+; altsyncram:filters_rtl_0|altsyncram_s9q1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 4608         ; 64           ; 4608         ; 64           ; 294912 ; None ;
+; altsyncram:quant_rtl_0|altsyncram_nvj1:auto_generated|ALTSYNCRAM   ; AUTO ; Simple Dual Port ; 8            ; 54           ; 8            ; 54           ; 432    ; None ;
+; altsyncram:stripe_rtl_0|altsyncram_0aq1:auto_generated|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 8192         ; 64           ; 8192         ; 64           ; 524288 ; None ;
+Warning (10335): Unrecognized synthesis attribute "ram_style" at /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv(83) File: /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv Line: 83
+Warning (10335): Unrecognized synthesis attribute "ram_style" at /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv(84) File: /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv Line: 84
+Warning (276020): Inferred RAM node "quant_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "req_addr[0]" is stuck at GND File: /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv Line: 20
+    Warning (13410): Pin "req_addr[1]" is stuck at GND File: /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv Line: 20
+    Warning (13410): Pin "req_addr[2]" is stuck at GND File: /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv Line: 20
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 7 warnings

@@ -1,0 +1,34 @@
+{
+  "all_cases": {
+    "cases": 21,
+    "cycles": 5048828,
+    "reads": 152072,
+    "writes": 22201,
+    "read_stalls": 42759,
+    "write_stalls": 4435,
+    "response_waits": 145218,
+    "acc_checks": 174339,
+    "pre_checks": 174339,
+    "output_bytes": 174339,
+    "mismatches": 0
+  },
+  "pretrained": {
+    "cases": 11,
+    "cycles": 4714465,
+    "reads": 127600,
+    "writes": 21200,
+    "read_stalls": 30373,
+    "write_stalls": 3928,
+    "response_waits": 106000,
+    "acc_checks": 169600,
+    "pre_checks": 169600,
+    "output_bytes": 169600,
+    "mismatches": 0
+  },
+  "sim_seconds": 69.13,
+  "clip_low": 21637,
+  "clip_high": 921,
+  "geometry_checked": 78,
+  "max_row_words": 640,
+  "max_filter_block_words": 1152
+}

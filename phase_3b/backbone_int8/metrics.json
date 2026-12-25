@@ -1,0 +1,592 @@
+{
+  "checkpoint_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "input_png_sha256": "aa271254795df88a6f763ec6cd0a969a968e0dac8174fe5578c44ac2c40c488e",
+  "exporter_sha256": "4911e6a805f9cc2bac49e6a1a8262ceb839c76b4b21e43c68e237f7ad24e4d6b",
+  "input_scale": 0.007874015748031496,
+  "input_zero_point": 0,
+  "calibration": {
+    "images": [
+      "input_rgb.png"
+    ],
+    "percentile": 99.99,
+    "pre_lo": -4.0,
+    "asymmetric": true
+  },
+  "layers": {
+    "L0": {
+      "shape_chw": [
+        16,
+        80,
+        80
+      ],
+      "scale": 0.1653283090294921,
+      "zero_point": -126,
+      "relative_l2": 0.019564463244691303,
+      "mae": 0.05502335844735688,
+      "rmse": 0.09234862835414127,
+      "max_abs": 9.014039866319749,
+      "float_replay_max_abs": 1.2113361140819734e-05,
+      "at_minus128": 3977,
+      "at_plus127": 11,
+      "final_conv": "L0i8.",
+      "peak_error": {
+        "chw": [
+          3,
+          2,
+          13
+        ],
+        "fp32": 50.84210205078125,
+        "q": 127,
+        "dequantized": 41.8280621844615
+      }
+    },
+    "L1": {
+      "shape_chw": [
+        32,
+        40,
+        40
+      ],
+      "scale": 0.27689488610985546,
+      "zero_point": -127,
+      "relative_l2": 0.03974881937001774,
+      "mae": 0.14604979767580753,
+      "rmse": 0.2369635587179254,
+      "max_abs": 15.941938063838904,
+      "float_replay_max_abs": 2.3495799634787318e-05,
+      "at_minus128": 5340,
+      "at_plus127": 6,
+      "final_conv": "L1i8.",
+      "peak_error": {
+        "chw": [
+          5,
+          24,
+          21
+        ],
+        "fp32": 86.27323913574219,
+        "q": 127,
+        "dequantized": 70.33130107190328,
+        "dequantized_with_requantized_fp32_input": 70.33130107190328
+      }
+    },
+    "L2": {
+      "shape_chw": [
+        64,
+        40,
+        40
+      ],
+      "scale": 0.046576443034627456,
+      "zero_point": -122,
+      "relative_l2": 0.08547144581099254,
+      "mae": 0.09273807425369805,
+      "rmse": 0.14616760846096696,
+      "max_abs": 3.5852459501858682,
+      "float_replay_max_abs": 1.2063948223950405e-05,
+      "at_minus128": 9762,
+      "at_plus127": 10,
+      "final_conv": "L2i8.cv2.",
+      "peak_error": {
+        "chw": [
+          61,
+          24,
+          23
+        ],
+        "fp32": 15.182780265808105,
+        "q": 127,
+        "dequantized": 11.597534315622237
+      }
+    },
+    "L3": {
+      "shape_chw": [
+        64,
+        20,
+        20
+      ],
+      "scale": 0.02507275955689066,
+      "zero_point": -117,
+      "relative_l2": 0.056149504504592926,
+      "mae": 0.04207102840380721,
+      "rmse": 0.06575107838139066,
+      "max_abs": 0.5482128869956382,
+      "float_replay_max_abs": 5.660125649953329e-06,
+      "at_minus128": 2637,
+      "at_plus127": 0,
+      "final_conv": "L3i8.",
+      "peak_error": {
+        "chw": [
+          17,
+          8,
+          16
+        ],
+        "fp32": 6.640893459320068,
+        "q": 126,
+        "dequantized": 6.09268057232443,
+        "dequantized_with_requantized_fp32_input": 6.09268057232443
+      }
+    },
+    "L4": {
+      "shape_chw": [
+        128,
+        20,
+        20
+      ],
+      "scale": 0.012596353879549308,
+      "zero_point": -106,
+      "relative_l2": 0.10266087413638665,
+      "mae": 0.021989750080458722,
+      "rmse": 0.037819030264671545,
+      "max_abs": 0.6032523086687709,
+      "float_replay_max_abs": 5.5561942289283905e-06,
+      "at_minus128": 8284,
+      "at_plus127": 5,
+      "final_conv": "L4i8.cv2.",
+      "peak_error": {
+        "chw": [
+          86,
+          14,
+          9
+        ],
+        "fp32": 3.5382027626037598,
+        "q": 127,
+        "dequantized": 2.934950453934989
+      }
+    },
+    "L5": {
+      "shape_chw": [
+        128,
+        10,
+        10
+      ],
+      "scale": 0.01761208695413944,
+      "zero_point": -112,
+      "relative_l2": 0.0628916925661713,
+      "mae": 0.0340534993423428,
+      "rmse": 0.05299836648636967,
+      "max_abs": 0.47807429843163796,
+      "float_replay_max_abs": 6.546808869689613e-06,
+      "at_minus128": 1144,
+      "at_plus127": 2,
+      "final_conv": "L5i8.",
+      "peak_error": {
+        "chw": [
+          41,
+          0,
+          9
+        ],
+        "fp32": 1.1950739622116089,
+        "q": -17,
+        "dequantized": 1.6731482606432468,
+        "dequantized_with_requantized_fp32_input": 1.1800098259273424
+      }
+    }
+  },
+  "convolutions": {
+    "L0i8.": {
+      "s_in": 0.007874015748031496,
+      "zi": 0,
+      "s_mid": 0.1799225670958435,
+      "zp": -106,
+      "s_out": 0.1653283090294921,
+      "zo": -126,
+      "weight_shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "accumulator_bound": 289574,
+      "accumulator_observed": [
+        -119220,
+        30677
+      ],
+      "shift_range": [
+        22,
+        25
+      ],
+      "pre_clips": {
+        "low": 20254,
+        "high": 11,
+        "total": 102400
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 11,
+        "total": 102400
+      }
+    },
+    "L1i8.": {
+      "s_in": 0.1653283090294921,
+      "zi": -126,
+      "s_mid": 0.29148914436184997,
+      "zp": -114,
+      "s_out": 0.27689488610985546,
+      "zo": -127,
+      "weight_shape": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "accumulator_bound": 693724,
+      "accumulator_observed": [
+        -139729,
+        37097
+      ],
+      "shift_range": [
+        23,
+        25
+      ],
+      "pre_clips": {
+        "low": 6071,
+        "high": 5,
+        "total": 51200
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 0,
+        "total": 51200
+      }
+    },
+    "L2i8.cv1.": {
+      "s_in": 0.27689488610985546,
+      "zi": -127,
+      "s_mid": 0.15035251926612786,
+      "zp": -101,
+      "s_out": 0.14269880319908446,
+      "zo": -124,
+      "weight_shape": [
+        32,
+        32,
+        1,
+        1
+      ],
+      "accumulator_bound": 243360,
+      "accumulator_observed": [
+        -85613,
+        18102
+      ],
+      "shift_range": [
+        21,
+        24
+      ],
+      "pre_clips": {
+        "low": 5465,
+        "high": 5,
+        "total": 51200
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 0,
+        "total": 51200
+      }
+    },
+    "L2i8.m0.cv1.": {
+      "s_in": 0.14269880319908446,
+      "zi": -124,
+      "s_mid": 0.023785756215231352,
+      "zp": 40,
+      "s_out": 0.008281463097053082,
+      "zo": -94,
+      "weight_shape": [
+        8,
+        16,
+        3,
+        3
+      ],
+      "accumulator_bound": 263187,
+      "accumulator_observed": [
+        -30273,
+        51658
+      ],
+      "shift_range": [
+        23,
+        24
+      ],
+      "pre_clips": {
+        "low": 12,
+        "high": 2,
+        "total": 12800
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 2,
+        "total": 12800
+      }
+    },
+    "L2i8.m0.cv2.": {
+      "s_in": 0.008281463097053082,
+      "zi": -94,
+      "s_mid": 0.10971177242946414,
+      "zp": -92,
+      "s_out": 0.14269880319908446,
+      "zo": -124,
+      "weight_shape": [
+        16,
+        8,
+        3,
+        3
+      ],
+      "accumulator_bound": 307667,
+      "accumulator_observed": [
+        -51539,
+        15800
+      ],
+      "shift_range": [
+        21,
+        23
+      ],
+      "pre_clips": {
+        "low": 3214,
+        "high": 3,
+        "total": 25600
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 0,
+        "total": 25600
+      }
+    },
+    "L2i8.cv2.": {
+      "s_in": 0.14269880319908446,
+      "zi": -124,
+      "s_mid": 0.061171117374834307,
+      "zp": -63,
+      "s_out": 0.046576443034627456,
+      "zo": -122,
+      "weight_shape": [
+        64,
+        48,
+        1,
+        1
+      ],
+      "accumulator_bound": 397700,
+      "accumulator_observed": [
+        -61240,
+        26796
+      ],
+      "shift_range": [
+        21,
+        24
+      ],
+      "pre_clips": {
+        "low": 14229,
+        "high": 9,
+        "total": 102400
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 10,
+        "total": 102400
+      }
+    },
+    "L3i8.": {
+      "s_in": 0.046576443034627456,
+      "zi": -122,
+      "s_mid": 0.039719394178904764,
+      "zp": -27,
+      "s_out": 0.02507275955689066,
+      "zo": -117,
+      "weight_shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "accumulator_bound": 2088049,
+      "accumulator_observed": [
+        -204305,
+        253570
+      ],
+      "shift_range": [
+        24,
+        27
+      ],
+      "pre_clips": {
+        "low": 92,
+        "high": 3,
+        "total": 25600
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 0,
+        "total": 25600
+      }
+    },
+    "L4i8.cv1.": {
+      "s_in": 0.02507275955689066,
+      "zi": -117,
+      "s_mid": 0.033082130477262175,
+      "zp": -7,
+      "s_out": 0.02672253241753785,
+      "zo": -107,
+      "weight_shape": [
+        64,
+        64,
+        1,
+        1
+      ],
+      "accumulator_bound": 527722,
+      "accumulator_observed": [
+        -72851,
+        106485
+      ],
+      "shift_range": [
+        22,
+        25
+      ],
+      "pre_clips": {
+        "low": 104,
+        "high": 3,
+        "total": 25600
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 0,
+        "total": 25600
+      }
+    },
+    "L4i8.m0.cv1.": {
+      "s_in": 0.02672253241753785,
+      "zi": -107,
+      "s_mid": 0.02970208189512885,
+      "zp": -20,
+      "s_out": 0.01795881528534454,
+      "zo": -112,
+      "weight_shape": [
+        16,
+        32,
+        3,
+        3
+      ],
+      "accumulator_bound": 1050336,
+      "accumulator_observed": [
+        -50536,
+        54121
+      ],
+      "shift_range": [
+        23,
+        25
+      ],
+      "pre_clips": {
+        "low": 1,
+        "high": 1,
+        "total": 6400
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 1,
+        "total": 6400
+      }
+    },
+    "L4i8.m0.cv2.": {
+      "s_in": 0.01795881528534454,
+      "zi": -112,
+      "s_mid": 0.035856102658969956,
+      "zp": -16,
+      "s_out": 0.02672253241753785,
+      "zo": -107,
+      "weight_shape": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "accumulator_bound": 696749,
+      "accumulator_observed": [
+        -117944,
+        83232
+      ],
+      "shift_range": [
+        23,
+        25
+      ],
+      "pre_clips": {
+        "low": 61,
+        "high": 2,
+        "total": 12800
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 0,
+        "total": 12800
+      }
+    },
+    "L4i8.cv2.": {
+      "s_in": 0.02672253241753785,
+      "zi": -107,
+      "s_mid": 0.027724756260639208,
+      "zp": 16,
+      "s_out": 0.012596353879549308,
+      "zo": -106,
+      "weight_shape": [
+        128,
+        96,
+        1,
+        1
+      ],
+      "accumulator_bound": 578539,
+      "accumulator_observed": [
+        -49280,
+        51005
+      ],
+      "shift_range": [
+        22,
+        24
+      ],
+      "pre_clips": {
+        "low": 197,
+        "high": 5,
+        "total": 51200
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 5,
+        "total": 51200
+      }
+    },
+    "L5i8.": {
+      "s_in": 0.012596353879549308,
+      "zi": -106,
+      "s_mid": 0.03243850012487667,
+      "zp": -5,
+      "s_out": 0.01761208695413944,
+      "zo": -112,
+      "weight_shape": [
+        128,
+        128,
+        3,
+        3
+      ],
+      "accumulator_bound": 4485524,
+      "accumulator_observed": [
+        -176349,
+        289574
+      ],
+      "shift_range": [
+        23,
+        27
+      ],
+      "pre_clips": {
+        "low": 28,
+        "high": 1,
+        "total": 12800
+      },
+      "lut_clips": {
+        "low": 0,
+        "high": 2,
+        "total": 12800
+      }
+    }
+  },
+  "residual_clips": {
+    "L2": {
+      "low": 0,
+      "high": 1,
+      "total": 25600
+    },
+    "L4": {
+      "low": 0,
+      "high": 1,
+      "total": 12800
+    }
+  }
+}

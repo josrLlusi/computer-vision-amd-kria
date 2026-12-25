@@ -1,0 +1,674 @@
+[
+  {
+    "id": 0,
+    "name": "ties",
+    "source": null,
+    "input_chw": [
+      1,
+      1,
+      5
+    ],
+    "output_chw": [
+      11,
+      1,
+      5
+    ],
+    "zero": -7,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": false,
+    "read_words": {
+      "lut": 32,
+      "input": 5,
+      "weights": 16,
+      "params": 16
+    },
+    "write_words": 10,
+    "ideal_cycles": 771,
+    "clip_low": 6,
+    "clip_high": 8,
+    "peak_acc": 536871040
+  },
+  {
+    "id": 1,
+    "name": "odd_dense",
+    "source": null,
+    "input_chw": [
+      11,
+      9,
+      7
+    ],
+    "output_chw": [
+      13,
+      9,
+      7
+    ],
+    "zero": 73,
+    "kernel": 3,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 182,
+      "weights": 864,
+      "params": 48
+    },
+    "write_words": 126,
+    "ideal_cycles": 25458,
+    "clip_low": 229,
+    "clip_high": 179,
+    "peak_acc": 182399
+  },
+  {
+    "id": 2,
+    "name": "odd_dw",
+    "source": null,
+    "input_chw": [
+      11,
+      11,
+      9
+    ],
+    "output_chw": [
+      11,
+      6,
+      5
+    ],
+    "zero": 73,
+    "kernel": 3,
+    "stride": 2,
+    "depthwise": true,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 216,
+      "weights": 36,
+      "params": 32
+    },
+    "write_words": 60,
+    "ideal_cycles": 7037,
+    "clip_low": 43,
+    "clip_high": 69,
+    "peak_acc": 44760
+  },
+  {
+    "id": 3,
+    "name": "dw_point",
+    "source": null,
+    "input_chw": [
+      9,
+      3,
+      5
+    ],
+    "output_chw": [
+      9,
+      3,
+      5
+    ],
+    "zero": 73,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": true,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 30,
+      "weights": 2,
+      "params": 16
+    },
+    "write_words": 30,
+    "ideal_cycles": 1713,
+    "clip_low": 16,
+    "clip_high": 12,
+    "peak_acc": 27444
+  },
+  {
+    "id": 4,
+    "name": "stride_point",
+    "source": null,
+    "input_chw": [
+      9,
+      9,
+      13
+    ],
+    "output_chw": [
+      5,
+      5,
+      7
+    ],
+    "zero": 73,
+    "kernel": 1,
+    "stride": 2,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 208,
+      "weights": 32,
+      "params": 16
+    },
+    "write_words": 35,
+    "ideal_cycles": 2755,
+    "clip_low": 39,
+    "clip_high": 35,
+    "peak_acc": 53233
+  },
+  {
+    "id": 5,
+    "name": "one_pixel",
+    "source": null,
+    "input_chw": [
+      3,
+      1,
+      1
+    ],
+    "output_chw": [
+      1,
+      1,
+      1
+    ],
+    "zero": 73,
+    "kernel": 3,
+    "stride": 2,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 1,
+      "weights": 72,
+      "params": 8
+    },
+    "write_words": 1,
+    "ideal_cycles": 252,
+    "clip_low": 1,
+    "clip_high": 0,
+    "peak_acc": 25379
+  },
+  {
+    "id": 6,
+    "name": "max_filter",
+    "source": null,
+    "input_chw": [
+      512,
+      9,
+      14
+    ],
+    "output_chw": [
+      8,
+      5,
+      7
+    ],
+    "zero": 73,
+    "kernel": 3,
+    "stride": 2,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 8960,
+      "weights": 9216,
+      "params": 16
+    },
+    "write_words": 35,
+    "ideal_cycles": 200607,
+    "clip_low": 121,
+    "clip_high": 113,
+    "peak_acc": 1151837
+  },
+  {
+    "id": 7,
+    "name": "max_width",
+    "source": null,
+    "input_chw": [
+      1,
+      1,
+      256
+    ],
+    "output_chw": [
+      9,
+      1,
+      256
+    ],
+    "zero": 73,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 256,
+      "weights": 16,
+      "params": 16
+    },
+    "write_words": 512,
+    "ideal_cycles": 27016,
+    "clip_low": 222,
+    "clip_high": 430,
+    "peak_acc": 22707
+  },
+  {
+    "id": 8,
+    "name": "max_height",
+    "source": null,
+    "input_chw": [
+      1,
+      256,
+      1
+    ],
+    "output_chw": [
+      1,
+      128,
+      1
+    ],
+    "zero": 73,
+    "kernel": 3,
+    "stride": 2,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 287,
+      "weights": 2304,
+      "params": 256
+    },
+    "write_words": 128,
+    "ideal_cycles": 8575,
+    "clip_low": 0,
+    "clip_high": 0,
+    "peak_acc": 21247
+  },
+  {
+    "id": 9,
+    "name": "max_outputs",
+    "source": null,
+    "input_chw": [
+      8,
+      1,
+      1
+    ],
+    "output_chw": [
+      512,
+      1,
+      1
+    ],
+    "zero": 73,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 1,
+      "weights": 512,
+      "params": 512
+    },
+    "write_words": 64,
+    "ideal_cycles": 8068,
+    "clip_low": 66,
+    "clip_high": 56,
+    "peak_acc": 61866
+  },
+  {
+    "id": 10,
+    "name": "L0",
+    "source": "phase_3b/backbone_int8/vectors/L0.npy",
+    "input_chw": [
+      3,
+      160,
+      160
+    ],
+    "output_chw": [
+      16,
+      80,
+      80
+    ],
+    "zero": 0,
+    "kernel": 3,
+    "stride": 2,
+    "depthwise": false,
+    "chained": false,
+    "stalls": false,
+    "read_words": {
+      "lut": 32,
+      "input": 28640,
+      "weights": 2880,
+      "params": 320
+    },
+    "write_words": 12800,
+    "ideal_cycles": 2035085,
+    "clip_low": 20254,
+    "clip_high": 11,
+    "peak_acc": 119220
+  },
+  {
+    "id": 11,
+    "name": "L6.m.0.m.0.cv1",
+    "source": "phase_3b/integer_l6_l9/golden/L6.m.0.m.0.cv1.npy",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "output_chw": [
+      32,
+      10,
+      10
+    ],
+    "zero": -104,
+    "kernel": 3,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 560,
+      "weights": 3456,
+      "params": 96
+    },
+    "write_words": 400,
+    "ideal_cycles": 156328,
+    "clip_low": 32,
+    "clip_high": 1,
+    "peak_acc": 128652
+  },
+  {
+    "id": 12,
+    "name": "L9.cv2",
+    "source": "phase_3b/integer_l6_l9/golden/L9.cv2.npy",
+    "input_chw": [
+      512,
+      5,
+      5
+    ],
+    "output_chw": [
+      256,
+      5,
+      5
+    ],
+    "zero": -17,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": false,
+    "read_words": {
+      "lut": 32,
+      "input": 1600,
+      "weights": 32768,
+      "params": 512
+    },
+    "write_words": 800,
+    "ideal_cycles": 545219,
+    "clip_low": 320,
+    "clip_high": 2,
+    "peak_acc": 151362
+  },
+  {
+    "id": 13,
+    "name": "L10.qkv",
+    "source": "phase_3b/integer_l10/golden/qkv.npy",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "output_chw": [
+      256,
+      5,
+      5
+    ],
+    "zero": -113,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 400,
+      "weights": 8192,
+      "params": 512
+    },
+    "write_words": 800,
+    "ideal_cycles": 186467,
+    "clip_low": 1,
+    "clip_high": 0,
+    "peak_acc": 135416
+  },
+  {
+    "id": 14,
+    "name": "L10.pe",
+    "source": "phase_3b/integer_l10/golden/pe.npy",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "output_chw": [
+      128,
+      5,
+      5
+    ],
+    "zero": 4,
+    "kernel": 3,
+    "stride": 1,
+    "depthwise": true,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 560,
+      "weights": 288,
+      "params": 256
+    },
+    "write_words": 400,
+    "ideal_cycles": 63971,
+    "clip_low": 0,
+    "clip_high": 0,
+    "peak_acc": 19001
+  },
+  {
+    "id": 15,
+    "name": "L10.proj",
+    "source": "phase_3b/integer_l10/golden/proj.npy",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "output_chw": [
+      128,
+      5,
+      5
+    ],
+    "zero": 21,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 400,
+      "weights": 4096,
+      "params": 256
+    },
+    "write_words": 400,
+    "ideal_cycles": 93667,
+    "clip_low": 0,
+    "clip_high": 2,
+    "peak_acc": 84772
+  },
+  {
+    "id": 16,
+    "name": "L16",
+    "source": "phase_3b/integer_neck/golden/L16.npy",
+    "input_chw": [
+      96,
+      20,
+      20
+    ],
+    "output_chw": [
+      64,
+      20,
+      20
+    ],
+    "zero": -120,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 4800,
+      "weights": 3840,
+      "params": 320
+    },
+    "write_words": 3200,
+    "ideal_cycles": 587710,
+    "clip_low": 277,
+    "clip_high": 1,
+    "peak_acc": 61440
+  },
+  {
+    "id": 17,
+    "name": "L17",
+    "source": "phase_3b/integer_neck/golden/L17.npy",
+    "input_chw": [
+      64,
+      20,
+      20
+    ],
+    "output_chw": [
+      64,
+      10,
+      10
+    ],
+    "zero": -114,
+    "kernel": 3,
+    "stride": 2,
+    "depthwise": false,
+    "chained": true,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 3520,
+      "weights": 13824,
+      "params": 192
+    },
+    "write_words": 800,
+    "ideal_cycles": 561612,
+    "clip_low": 10,
+    "clip_high": 1,
+    "peak_acc": 117056
+  },
+  {
+    "id": 18,
+    "name": "L22.psa.qkv",
+    "source": "phase_3b/integer_neck/golden/L22.psa.qkv.npy",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "output_chw": [
+      256,
+      5,
+      5
+    ],
+    "zero": -104,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 400,
+      "weights": 8192,
+      "params": 512
+    },
+    "write_words": 800,
+    "ideal_cycles": 186467,
+    "clip_low": 0,
+    "clip_high": 0,
+    "peak_acc": 64435
+  },
+  {
+    "id": 19,
+    "name": "L22.psa.pe",
+    "source": "phase_3b/integer_neck/golden/L22.psa.pe.npy",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "output_chw": [
+      128,
+      5,
+      5
+    ],
+    "zero": 11,
+    "kernel": 3,
+    "stride": 1,
+    "depthwise": true,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 560,
+      "weights": 288,
+      "params": 256
+    },
+    "write_words": 400,
+    "ideal_cycles": 63971,
+    "clip_low": 0,
+    "clip_high": 1,
+    "peak_acc": 30666
+  },
+  {
+    "id": 20,
+    "name": "L22.psa.proj",
+    "source": "phase_3b/integer_neck/golden/L22.psa.proj.npy",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "output_chw": [
+      128,
+      5,
+      5
+    ],
+    "zero": -25,
+    "kernel": 1,
+    "stride": 1,
+    "depthwise": false,
+    "chained": false,
+    "stalls": true,
+    "read_words": {
+      "lut": 32,
+      "input": 400,
+      "weights": 4096,
+      "params": 256
+    },
+    "write_words": 400,
+    "ideal_cycles": 93667,
+    "clip_low": 0,
+    "clip_high": 0,
+    "peak_acc": 49279
+  }
+]

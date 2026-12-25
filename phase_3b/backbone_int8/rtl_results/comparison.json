@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "frames": 2,
+  "cycles": 392683,
+  "wall_seconds": 128.63,
+  "checks": {
+    "input": {
+      "transfers_per_frame": 25600,
+      "bytes_per_transfer": 4,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0
+    },
+    "L0": {
+      "transfers_per_frame": 6400,
+      "bytes_per_transfer": 16,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0
+    },
+    "L1": {
+      "transfers_per_frame": 1600,
+      "bytes_per_transfer": 32,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0
+    },
+    "L2": {
+      "transfers_per_frame": 1600,
+      "bytes_per_transfer": 64,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0
+    },
+    "L3": {
+      "transfers_per_frame": 400,
+      "bytes_per_transfer": 64,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0
+    },
+    "L4": {
+      "transfers_per_frame": 400,
+      "bytes_per_transfer": 128,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0
+    },
+    "axis_L4": {
+      "transfers_per_frame": 12800,
+      "bytes_per_transfer": 4,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0,
+      "tlast_mismatches": [
+        0,
+        0
+      ],
+      "tlast_indices_zero_based": [
+        [
+          12799
+        ],
+        [
+          12799
+        ]
+      ]
+    },
+    "L5": {
+      "transfers_per_frame": 100,
+      "bytes_per_transfer": 128,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0
+    },
+    "axis_L5": {
+      "transfers_per_frame": 3200,
+      "bytes_per_transfer": 4,
+      "byte_mismatches": [
+        0,
+        0
+      ],
+      "transfer_mismatches": [
+        0,
+        0
+      ],
+      "max_abs_lsb": 0,
+      "tlast_mismatches": [
+        0,
+        0
+      ],
+      "tlast_indices_zero_based": [
+        [
+          3199
+        ],
+        [
+          3199
+        ]
+      ]
+    }
+  }
+}

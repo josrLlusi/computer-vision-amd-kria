@@ -1,0 +1,866 @@
+{
+  "checks": {
+    "cv1": {
+      "acc_bound": 1566499,
+      "acc_min": -80586,
+      "acc_max": 78231,
+      "rounded_product_bound": 95252302480,
+      "shift_min": 23,
+      "shift_max": 26,
+      "pre_clips": {
+        "low": 41,
+        "high": 0,
+        "total": 6400
+      }
+    },
+    "qkv": {
+      "acc_bound": 830185,
+      "acc_min": -112867,
+      "acc_max": 135416,
+      "rounded_product_bound": 45113721220,
+      "shift_min": 23,
+      "shift_max": 28,
+      "pre_clips": {
+        "low": 1,
+        "high": 0,
+        "total": 6400
+      }
+    },
+    "spatial": {
+      "dot_bound": 557568,
+      "av_bound": 4325376,
+      "score_clips": 0,
+      "lut_index_clamps": 0,
+      "exp_zero": 2,
+      "av_clips": {
+        "low": 0,
+        "high": 1,
+        "total": 3200
+      },
+      "rows": 50,
+      "probability_sum": 32768
+    },
+    "pe": {
+      "acc_bound": 81737,
+      "acc_min": -16228,
+      "acc_max": 19001,
+      "rounded_product_bound": 3476996296,
+      "shift_min": 21,
+      "shift_max": 25,
+      "pre_clips": {
+        "low": 0,
+        "high": 0,
+        "total": 3200
+      }
+    },
+    "positioned": {
+      "sum_bound": 8562700,
+      "clips": {
+        "low": 1,
+        "high": 1,
+        "total": 3200
+      }
+    },
+    "proj": {
+      "acc_bound": 756527,
+      "acc_min": -46808,
+      "acc_max": 84772,
+      "rounded_product_bound": 44449019840,
+      "shift_min": 23,
+      "shift_max": 26,
+      "pre_clips": {
+        "low": 0,
+        "high": 2,
+        "total": 3200
+      }
+    },
+    "res1": {
+      "sum_bound": 15742776,
+      "clips": {
+        "low": 1,
+        "high": 1,
+        "total": 3200
+      }
+    },
+    "ffn1": {
+      "acc_bound": 843666,
+      "acc_min": -65257,
+      "acc_max": 51089,
+      "rounded_product_bound": 38164408848,
+      "shift_min": 23,
+      "shift_max": 24,
+      "pre_clips": {
+        "low": 45,
+        "high": 2,
+        "total": 6400
+      }
+    },
+    "ffn2": {
+      "acc_bound": 1714665,
+      "acc_min": -54742,
+      "acc_max": 56401,
+      "rounded_product_bound": 107239923661,
+      "shift_min": 23,
+      "shift_max": 25,
+      "pre_clips": {
+        "low": 0,
+        "high": 1,
+        "total": 3200
+      }
+    },
+    "res2": {
+      "sum_bound": 15937691,
+      "clips": {
+        "low": 1,
+        "high": 0,
+        "total": 3200
+      }
+    },
+    "skip_aligned": {
+      "sum_bound": 8035200,
+      "clips": {
+        "low": 0,
+        "high": 0,
+        "total": 3200
+      }
+    },
+    "res_aligned": {
+      "sum_bound": 5898240,
+      "clips": {
+        "low": 0,
+        "high": 0,
+        "total": 3200
+      }
+    },
+    "L10": {
+      "acc_bound": 1405602,
+      "acc_min": -96714,
+      "acc_max": 114990,
+      "rounded_product_bound": 78997642326,
+      "shift_min": 23,
+      "shift_max": 26,
+      "pre_clips": {
+        "low": 182,
+        "high": 1,
+        "total": 6400
+      }
+    }
+  },
+  "tensors": {
+    "L9": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "cv1": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "cv1.acc": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -80586,
+      "maximum": 78231,
+      "size": 6400
+    },
+    "cv1.rounded": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -202,
+      "maximum": 127,
+      "size": 6400
+    },
+    "cv1.pre": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "skip": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "branch": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 126,
+      "size": 3200
+    },
+    "qkv": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "qkv.acc": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -112867,
+      "maximum": 135416,
+      "size": 6400
+    },
+    "qkv.rounded": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -134,
+      "maximum": 123,
+      "size": 6400
+    },
+    "qkv.pre": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 123,
+      "size": 6400
+    },
+    "heads": {
+      "shape": [
+        2,
+        128,
+        25
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "q": {
+      "shape": [
+        2,
+        32,
+        25
+      ],
+      "dtype": "int8",
+      "minimum": -67,
+      "maximum": 79,
+      "size": 1600
+    },
+    "k": {
+      "shape": [
+        2,
+        32,
+        25
+      ],
+      "dtype": "int8",
+      "minimum": -93,
+      "maximum": 122,
+      "size": 1600
+    },
+    "v": {
+      "shape": [
+        2,
+        64,
+        25
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "qk": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "int32",
+      "minimum": -2666,
+      "maximum": 31670,
+      "size": 1250
+    },
+    "scores_raw": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "int32",
+      "minimum": -244,
+      "maximum": 2893,
+      "size": 1250
+    },
+    "scores": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "int16",
+      "minimum": -244,
+      "maximum": 2893,
+      "size": 1250
+    },
+    "row_max": {
+      "shape": [
+        2,
+        25,
+        1
+      ],
+      "dtype": "int16",
+      "minimum": 1457,
+      "maximum": 2893,
+      "size": 50
+    },
+    "distance": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "uint16",
+      "minimum": 0,
+      "maximum": 3008,
+      "size": 1250
+    },
+    "index": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "uint16",
+      "minimum": 0,
+      "maximum": 3008,
+      "size": 1250
+    },
+    "exp": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "uint16",
+      "minimum": 0,
+      "maximum": 32768,
+      "size": 1250
+    },
+    "denom": {
+      "shape": [
+        2,
+        25,
+        1
+      ],
+      "dtype": "uint32",
+      "minimum": 39274,
+      "maximum": 539912,
+      "size": 50
+    },
+    "remainder": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "uint32",
+      "minimum": 53,
+      "maximum": 532188,
+      "size": 1250
+    },
+    "prob": {
+      "shape": [
+        2,
+        25,
+        25
+      ],
+      "dtype": "uint16",
+      "minimum": 0,
+      "maximum": 27340,
+      "size": 1250
+    },
+    "av_heads": {
+      "shape": [
+        2,
+        64,
+        25
+      ],
+      "dtype": "int32",
+      "minimum": -4050981,
+      "maximum": 3121227,
+      "size": 3200
+    },
+    "av_raw": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -127,
+      "maximum": 128,
+      "size": 3200
+    },
+    "av": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -127,
+      "maximum": 127,
+      "size": 3200
+    },
+    "v_map": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "pe": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -126,
+      "maximum": 124,
+      "size": 3200
+    },
+    "pe.acc": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -16228,
+      "maximum": 19001,
+      "size": 3200
+    },
+    "pe.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -111,
+      "maximum": 124,
+      "size": 3200
+    },
+    "pe.pre": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -111,
+      "maximum": 124,
+      "size": 3200
+    },
+    "positioned": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "positioned.weighted": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -2455856,
+      "maximum": 1774988,
+      "size": 3200
+    },
+    "positioned.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -129,
+      "maximum": 129,
+      "size": 3200
+    },
+    "proj": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "proj.acc": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -46808,
+      "maximum": 84772,
+      "size": 3200
+    },
+    "proj.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -83,
+      "maximum": 129,
+      "size": 3200
+    },
+    "proj.pre": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -83,
+      "maximum": 127,
+      "size": 3200
+    },
+    "res1": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "res1.weighted": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -4159997,
+      "maximum": 12779800,
+      "size": 3200
+    },
+    "res1.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -129,
+      "maximum": 129,
+      "size": 3200
+    },
+    "ffn1": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "ffn1.acc": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -65257,
+      "maximum": 51089,
+      "size": 6400
+    },
+    "ffn1.rounded": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -186,
+      "maximum": 129,
+      "size": 6400
+    },
+    "ffn1.pre": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "ffn2": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -125,
+      "maximum": 127,
+      "size": 3200
+    },
+    "ffn2.acc": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -54742,
+      "maximum": 56401,
+      "size": 3200
+    },
+    "ffn2.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -124,
+      "maximum": 134,
+      "size": 3200
+    },
+    "ffn2.pre": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -124,
+      "maximum": 127,
+      "size": 3200
+    },
+    "res2": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "res2.weighted": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -5091541,
+      "maximum": 11814902,
+      "size": 3200
+    },
+    "res2.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -131,
+      "maximum": 127,
+      "size": 3200
+    },
+    "skip_aligned": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -61,
+      "maximum": 70,
+      "size": 3200
+    },
+    "skip_aligned.weighted": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -502200,
+      "maximum": 8035200,
+      "size": 3200
+    },
+    "skip_aligned.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -61,
+      "maximum": 70,
+      "size": 3200
+    },
+    "res_aligned": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "res_aligned.weighted": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -2457600,
+      "maximum": 5898240,
+      "size": 3200
+    },
+    "res_aligned.rounded": {
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 3200
+    },
+    "concat": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "L10": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    },
+    "L10.acc": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -96714,
+      "maximum": 114990,
+      "size": 6400
+    },
+    "L10.rounded": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int32",
+      "minimum": -232,
+      "maximum": 129,
+      "size": 6400
+    },
+    "L10.pre": {
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "int8",
+      "minimum": -128,
+      "maximum": 127,
+      "size": 6400
+    }
+  }
+}

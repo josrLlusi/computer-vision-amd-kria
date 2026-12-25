@@ -1,0 +1,17 @@
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 01:23:09 on Dec 22,2026
+vlog -sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/ram_tdp.v /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/topk_sorter.v /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/conv_engine.v /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/det_post.v /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/yolo26_head_core.v /home/marco/IC_Projects/comvis/computer-vision-amd-kria/tb/tb_head.v 
+** Note: (vlog-220) '/home/marco/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+-- Compiling module ram_tdp
+-- Compiling module ram_tdp_act
+-- Compiling module topk_sorter
+-- Compiling module conv_engine
+-- Compiling module det_post
+-- Compiling module hostmux
+-- Compiling module yolo26_head_core
+-- Compiling module tb_head
+
+Top level modules:
+	tb_head
+End time: 01:23:09 on Dec 22,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

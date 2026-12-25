@@ -1,0 +1,45 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) '/home/marco/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c -sv_seed 42 work.capture "+BUBBLE=20" "+BACKPRESSURE=30" "+FRAMES=2" -do "onbreak {quit -f}; run -all; quit -f" 
+# Start time: 01:16:06 on Dec 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) '/home/marco/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.capture(fast)
+# onbreak {quit -f}
+#  Warning: onbreak command for use within macro
+#  run -all
+# ==================================================
+#  tb_axis_backbone_int8: 160x160, 2 frame, BUBBLE=20%
+#   [p3] word diterima 25600 / 25600, mismatch 0, TLAST salah 0
+#   [l5] word diterima 6400 / 6400, mismatch 0, TLAST salah 0
+#   Siklus clock : 392683
+#   STATUS: LULUS (bit-exact, TLAST benar)
+# ==================================================
+# ** Note: $stop    : /home/marco/IC_Projects/comvis/computer-vision-amd-kria/tb/int8/tb_axis_backbone_int8.sv(146)
+#    Time: 3927126 ns  Iteration: 0  Instance: /capture/tb
+# Break at /home/marco/IC_Projects/comvis/computer-vision-amd-kria/tb/int8/tb_axis_backbone_int8.sv line 146
+# Stopped at /home/marco/IC_Projects/comvis/computer-vision-amd-kria/tb/int8/tb_axis_backbone_int8.sv line 146
+#  quit -f
+#   [stream_fifo capture.tb.dut.u_bb.u_l2.u_fifo] isi maksimum 88 dari 100 entri
+#   [stream_fifo capture.tb.dut.u_bb.u_l4.u_fifo] isi maksimum 48 dari 60 entri
+# End time: 01:18:14 on Dec 22,2026, Elapsed time: 0:02:08
+# Errors: 0, Warnings: 0
+wall_seconds=128.63 exit=0

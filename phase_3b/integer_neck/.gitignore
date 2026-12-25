@@ -1,0 +1,4 @@
+!/parameters/*.hex
+!/golden/*.npy
+!/inputs/*.npy
+!/act_init.hex

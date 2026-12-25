@@ -1,0 +1,395 @@
+{
+  "sources_sha256": {
+    "phase_2a/yolo26n.pt": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+    "assets/gambar_tes.jpeg": "4cd8f5334084559779424dd7223a32019ea6643d5227a84011288cc13a07d408",
+    "py/ultra_adapter.py": "ee8569241c124b6196b5c0711d4deb53c1872817324dc90e7c83805b936f6547",
+    "phase_3b/generate_reference.py": "499777835a5d7d11206235518b9acdf74946246104ce2aa3261994c8b0dbe563"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "torch": "2.8.0+cpu",
+    "ultralytics": "8.4.20",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "device": "cpu",
+    "mode": "eval",
+    "batch": 1
+  },
+  "preprocessing": {
+    "geometry": {
+      "r": 0.3193612774451098,
+      "left": 16,
+      "top": 0,
+      "shape": [
+        501,
+        399
+      ]
+    },
+    "target_hw": [
+      160,
+      160
+    ],
+    "resized_hw": [
+      160,
+      127
+    ],
+    "letterbox": {
+      "auto": false,
+      "stride": 32,
+      "center": true,
+      "scale_fill": false,
+      "scaleup": true,
+      "interpolation": "cv2.INTER_LINEAR",
+      "padding_value": 114,
+      "left": 16,
+      "top": 0,
+      "right": 17,
+      "bottom": 0
+    },
+    "color": "BGR to RGB",
+    "normalization": "float32 / 255.0"
+  },
+  "phase_2a_exact_matches": {
+    "input_rgb": "input_rgb.npy",
+    "L16": "P3_fp32.npy",
+    "L19": "P4_fp32.npy",
+    "L22": "P5_fp32.npy",
+    "L23": "predictions.npy"
+  },
+  "tensors": {
+    "input_fp32": {
+      "file": "input_fp32.npy",
+      "shape": [
+        1,
+        3,
+        160,
+        160
+      ],
+      "dtype": "float32",
+      "layout": "NCHW"
+    },
+    "L0": {
+      "file": "L0.npy",
+      "shape": [
+        16,
+        80,
+        80
+      ],
+      "dtype": "float32",
+      "module": "Conv",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L1": {
+      "file": "L1.npy",
+      "shape": [
+        32,
+        40,
+        40
+      ],
+      "dtype": "float32",
+      "module": "Conv",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L2": {
+      "file": "L2.npy",
+      "shape": [
+        64,
+        40,
+        40
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L3": {
+      "file": "L3.npy",
+      "shape": [
+        64,
+        20,
+        20
+      ],
+      "dtype": "float32",
+      "module": "Conv",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L4": {
+      "file": "L4.npy",
+      "shape": [
+        128,
+        20,
+        20
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L5": {
+      "file": "L5.npy",
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "Conv",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L6": {
+      "file": "L6.npy",
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L7": {
+      "file": "L7.npy",
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "module": "Conv",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L8": {
+      "file": "L8.npy",
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L9": {
+      "file": "L9.npy",
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "module": "SPPF",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L10": {
+      "file": "L10.npy",
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "module": "C2PSA",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L11": {
+      "file": "L11.npy",
+      "shape": [
+        256,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "Upsample",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L12": {
+      "file": "L12.npy",
+      "shape": [
+        384,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "Concat",
+      "from": [
+        -1,
+        6
+      ],
+      "layout": "CHW"
+    },
+    "L13": {
+      "file": "L13.npy",
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L14": {
+      "file": "L14.npy",
+      "shape": [
+        128,
+        20,
+        20
+      ],
+      "dtype": "float32",
+      "module": "Upsample",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L15": {
+      "file": "L15.npy",
+      "shape": [
+        256,
+        20,
+        20
+      ],
+      "dtype": "float32",
+      "module": "Concat",
+      "from": [
+        -1,
+        4
+      ],
+      "layout": "CHW"
+    },
+    "L16": {
+      "file": "L16.npy",
+      "shape": [
+        64,
+        20,
+        20
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L17": {
+      "file": "L17.npy",
+      "shape": [
+        64,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "Conv",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L18": {
+      "file": "L18.npy",
+      "shape": [
+        192,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "Concat",
+      "from": [
+        -1,
+        13
+      ],
+      "layout": "CHW"
+    },
+    "L19": {
+      "file": "L19.npy",
+      "shape": [
+        128,
+        10,
+        10
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L20": {
+      "file": "L20.npy",
+      "shape": [
+        128,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "module": "Conv",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L21": {
+      "file": "L21.npy",
+      "shape": [
+        384,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "module": "Concat",
+      "from": [
+        -1,
+        10
+      ],
+      "layout": "CHW"
+    },
+    "L22": {
+      "file": "L22.npy",
+      "shape": [
+        256,
+        5,
+        5
+      ],
+      "dtype": "float32",
+      "module": "C3k2",
+      "from": -1,
+      "layout": "CHW"
+    },
+    "L23": {
+      "file": "L23.npy",
+      "shape": [
+        300,
+        6
+      ],
+      "dtype": "float32",
+      "module": "Detect",
+      "from": [
+        16,
+        19,
+        22
+      ],
+      "layout": "rows,fields",
+      "columns": [
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "confidence",
+        "class_id"
+      ],
+      "coordinates": "letterbox pixels",
+      "filtering": "all Detect rows before confidence threshold"
+    },
+    "input_rgb": {
+      "file": "input_rgb.npy",
+      "shape": [
+        160,
+        160,
+        3
+      ],
+      "dtype": "uint8",
+      "layout": "HWC"
+    }
+  }
+}

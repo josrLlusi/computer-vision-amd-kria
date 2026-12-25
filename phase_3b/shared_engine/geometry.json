@@ -1,0 +1,1406 @@
+[
+  {
+    "name": "L0i8.",
+    "input_chw": [
+      3,
+      160,
+      160
+    ],
+    "weights_oihw": [
+      16,
+      3,
+      3,
+      3
+    ],
+    "stride": 2,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 72
+  },
+  {
+    "name": "L1i8.",
+    "input_chw": [
+      16,
+      80,
+      80
+    ],
+    "weights_oihw": [
+      32,
+      16,
+      3,
+      3
+    ],
+    "stride": 2,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 144
+  },
+  {
+    "name": "L2i8.cv1.",
+    "input_chw": [
+      32,
+      40,
+      40
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 32
+  },
+  {
+    "name": "L2i8.m0.cv1.",
+    "input_chw": [
+      16,
+      40,
+      40
+    ],
+    "weights_oihw": [
+      8,
+      16,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 144
+  },
+  {
+    "name": "L2i8.m0.cv2.",
+    "input_chw": [
+      8,
+      40,
+      40
+    ],
+    "weights_oihw": [
+      16,
+      8,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 72
+  },
+  {
+    "name": "L2i8.cv2.",
+    "input_chw": [
+      48,
+      40,
+      40
+    ],
+    "weights_oihw": [
+      64,
+      48,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 48
+  },
+  {
+    "name": "L3i8.",
+    "input_chw": [
+      64,
+      40,
+      40
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      3,
+      3
+    ],
+    "stride": 2,
+    "groups": 1,
+    "row_words": 320,
+    "filter_block_words": 576
+  },
+  {
+    "name": "L4i8.cv1.",
+    "input_chw": [
+      64,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L4i8.m0.cv1.",
+    "input_chw": [
+      32,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      16,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L4i8.m0.cv2.",
+    "input_chw": [
+      16,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      32,
+      16,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 144
+  },
+  {
+    "name": "L4i8.cv2.",
+    "input_chw": [
+      96,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      128,
+      96,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 96
+  },
+  {
+    "name": "L5i8.",
+    "input_chw": [
+      128,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      128,
+      128,
+      3,
+      3
+    ],
+    "stride": 2,
+    "groups": 1,
+    "row_words": 320,
+    "filter_block_words": 1152
+  },
+  {
+    "name": "L6.cv1",
+    "input_chw": [
+      128,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      128,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L6.m.0.cv1",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L6.m.0.m.0.cv1",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L6.m.0.m.0.cv2",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L6.m.0.m.1.cv1",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L6.m.0.m.1.cv2",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L6.m.0.cv2",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L6.m.0.cv3",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L6",
+    "input_chw": [
+      192,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      128,
+      192,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 192
+  },
+  {
+    "name": "L7",
+    "input_chw": [
+      128,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      256,
+      128,
+      3,
+      3
+    ],
+    "stride": 2,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 1152
+  },
+  {
+    "name": "L8.cv1",
+    "input_chw": [
+      256,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      256,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 256
+  },
+  {
+    "name": "L8.m.0.cv1",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      64,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L8.m.0.m.0.cv1",
+    "input_chw": [
+      64,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 576
+  },
+  {
+    "name": "L8.m.0.m.0.cv2",
+    "input_chw": [
+      64,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 576
+  },
+  {
+    "name": "L8.m.0.m.1.cv1",
+    "input_chw": [
+      64,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 576
+  },
+  {
+    "name": "L8.m.0.m.1.cv2",
+    "input_chw": [
+      64,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 576
+  },
+  {
+    "name": "L8.m.0.cv2",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      64,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L8.m.0.cv3",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L8",
+    "input_chw": [
+      384,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      384,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 384
+  },
+  {
+    "name": "L9.cv1",
+    "input_chw": [
+      256,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      256,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 256
+  },
+  {
+    "name": "L9.cv2",
+    "input_chw": [
+      512,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      512,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 320,
+    "filter_block_words": 512
+  },
+  {
+    "name": "L10.cv1",
+    "input_chw": [
+      256,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      256,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 256
+  },
+  {
+    "name": "L10.qkv",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L10.pe",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 128,
+    "row_words": 80,
+    "filter_block_words": 9
+  },
+  {
+    "name": "L10.proj",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L10.ffn1",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L10.ffn2",
+    "input_chw": [
+      256,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      256,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 256
+  },
+  {
+    "name": "L10.L10",
+    "input_chw": [
+      256,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      256,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 256
+  },
+  {
+    "name": "L13.cv1",
+    "input_chw": [
+      384,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      128,
+      384,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 480,
+    "filter_block_words": 384
+  },
+  {
+    "name": "L13.m.0.cv1",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L13.m.0.m.0.cv1",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L13.m.0.m.0.cv2",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L13.m.0.m.1.cv1",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L13.m.0.m.1.cv2",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L13.m.0.cv2",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L13.m.0.cv3",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L13",
+    "input_chw": [
+      192,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      128,
+      192,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 192
+  },
+  {
+    "name": "L16.cv1",
+    "input_chw": [
+      256,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      64,
+      256,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 640,
+    "filter_block_words": 256
+  },
+  {
+    "name": "L16.m.0.cv1",
+    "input_chw": [
+      32,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      16,
+      32,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 32
+  },
+  {
+    "name": "L16.m.0.m.0.cv1",
+    "input_chw": [
+      16,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      16,
+      16,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 144
+  },
+  {
+    "name": "L16.m.0.m.0.cv2",
+    "input_chw": [
+      16,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      16,
+      16,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 144
+  },
+  {
+    "name": "L16.m.0.m.1.cv1",
+    "input_chw": [
+      16,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      16,
+      16,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 144
+  },
+  {
+    "name": "L16.m.0.m.1.cv2",
+    "input_chw": [
+      16,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      16,
+      16,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 144
+  },
+  {
+    "name": "L16.m.0.cv2",
+    "input_chw": [
+      32,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      16,
+      32,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 32
+  },
+  {
+    "name": "L16.m.0.cv3",
+    "input_chw": [
+      32,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 32
+  },
+  {
+    "name": "L16",
+    "input_chw": [
+      96,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      64,
+      96,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 96
+  },
+  {
+    "name": "L17",
+    "input_chw": [
+      64,
+      20,
+      20
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      3,
+      3
+    ],
+    "stride": 2,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 576
+  },
+  {
+    "name": "L19.cv1",
+    "input_chw": [
+      192,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      128,
+      192,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 192
+  },
+  {
+    "name": "L19.m.0.cv1",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L19.m.0.m.0.cv1",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L19.m.0.m.0.cv2",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L19.m.0.m.1.cv1",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L19.m.0.m.1.cv2",
+    "input_chw": [
+      32,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 288
+  },
+  {
+    "name": "L19.m.0.cv2",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      32,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L19.m.0.cv3",
+    "input_chw": [
+      64,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      64,
+      64,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 64
+  },
+  {
+    "name": "L19",
+    "input_chw": [
+      192,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      128,
+      192,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 192
+  },
+  {
+    "name": "L20",
+    "input_chw": [
+      128,
+      10,
+      10
+    ],
+    "weights_oihw": [
+      128,
+      128,
+      3,
+      3
+    ],
+    "stride": 2,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 1152
+  },
+  {
+    "name": "L22.cv1",
+    "input_chw": [
+      384,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      384,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 384
+  },
+  {
+    "name": "L22.bn.cv1",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      64,
+      128,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 1152
+  },
+  {
+    "name": "L22.bn.cv2",
+    "input_chw": [
+      64,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      64,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 40,
+    "filter_block_words": 576
+  },
+  {
+    "name": "L22.psa.qkv",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L22.psa.pe",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "stride": 1,
+    "groups": 128,
+    "row_words": 80,
+    "filter_block_words": 9
+  },
+  {
+    "name": "L22.psa.proj",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L22.psa.ffn1",
+    "input_chw": [
+      128,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      128,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 80,
+    "filter_block_words": 128
+  },
+  {
+    "name": "L22.psa.ffn2",
+    "input_chw": [
+      256,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      128,
+      256,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 160,
+    "filter_block_words": 256
+  },
+  {
+    "name": "L22",
+    "input_chw": [
+      384,
+      5,
+      5
+    ],
+    "weights_oihw": [
+      256,
+      384,
+      1,
+      1
+    ],
+    "stride": 1,
+    "groups": 1,
+    "row_words": 240,
+    "filter_block_words": 384
+  }
+]

@@ -1,0 +1,18 @@
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 01:16:06 on Dec 22,2026
+vlog -sv "+incdir+." /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/stream_fifo.sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/int8/conv_kxk_int8.sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/int8/c3k2_int8.sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/int8/backbone_l0_l5_int8.sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/axis/axis_unpack.v /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/axis/axis_backbone_int8.v /home/marco/IC_Projects/comvis/computer-vision-amd-kria/tb/int8/tb_axis_backbone_int8.sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/phase_3b/backbone_int8/capture.sv 
+** Note: (vlog-220) '/home/marco/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+-- Compiling module stream_fifo
+-- Compiling module conv_kxk_int8
+-- Compiling module c3k2_int8
+-- Compiling module backbone_l0_l5_int8
+-- Compiling module axis_unpack
+-- Compiling module axis_backbone_int8
+-- Compiling module axis_i8_sink
+-- Compiling module tb_axis_backbone_int8
+-- Compiling module capture
+
+Top level modules:
+	capture
+End time: 01:16:06 on Dec 22,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

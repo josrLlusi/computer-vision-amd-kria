@@ -1,0 +1,25 @@
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/tmp/tmp0f8cr43y/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+Control replay passed on all 300/100/100 original rows
+1 000000212226 0 cumulative matches
+2 000000062808 5 cumulative matches
+3 000000365745 8 cumulative matches
+4 000000320425 8 cumulative matches
+5 000000314294 9 cumulative matches
+6 000000335328 11 cumulative matches
+7 000000513688 11 cumulative matches
+8 000000158548 13 cumulative matches
+9 000000041872 14 cumulative matches
+10 000000368900 15 cumulative matches
+11 000000352491 15 cumulative matches
+12 000000032735 16 cumulative matches
+13 000000526751 17 cumulative matches
+14 000000501523 18 cumulative matches
+15 000000428280 18 cumulative matches
+16 000000555005 18 cumulative matches
+17 000000169996 19 cumulative matches
+18 000000089045 20 cumulative matches
+19 000000495054 20 cumulative matches
+20 000000030213 21 cumulative matches
+wall_seconds=11.10 exit=0

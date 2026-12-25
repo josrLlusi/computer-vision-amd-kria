@@ -1,0 +1,102 @@
+[
+  {
+    "file": "000000212226.jpg",
+    "selection_category": "person",
+    "sha256": "261ba1b81c768f47b8452cd8fc7866a354a69c336a927032486d129b8684eb44"
+  },
+  {
+    "file": "000000062808.jpg",
+    "selection_category": "pizza",
+    "sha256": "547ee9c5c2f5a1b0da558c30f01a92818961999392d205e88422bd4d5bb2e54e"
+  },
+  {
+    "file": "000000365745.jpg",
+    "selection_category": "traffic light",
+    "sha256": "e9140e80d2d1369203ca86f75f2e1e1d46cacef6481593d0e7a2e38ad1959049"
+  },
+  {
+    "file": "000000320425.jpg",
+    "selection_category": "giraffe",
+    "sha256": "84233ba85ef1952433869f8c13f4169b0c2996b7ea0925372ae4073a3ddd6ecc"
+  },
+  {
+    "file": "000000314294.jpg",
+    "selection_category": "elephant",
+    "sha256": "9750be89f2b940cd48cd0d8527d8ab6424983d8e7c398cf7d4158883aca1504d"
+  },
+  {
+    "file": "000000335328.jpg",
+    "selection_category": "surfboard",
+    "sha256": "73544f620a071e28b175a2a514082fd59ea166632681bab743bdb836633b4a0d"
+  },
+  {
+    "file": "000000513688.jpg",
+    "selection_category": "chair",
+    "sha256": "c3cf5a23348287dcc7ebf7da4f35b84c2672a12849e6acfcf1789f852c6116db"
+  },
+  {
+    "file": "000000158548.jpg",
+    "selection_category": "car",
+    "sha256": "8b8662687f8a639949f622da9ccec56bff0e0569b4eb498aa77f0520a19605b1"
+  },
+  {
+    "file": "000000041872.jpg",
+    "selection_category": "bed",
+    "sha256": "9ef41d1689519ff9d93fcd59fdd4ab43e9ba205f76b23fc1aeaf4f2d5cc5337e"
+  },
+  {
+    "file": "000000368900.jpg",
+    "selection_category": "bird",
+    "sha256": "125a508da98e2c2413ece8f6a8bf0af1740e2018fec9e7b5214d86590ccfe0a0"
+  },
+  {
+    "file": "000000352491.jpg",
+    "selection_category": "train",
+    "sha256": "35ec472ae0a3525fec079ef5c8877bfffec8f48c2366b3ee1737626e2ca65791"
+  },
+  {
+    "file": "000000032735.jpg",
+    "selection_category": "skis",
+    "sha256": "309105454f28c30038cce8c44d48300b626548477957b3d056bfacf9da3127e4"
+  },
+  {
+    "file": "000000526751.jpg",
+    "selection_category": "boat",
+    "sha256": "d08be68fafe9d28f4722084c920c97830117435c7b125c8ea9b55b8dae65da51"
+  },
+  {
+    "file": "000000501523.jpg",
+    "selection_category": "cat",
+    "sha256": "4607dff7471059b8243710e1eac998a4e0899d414d903dfcfa103a252339e99f"
+  },
+  {
+    "file": "000000428280.jpg",
+    "selection_category": "laptop",
+    "sha256": "e1fe3a66ec23e9b0e7400e44ad69912499fdacdbd955454acb9ec9675883b022"
+  },
+  {
+    "file": "000000555005.jpg",
+    "selection_category": "dog",
+    "sha256": "fafc9091969e90cbabdb665d34d7df7ecd68847076900f82413c5c4014965962"
+  },
+  {
+    "file": "000000169996.jpg",
+    "selection_category": "bicycle",
+    "sha256": "611bac47a27ce814dffb589dd2ed663f447b22aed5365b95fce142dbc6ddcc08"
+  },
+  {
+    "file": "000000089045.jpg",
+    "selection_category": "clock",
+    "sha256": "b4e27bddc2744fd333c4e1ee1e5234eb2f94c61446c1c8095ef5a5193244dfe0"
+  },
+  {
+    "file": "000000495054.jpg",
+    "selection_category": "airplane",
+    "sha256": "5864a5039d151cdf03efc9dfcde0a52227f9ffdbf3a26cd09c1add8e401058f5"
+  },
+  {
+    "file": "000000030213.jpg",
+    "selection_category": "sink",
+    "sha256": "27fdc374629bb5fc3c059eb7f5516b940596f0b50087adf364b6b09922089eaf"
+  }
+]

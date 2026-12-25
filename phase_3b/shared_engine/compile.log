@@ -1,0 +1,12 @@
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 03:08:52 on Dec 22,2026
+vlog -sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/int8_mac8.sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/rtl/shared/shared_conv.sv /home/marco/IC_Projects/comvis/computer-vision-amd-kria/tb/shared/tb_shared.sv 
+** Note: (vlog-220) '/home/marco/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+-- Compiling module int8_mac8
+-- Compiling module shared_conv
+-- Compiling module tb_shared
+
+Top level modules:
+	tb_shared
+End time: 03:08:52 on Dec 22,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
